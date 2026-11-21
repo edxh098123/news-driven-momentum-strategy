@@ -1,0 +1,8 @@
+source,raw_records,successful_unique_mapping,unique_mapping_rate,ambiguous_mapping,historical_interval_only,mapping_unresolved,macro_no_permno_required
+ciq_keydev,60,60,1.0,0,0,0,0
+ciq_transcripts,60,60,1.0,0,0,0,0
+ibes,60,60,1.0,0,0,0,0
+ravenpack,60,60,1.0,0,0,0,0
+ravenpack_macro,60,0,,0,0,0,60
+sec,60,60,1.0,0,0,0,0
+sec_insiders,60,60,1.0,0,0,0,0

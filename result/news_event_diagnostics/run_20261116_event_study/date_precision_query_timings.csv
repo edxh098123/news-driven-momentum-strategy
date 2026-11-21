@@ -1,0 +1,166 @@
+seconds,query
+0.10344437499952619,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+8.251806625000427,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.03424825000001874,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.1004745000000185,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.14871166700049798,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.6636080409998613,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+2.3415078750003886,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.030534874999830208,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+6.032239000000118,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.03273104199979571,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.904372582999713,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.028396042000167654,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.353688167000655,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.0825177080005233,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.026339791999816953,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.3106736670006285,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.051819958000123734,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.8518346669998209,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.12135266599943861,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.850419334000435,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.7827042919998348,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.03218895900045027,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+5.13902679199964,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.14008162499976606,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.8208218330000818,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.02830683299998782,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.3387309579993598,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.453751082999588,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.02499824999995326,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.627153291000468,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.03427725000074133,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.6781762500004334,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.022683459000290895,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.3734642500003247,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.47652724999989,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.04236945799948444,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+5.614764208999986,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.06400304199996754,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.8833264169998074,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.20545408300040435,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.392054167000424,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.2489133330000186,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.05718958299985388,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.683191874999466,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.033381584000380826,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.6296893750004529,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.07959883399962564,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.137700708000011,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.5651046249995488,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.0593589999998585,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+5.015443332999894,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.08205270800044673,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.6661836250004853,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.1441914999995788,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.3933731659999467,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.5734902079993844,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.04319341700011137,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.652335834000041,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.09491241700015962,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.0496348750002653,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.10081724999963626,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+3.0966427909997947,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.2736137089996191,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.23098345899961714,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.774179750000258,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.05323279200001707,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.5171952500004409,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.038595750000240514,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.1734686250001687,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.4002874169991628,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.04994333300055587,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.209337667,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.04026270899976225,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.1056548750002548,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.08312295800078573,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.6693017919997146,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.0454999160001535,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.04510945800029731,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+4.036826292000114,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.03416829199977656,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.9683786249997866,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.06726187499953085,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.365117874999669,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.3662374999994427,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.024198457999773382,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+3.884689499999695,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.48568162500032486,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.1351107499995123,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.06633625000085885,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.145356291999633,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.0805824589997428,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.367986541999926,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+3.720354249999218,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.19197045800046908,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.1846755830001712,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.060516624999763735,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.9858191670000451,"select distinct ""accession"",""issuercik"",""fdate"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"
+1.1635665829999198,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"
+0.11012925000068208,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+3.108612084000015,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.11174008399939339,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.0851719590000357,"select distinct ""accession"",""cik"",""fdate"",""form"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"""
+0.03221683399988251,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.246329166999203,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.061676332999923034,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"

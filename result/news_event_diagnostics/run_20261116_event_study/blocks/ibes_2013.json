@@ -1,0 +1,15 @@
+{
+  "source": "ibes",
+  "month": "2013-01-01",
+  "stop_exclusive": "2014-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 399647,
+  "mapped_rows": 388045,
+  "new_native_events": 388045,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 11602,
+  "ambiguous_mapping": 0,
+  "archived_observations": 399647,
+  "seconds": 30.033260917000007
+}

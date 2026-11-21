@@ -1,0 +1,1 @@
+event_uid,source_company,target_company,relationship_type,edge_valid_from,edge_valid_to,edge_known_at,event_type,direction_sign,sign_basis,relation_weight_raw,edge_status

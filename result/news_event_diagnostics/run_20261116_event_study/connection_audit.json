@@ -1,0 +1,19 @@
+{
+  "last_bounded_check": {
+    "tcp_port_reachable": true,
+    "postgres_connection": "OperationalError: timeout expired",
+    "connect_timeout_seconds": 15,
+    "measured_seconds": 15.019868
+  },
+  "python_api_failure": "EOFError after failed connection and interactive-login fallback",
+  "official_mfa_reference": "https://wrds-www.wharton.upenn.edu/pages/about/log-in-to-wrds-using-two-factor-authentication/",
+  "mfa_cause_confirmed": false,
+  "user_confirmed_access_and_requested_retry": true,
+  "retry_log": "logs/news_event_finalize_retry.log",
+  "credentials_modified": false,
+  "retry_authenticated_query_succeeded": true,
+  "evidence": "logs/news_event_finalize_retry.log: WRDS queries 1 and 2 completed",
+  "final_curve_connection_succeeded": true,
+  "final_curve_queries": 16,
+  "final_state": "completed"
+}

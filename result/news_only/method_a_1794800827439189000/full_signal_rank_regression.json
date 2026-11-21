@@ -1,0 +1,38 @@
+{
+  "max_absolute_score_difference": 3.552713678800501e-15,
+  "all_history_rank_changes": 26,
+  "continuation_rank_changes": 6,
+  "changed_dates": [
+    "2010-05-24",
+    "2013-10-09",
+    "2014-04-01",
+    "2015-09-28",
+    "2017-05-10",
+    "2017-12-18",
+    "2019-04-03",
+    "2021-04-08",
+    "2021-07-07",
+    "2022-01-03",
+    "2023-09-29",
+    "2024-05-14",
+    "2025-05-15"
+  ],
+  "values": 1647355,
+  "nan_patterns_equal": true,
+  "selection_effect_on_resumed_paths": 0,
+  "selection_evidence": {
+    "only_changed_monthly_quarterly_formation": "2023-09-29",
+    "changed_permnos": [
+      40539,
+      52038
+    ],
+    "largest_actual_short_selection_score": -1.1292241949395376,
+    "changed_scores": {
+      "40539": -0.26481102599638445,
+      "52038": -0.2648110259963845
+    },
+    "source_of_valid_bottom_ten": "immutable original weekly short holdings on 2023-10-02, formed 2023-09-29",
+    "other_changed_dates": "2024-05-14 and 2025-05-15 are not monthly/quarterly formations; their one-session shifts are also not monthly formation days",
+    "future_runner": "uses exact saved directional score values after regression validation"
+  }
+}

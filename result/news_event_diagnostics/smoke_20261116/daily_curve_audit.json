@@ -1,0 +1,15 @@
+{
+  "dataset_signature": "05d704e7f01c1d8bba76a9103a567884f72361cae86ee67ac85b89350e0f6e99",
+  "legacy_boundary_derived_from_executed_next_close_rule": true,
+  "cached_daily_observations": 9872,
+  "conflicting_cached_days": 0,
+  "sparse_pairs_requested": 34417,
+  "sparse_rows_returned": 34413,
+  "queries": 2,
+  "native_candidates_across_A_B": 628278,
+  "full_window_eligible_across_A_B": 627140,
+  "raw_prices_saved": false,
+  "daily_points": 69,
+  "cohort": "complete -5..+63 price path, declared verified cash continuation; otherwise excluded only from this curve",
+  "bands": "simultaneous 95% Bonferroni 69x26; conservative company/month union variance; descriptive, no new p-values"
+}

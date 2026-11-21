@@ -1,0 +1,16 @@
+{
+  "source": "ibes",
+  "year": 2023,
+  "before_native_events": 347609,
+  "after_native_events": 347627,
+  "boundary_supplement_candidates": 15314,
+  "unavailable_physical_label_rows": 6,
+  "old_file_sha256": {
+    "ibes_2023_0001_43da77b96258d26e.parquet": "2c600ad7e00e38db33e83ea2dcdeb99d8c8dabbefc9c2839fb49c4a1d6eeec1f",
+    "ibes_2023_0000_b4b75587df6438a7.parquet": "f2bb2decbd6ba6201cda87b52090fbd6c51d550fa6c0fb15d13121949b40b1d5",
+    "ibes_2023_0002_417f34e4acfec8cb.parquet": "5e27a2d2075ffafcb92c83973dd664ba802b865ffaa2fa6478bda637f8a4a862",
+    "ibes_2023_0003_16f50685e608f2b6.parquet": "b8d7e891995d2616c51e4112ac816afe2d01e61bcb8d8fbc9f3cde8af9041fe1"
+  },
+  "purchase_action_evidence": false,
+  "complete": true
+}

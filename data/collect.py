@@ -32,8 +32,9 @@ class DataAccess:
         x=self.query("select rp_entity_id,cusip,range_start,range_end from ravenpack_common.wrds_rpa_company_mappings_hist where range_start<=%(end)s and (range_end is null or range_end >= %(start)s) and left(cusip,8)=any(%(cusips)s)",locals())
         for c in ['range_start','range_end']: x[c]=pd.to_datetime(x[c],errors='coerce')
         return x.drop_duplicates()
-    def prices(self, start, end, universe_start, audit_actions=False):
+    def prices(self, start, end, universe_start, audit_actions=False, include_liquidity=False):
         fields=',d.dlyorddivamt,d.dlynonorddivamt,d.dlyfacprc,d.dlydistretflg' if audit_actions else ''
+        if include_liquidity: fields+=',d.dlyvol'
         x=self.query('select d.permno,d.dlycaldt,d.dlyprc,d.dlyret,d.dlyretx,d.dlydelflg,d.tradingstatusflg,d.dlyretmissflg,d.dlyretdurflg,d.dlyprcflg,d.dlyprevdt'+fields+' from crsp.dsf_v2 d where d.dlycaldt between %(start)s and %(end)s and exists (select 1 from crsp_a_indexes.dsp500list_v2 m where m.permno=d.permno and m.mbrstartdt <= %(end)s and m.mbrenddt >= %(universe_start)s)',locals())
         x['dlycaldt']=pd.to_datetime(x.dlycaldt)
         if x.duplicated(['permno','dlycaldt']).any(): raise ValueError('Duplicate CRSP PERMNO/date')

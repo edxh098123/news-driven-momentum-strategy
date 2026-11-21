@@ -1,0 +1,16 @@
+{
+  "source": "ibes",
+  "year": 2010,
+  "before_native_events": 328966,
+  "after_native_events": 329087,
+  "boundary_supplement_candidates": 18831,
+  "unavailable_physical_label_rows": 4,
+  "old_file_sha256": {
+    "ibes_2010_0000.parquet": "72dbb0c465d23faf391bc133c262a6c6a517d63a441a3aa7953dc837c6236397",
+    "ibes_2010_0001.parquet": "aa7e76a829cde1b3f71ea40ebe1a3320a640e9ee985ec6e05b4581d7c5c6dd3c",
+    "ibes_2010_0003.parquet": "eb6441aed6871ef9b6bf5adbd998936b86d90ca64ede7263220019353c24e7ec",
+    "ibes_2010_0002.parquet": "cb7999bbe137d84005bb3af0add2377ce10557968d5f56d6933f5f8a3e231a79"
+  },
+  "purchase_action_evidence": false,
+  "complete": true
+}

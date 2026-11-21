@@ -1,0 +1,8 @@
+source,mapping_status,rows,events
+ciq_keydev,successful_unique_mapping,60,60
+ciq_transcripts,successful_unique_mapping,60,60
+ibes,successful_unique_mapping,60,60
+ravenpack,successful_unique_mapping,60,60
+ravenpack_macro,macro_no_permno_required,60,60
+sec,successful_unique_mapping,60,60
+sec_insiders,successful_unique_mapping,60,60

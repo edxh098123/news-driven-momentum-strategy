@@ -1,0 +1,10 @@
+source,mapping_status,rows,events
+ciq_keydev,mapping_unresolved,20,20
+ciq_transcripts,mapping_unresolved,20,20
+ibes,historical_interval_only,20,20
+macro_calendar,mapping_unresolved,20,20
+ravenpack,mapping_unresolved,20,20
+ravenpack_macro,mapping_unresolved,20,20
+sec,historical_interval_only,10,10
+sec,mapping_unresolved,10,10
+sec_insiders,historical_interval_only,20,20

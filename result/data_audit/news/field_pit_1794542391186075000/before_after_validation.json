@@ -1,0 +1,14 @@
+{
+  "previous_input_records": 160,
+  "previous_STRICT": 0,
+  "previous_price_warmup_months": 0,
+  "current_input_records": 420,
+  "current_STRICT": 0,
+  "current_CONSERVATIVE": 414,
+  "current_EXPLORATORY": 6,
+  "current_actual_company_date_feature_rows": 181,
+  "current_category_feature_rows": 78,
+  "before_tests_passed": 98,
+  "after_tests_passed": 111,
+  "note": "Different targeted samples/windows. Functional validation, not a paired predictive or return experiment."
+}

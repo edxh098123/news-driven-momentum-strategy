@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "policy_version": 2,
+  "source_year_blocks": 3,
+  "queries": 2,
+  "new_raw_text_saved": false,
+  "price_queries": 0,
+  "policy": "DATE stays a date; unknown intraday time stays NaT; existing labels reused by exact PERMNO/reaction-day key"
+}

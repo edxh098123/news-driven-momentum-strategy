@@ -16,7 +16,7 @@ class PathIncomplete(ValueError):
         self.diagnostics = pd.DataFrame(diagnostics)
         self.checkpoint = None
 
-def run(returns, tradable, members, news, calendar, closes, start, end, kind='price', count=10, frequency='weekly', cost=.001, borrow=.01, price_returns=None, delisted=None, price_cache=None, missing_handler=None, crsp_flags=None, checkpoint=None, weight_selector=None, fully_funded=False, formation_schedule=None, target_transform=None, observer=None):
+def run(returns, tradable, members, news, calendar, closes, start, end, kind='price', count=10, frequency='weekly', cost=.001, borrow=.01, price_returns=None, delisted=None, price_cache=None, missing_handler=None, crsp_flags=None, checkpoint=None, weight_selector=None, fully_funded=False, formation_schedule=None, target_transform=None, observer=None, borrow_exempt=None, freeze_long_when=None, require_complete_orders=False, allow_partial_orders=False, post_fee_targets=False, freeze_indices_when=None, max_gross_target=None, capped_hedge_id=None, max_hedge_target=None):
     dates=calendar[(calendar>=pd.Timestamp(start)) & (calendar<=pd.Timestamp(end))]
     forms=set(formation_dates(calendar,frequency) if formation_schedule is None else formation_schedule); month_ends=set(formation_dates(calendar,'monthly')); price_cache=price_cache if price_cache is not None else {}; position=pd.Series(dtype=float); nav=1.; pending=None; rows=[]; diagnostics=[]
     prev_date=None
@@ -40,6 +40,7 @@ def run(returns, tradable, members, news, calendar, closes, start, end, kind='pr
                 if crsp_flags is None: raise ValueError('CRSP flags required for missing return handling')
                 for permno in position.index:
                     info=crsp_flags.get((date,permno),{})
+                    event_start=len(missing_handler.events)
                     try:
                         if getattr(missing_handler,'require_action_audit',False) and (permno in missing_handler.pending or ((pd.isna(r.loc[permno]) or pd.isna(pr.loc[permno])) and info.get('dlyretmissflg')=='MP')):
                             audit=info.get('action_audit')
@@ -51,14 +52,22 @@ def run(returns, tradable, members, news, calendar, closes, start, end, kind='pr
                                 raise UnresolvedReturn(f'{date.date()} distribution in unresolved return interval: {permno}')
                         obs=missing_handler.process(permno,date,prev_date,r.loc[permno],pr.loc[permno],info.get('dlyretmissflg'),info.get('dlyretdurflg'),info.get('dlydelflg')=='Y',info.get('dlyprevdt'),info.get('settlement_return'),info.get('settlement_known_at'))
                     except UnresolvedReturn as exc:
+                        if getattr(missing_handler,'record_positions',False) and len(missing_handler.events)==event_start:
+                            missing_handler.events.append(dict(date=date,permno=int(permno),kind='unresolved_audit',reason=str(exc),assumed=False))
+                        if getattr(missing_handler,'record_positions',False):
+                            for event in missing_handler.events[event_start:]:event.update(position_value=float(position.loc[permno]),weight=float(position.loc[permno]/before),direction='long' if position.loc[permno]>0 else 'short',crsp_flag=info.get('dlyretmissflg'),duration=info.get('dlyretdurflg'),delisted=info.get('dlydelflg'),status='incomplete')
                         error=PathIncomplete(str(exc),rows,diagnostics);error.checkpoint=saved
                         raise error from exc
+                    if getattr(missing_handler,'record_positions',False):
+                        for event in missing_handler.events[event_start:]:event.update(position_value=float(position.loc[permno]),weight=float(position.loc[permno]/before),direction='long' if position.loc[permno]>0 else 'short',crsp_flag=info.get('dlyretmissflg'),duration=info.get('dlyretdurflg'),delisted=info.get('dlydelflg'),nav_impact=np.nan if obs.kind=='stale_valuation' else float(position.loc[permno]*obs.total),status='scenario' if obs.assumed else ('pending' if obs.kind=='stale_valuation' else 'observed'))
                     r.loc[permno]=obs.total; pr.loc[permno]=obs.ex_dividend
             else:
                 if r.isna().any(): raise PathIncomplete(f'{date.date()} missing held returns: {r[r.isna()].index.tolist()}',rows,diagnostics)
                 if pr.isna().any(): raise PathIncomplete(f'{date.date()} missing held ex-dividend returns: {pr[pr.isna()].index.tolist()}',rows,diagnostics)
             pnl=position*r; long_pnl=pnl[position>0].sum(); short_pnl=pnl[position<0].sum(); nav+=pnl.sum()
-            gap=(date-prev_date).days; borrow_fee=(-position[position<0].sum())*borrow*gap/365.; nav-=borrow_fee
+            gap=(date-prev_date).days; borrow_positions=position[position<0]
+            if borrow_exempt is not None: borrow_positions=borrow_positions[~borrow_positions.index.isin(borrow_exempt)]
+            borrow_fee=(-borrow_positions.sum())*borrow*gap/365.; nav-=borrow_fee
             # Ex-dividend return changes position value; distributions settle in cash.
             position=position*(1+pr)
             if delisted is not None:
@@ -69,13 +78,24 @@ def run(returns, tradable, members, news, calendar, closes, start, end, kind='pr
         if pending is not None:
             target,formation=pending
             idx=position.index.union(target.index); old=position.reindex(idx,fill_value=0); desired=target.reindex(idx,fill_value=0)*nav
+            if freeze_long_when is not None and freeze_long_when(formation):
+                held_long=idx[(old>0)|(target.reindex(idx,fill_value=0)>0)]
+                desired.loc[held_long]=old.loc[held_long]
+            frozen_indices=set(freeze_indices_when(formation)) if freeze_indices_when is not None else set()
+            if frozen_indices:
+                frozen_mask=idx.isin(frozen_indices);desired.loc[idx[frozen_mask]]=old.loc[idx[frozen_mask]]
             can_trade=tradable.loc[date].reindex(idx,fill_value=False).copy()
             if missing_handler is not None and missing_handler.pending:
                 can_trade.loc[can_trade.index.isin(missing_handler.pending)]=False
                 if getattr(missing_handler,'require_action_audit',False) and ((desired-old).abs()>1e-12).any():
                     raise PathIncomplete(f'{date.date()} cannot safely rebalance during pending valuation: {sorted(missing_handler.pending)}',rows,diagnostics)
             delta=desired-old; bad=delta[(delta.abs()>1e-12)&(~can_trade)]
-            if len(bad):
+            if len(bad) and require_complete_orders:
+                raise PathIncomplete(f'{date.date()} untradeable orders: {list(bad.index)}',rows,diagnostics)
+            if len(bad) and allow_partial_orders:
+                diagnostics.append(dict(formation=formation,execution=date,eligible=len(target),reason='unfilled orders: '+','.join(map(str,bad.index))))
+                desired=desired.where(can_trade,old)
+            elif len(bad):
                 # A full basket cannot be executed: liquidate tradable existing positions.
                 # Untradeable holdings remain until a later opportunity; never fake a fill.
                 diagnostics.append(dict(formation=formation,execution=date,eligible=len(target),reason='untradeable orders: '+','.join(map(str,bad.index))))
@@ -91,6 +111,24 @@ def run(returns, tradable, members, news, calendar, closes, start, end, kind='pr
                     if mid+cost*(target_w*mid-old).abs().sum()>nav: high=mid
                     else: low=mid
                 desired=target_w*low
+            if post_fee_targets:
+                fixed=(~can_trade)|idx.isin(frozen_indices)
+                if freeze_long_when is not None and freeze_long_when(formation): fixed=fixed|((old>0)|(target.reindex(idx,fill_value=0)>0))
+                target_w=target.reindex(idx,fill_value=0.)
+                def sized_target(equity):
+                    trial=(target_w*equity).where(~fixed,old)
+                    if max_gross_target is not None and capped_hedge_id in trial.index and not bool(fixed.loc[capped_hedge_id]) and trial.loc[capped_hedge_id]<0:
+                        other_gross=trial.drop(capped_hedge_id).abs().sum()
+                        allowed=max(0.,max_gross_target*equity-other_gross)
+                        if max_hedge_target is not None: allowed=min(allowed,max_hedge_target*equity)
+                        trial.loc[capped_hedge_id]=-min(-trial.loc[capped_hedge_id],allowed)
+                    return trial
+                low,high=0.,nav
+                for _ in range(60):
+                    mid=(low+high)/2; trial=sized_target(mid)
+                    if mid+cost*(trial-old).abs().sum()>nav:high=mid
+                    else:low=mid
+                desired=sized_target(low)
             delta=desired-old
             turnover=delta.abs().sum()/before; fee=delta.abs().sum()*cost; nav-=fee; position=desired[desired.abs()>1e-12]; pending=None
         if nav<=0: raise PathIncomplete('Portfolio equity exhausted',rows,diagnostics)

@@ -1,0 +1,21 @@
+{
+  "research_start": "2010-01-01",
+  "research_end": "2025-12-31",
+  "smoke_start": "2023-01-03",
+  "smoke_end": "2023-01-31",
+  "smoke_rows_per_source": 60,
+  "chunk_days": 7,
+  "coverage_probe_rows_per_year": 2,
+  "statement_timeout_ms": 45000,
+  "output": "result/data_audit/news",
+  "persist_event_text": false,
+  "sentiment_scales": {},
+  "note": "Separate news configuration; frozen config/settings.json is read-only. Coverage probes are presence evidence, not population counts.",
+  "price_warmup_months": 18,
+  "related_rows_limit": 600,
+  "related_text_prefix_chars": 8192,
+  "field_pit_mode": "source_field_v2",
+  "coverage_policy": "no_NoNews_without_independent_complete_source_entity_evidence",
+  "scope": "targeted_2023_historical_SP500_not_backtest",
+  "comparison_baseline": "result/data_audit/news/run_1794535953833463000/run_summary.json"
+}

@@ -1,0 +1,80 @@
+{
+  "stable_direction_consistent_drift": [],
+  "initial_reaction_association_types": [
+    "Analyst Revisions",
+    "Earnings / Guidance",
+    "Financing / Capital Structure",
+    "Insider Transactions",
+    "M&A / Restructuring",
+    "Management / Governance",
+    "Operations / Demand / Customers",
+    "Other / Unclassified"
+  ],
+  "conditional_reversal_cells": 1,
+  "incremental_significant_terms": {
+    "ESS": [
+      {
+        "split": "2022_2025_previously_observed",
+        "horizon": "late",
+        "benchmark": "market",
+        "estimate": -0.0059626889825888,
+        "q_value": 0.0402496764168582
+      }
+    ],
+    "Event_Type_Joint": [
+      {
+        "split": "2010_2021",
+        "horizon": "medium",
+        "benchmark": "market",
+        "estimate": 27.389786770440836,
+        "q_value": 0.0100560909611037
+      },
+      {
+        "split": "2022_2025_previously_observed",
+        "horizon": "medium",
+        "benchmark": "industry",
+        "estimate": 26.315251586145436,
+        "q_value": 0.0148551469761647
+      }
+    ],
+    "InitialReactionZ": [
+      {
+        "split": "2010_2021",
+        "horizon": "late",
+        "benchmark": "market",
+        "estimate": -0.0011834458840534,
+        "q_value": 0.042415338301422
+      }
+    ],
+    "ESS_x_InitialReactionZ": [],
+    "LogVendorSimilarityDays": []
+  },
+  "ess_native_availability_by_year": {
+    "2010": 0.2618515113402124,
+    "2011": 0.2544897495993188,
+    "2012": 0.24391838641477925,
+    "2013": 0.2328630561626367,
+    "2014": 0.20736652941748607,
+    "2015": 0.20347095464358733,
+    "2016": 0.20212614323620448,
+    "2017": 0.186775756664491,
+    "2018": 0.1930797707497489,
+    "2019": 0.20207476087830123,
+    "2020": 0.18952901914431597,
+    "2021": 0.2051337564367273,
+    "2022": 0.24537158637482134,
+    "2023": 0.23534910995167038,
+    "2024": 0.2322764878587935,
+    "2025": 0.22437333059379494
+  },
+  "independent_economic_events_verified": false,
+  "material_updates_identifiable": false,
+  "cross_source_fact_diffusion_identifiable": false,
+  "second_strategy_supported": false,
+  "reason": "retrospective annotations, unknown fact clusters and non-pristine validation period; associations are not executable alpha",
+  "conditional_reversal_types": [
+    "Analyst Revisions"
+  ],
+  "replicated_mechanism_research_candidates_supported": false,
+  "second_strategy_scope": "No verified tradable strategy is established; replicated retrospective cells may support further evidence validation."
+}

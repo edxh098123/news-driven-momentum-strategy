@@ -1,0 +1,25 @@
+{
+  "status": "finished",
+  "out": "/Users/edward/Desktop/news-driven/result/news_only/run_1794547316521639000",
+  "start": "2010-01-01",
+  "end": "2025-12-31",
+  "price_benchmark_rerun": false,
+  "complete_blocks": 1470,
+  "failed_blocks": 0,
+  "query_count": 1902,
+  "elapsed_seconds": 4156.55,
+  "frozen_changed": [],
+  "execution_status": "finished",
+  "research_status": "completed_with_incomplete_portfolio_paths",
+  "path_statuses": {
+    "strict_complete": 61,
+    "strict_incomplete": 30
+  },
+  "version_A_cash_paths": 42,
+  "meaningful_complete_version_B_paths": 19,
+  "tests_passed": 130,
+  "final_validation": "validation/validation_summary.json",
+  "human_report": "research/news_only_directional_results.md",
+  "raw_prices_saved": false,
+  "raw_text_saved": false
+}

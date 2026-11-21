@@ -1,0 +1,42 @@
+{
+  "status": "DIAGNOSTICS_COMPLETE_WITH_LIMITATIONS",
+  "output": "result/news_event_diagnostics/run_20261116_event_study",
+  "final_analysis_and_recovery_seconds": 325.98201945800065,
+  "source_blocks": 96,
+  "failed_blocks": [],
+  "validation": {
+    "passed": true,
+    "paired_parts": 507,
+    "event_rows": 44949960,
+    "unique_native_event_ids": 44949960,
+    "raw_native_candidates_not_proven_independent_economic_events": true,
+    "protected_files_checked": 3868,
+    "protected_files_changed": [],
+    "source_blocks": 96,
+    "failed_source_blocks": 0,
+    "statistical_test_rows": 4451,
+    "eligible_p_values": 3716,
+    "BH_significant": 279,
+    "BY_significant": 211,
+    "actual_initial_label_rows": 44932841,
+    "actual_late_label_rows": 44016301,
+    "raw_text_persisted": false,
+    "historical_portfolio_backtests": 0
+  },
+  "raw_text_saved": false,
+  "portfolio_backtests": 0,
+  "strict_pit_upgrades": 0,
+  "independent_economic_events_verified": false,
+  "runtime_note": "Final phase measured by monotonic clock. Earlier extraction was interrupted and wall-clock logs include long inactive intervals; no exact combined CPU/runtime total is claimed.",
+  "incomplete_evidence": [
+    "historical annotation vintages/known-at mappings",
+    "independent economic fact clusters/material updates/cross-source diffusion",
+    "unresolved individual price windows",
+    "post-terminal cash continuation is a separate assumption sensitivity"
+  ],
+  "statistics_cache_reused_for_finalization": true,
+  "offline_test_count": 177,
+  "offline_test_log": "logs/news_event_full_regression_final.log",
+  "security_identifier_unit": "historical PERMNO; legal issuer/economic-fact independence not verified",
+  "signal_composition_audit": "original_signal_audit.json"
+}

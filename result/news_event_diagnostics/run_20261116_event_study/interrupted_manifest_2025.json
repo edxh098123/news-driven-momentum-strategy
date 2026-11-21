@@ -1,0 +1,18 @@
+{
+  "source": "ravenpack",
+  "month": "2025-01-01",
+  "stop_exclusive": "2026-01-01",
+  "period": "annual",
+  "status": "failed",
+  "raw_or_grouped_rows": 0,
+  "mapped_rows": 0,
+  "new_native_events": 0,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 0,
+  "ambiguous_mapping": 0,
+  "archived_observations": 0,
+  "error_type": "PendingRollbackError",
+  "sqlstate": null,
+  "error_primary": "Can't reconnect until invalid transaction is rolled back.  Please rollback() fully before proceeding (Background on this error at: https://sqlalche.me/e/20/8s2b)",
+  "seconds": 0.00041216600220650434
+}

@@ -1,0 +1,1 @@
+Preliminary output only: diagnostic beta and volatility estimates included CRSP multi-period P1 observations as if one-day returns. Do not use. The corrected run excludes P-series observations from daily features and is in the run_* subdirectory.

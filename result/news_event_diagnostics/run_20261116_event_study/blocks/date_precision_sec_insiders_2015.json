@@ -1,0 +1,13 @@
+{
+  "source": "sec_insiders",
+  "year": 2015,
+  "before_native_events": 38670,
+  "after_native_events": 38621,
+  "boundary_supplement_candidates": 0,
+  "unavailable_physical_label_rows": 0,
+  "old_file_sha256": {
+    "sec_insiders_2015_0000_0e3b1f20522bf6f5.parquet": "84a62d7d59279856607d2ec981e6bd3b609c9c97ac859ddaa02ea6dea69f8489"
+  },
+  "purchase_action_evidence": true,
+  "complete": true
+}

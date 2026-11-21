@@ -1,0 +1,112 @@
+first_source,event_type,ess_missing,relevance_band,lagged_size_band,n
+ibes,Analyst Revisions,true,UNKNOWN,6.0,2369
+ibes,Analyst Revisions,true,UNKNOWN,9.0,570
+ravenpack,Other / Unclassified,true,RELEVANCE_LT_90,8.0,91079
+ravenpack,Other / Unclassified,true,RELEVANCE_LT_90,7.0,70975
+ravenpack,Earnings / Guidance,false,RELEVANCE_LT_90,8.0,809
+ravenpack,Other / Unclassified,true,RELEVANCE_GE_90,6.0,3424
+ravenpack,Other / Unclassified,false,RELEVANCE_LT_90,7.0,9704
+ravenpack,Other / Unclassified,false,RELEVANCE_GE_90,7.0,10858
+ravenpack,Earnings / Guidance,false,RELEVANCE_GE_90,6.0,511
+ravenpack,Other / Unclassified,false,RELEVANCE_GE_90,8.0,5915
+ravenpack,M&A / Restructuring,false,RELEVANCE_LT_90,7.0,223
+ravenpack,Other / Unclassified,false,RELEVANCE_LT_90,8.0,10177
+ravenpack,Litigation / Regulatory,false,RELEVANCE_GE_90,6.0,25
+ravenpack,M&A / Restructuring,false,RELEVANCE_LT_90,8.0,258
+ravenpack,Analyst Revisions,false,RELEVANCE_GE_90,6.0,211
+ravenpack,Management / Governance,false,RELEVANCE_GE_90,7.0,427
+ravenpack,Insider Transactions,false,RELEVANCE_GE_90,6.0,91
+ravenpack,M&A / Restructuring,false,RELEVANCE_GE_90,6.0,8
+ravenpack,Analyst Revisions,false,RELEVANCE_LT_90,6.0,35
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_GE_90,6.0,62
+ravenpack,Earnings / Guidance,false,RELEVANCE_LT_90,7.0,937
+ravenpack,Management / Governance,false,RELEVANCE_LT_90,8.0,215
+ravenpack,Financing / Capital Structure,false,RELEVANCE_LT_90,6.0,20
+ravenpack,Management / Governance,false,RELEVANCE_GE_90,8.0,252
+ravenpack,Management / Governance,false,RELEVANCE_LT_90,7.0,89
+ravenpack,Financing / Capital Structure,false,RELEVANCE_GE_90,6.0,50
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_LT_90,6.0,5
+ciq_transcripts,Earnings / Guidance,true,UNKNOWN,7.0,23
+ciq_transcripts,Other / Unclassified,true,UNKNOWN,6.0,4
+ciq_transcripts,Earnings / Guidance,true,UNKNOWN,8.0,4
+ciq_keydev,Other / Unclassified,true,UNKNOWN,7.0,129
+ciq_keydev,Operations / Demand / Customers,true,UNKNOWN,8.0,4
+ciq_keydev,Management / Governance,true,UNKNOWN,7.0,19
+ciq_keydev,Earnings / Guidance,true,UNKNOWN,7.0,75
+ciq_keydev,Financing / Capital Structure,true,UNKNOWN,6.0,1
+ciq_keydev,Other / Unclassified,true,UNKNOWN,8.0,50
+ciq_keydev,Operations / Demand / Customers,true,UNKNOWN,7.0,4
+ciq_keydev,Earnings / Guidance,true,UNKNOWN,8.0,8
+ciq_keydev,Management / Governance,true,UNKNOWN,8.0,2
+sec,Other / Unclassified,true,UNKNOWN,6.0,32
+sec,Other / Unclassified,true,UNKNOWN,9.0,2
+sec_insiders,Insider Transactions,true,UNKNOWN,6.0,206
+sec_insiders,Insider Transactions,true,UNKNOWN,9.0,1
+ravenpack,Other / Unclassified,true,RELEVANCE_GE_90,9.0,386
+ravenpack,M&A / Restructuring,false,RELEVANCE_GE_90,9.0,11
+ravenpack,Analyst Revisions,false,RELEVANCE_GE_90,9.0,76
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_GE_90,9.0,87
+ravenpack,Litigation / Regulatory,false,RELEVANCE_LT_90,9.0,10
+ravenpack,Analyst Revisions,false,RELEVANCE_LT_90,9.0,8
+ravenpack,Litigation / Regulatory,false,RELEVANCE_GE_90,9.0,6
+ravenpack,Earnings / Guidance,false,RELEVANCE_GE_90,9.0,111
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_LT_90,9.0,54
+ravenpack,Insider Transactions,false,RELEVANCE_GE_90,9.0,2
+ravenpack,Financing / Capital Structure,false,RELEVANCE_LT_90,9.0,2
+ibes,Analyst Revisions,true,UNKNOWN,8.0,10117
+ibes,Analyst Revisions,true,UNKNOWN,7.0,28122
+ravenpack,Other / Unclassified,true,RELEVANCE_GE_90,7.0,8138
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_LT_90,7.0,284
+ravenpack,Other / Unclassified,true,RELEVANCE_GE_90,8.0,10876
+ravenpack,Litigation / Regulatory,false,RELEVANCE_GE_90,7.0,119
+ravenpack,Other / Unclassified,false,RELEVANCE_GE_90,6.0,1224
+ravenpack,Other / Unclassified,true,RELEVANCE_LT_90,6.0,3833
+ravenpack,Financing / Capital Structure,false,RELEVANCE_LT_90,7.0,255
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_LT_90,8.0,331
+ravenpack,M&A / Restructuring,false,RELEVANCE_GE_90,7.0,294
+ravenpack,Financing / Capital Structure,false,RELEVANCE_LT_90,8.0,69
+ravenpack,Analyst Revisions,false,RELEVANCE_GE_90,7.0,3310
+ravenpack,Analyst Revisions,false,RELEVANCE_GE_90,8.0,3666
+ravenpack,Earnings / Guidance,false,RELEVANCE_GE_90,7.0,4215
+ravenpack,Litigation / Regulatory,false,RELEVANCE_LT_90,8.0,146
+ravenpack,M&A / Restructuring,false,RELEVANCE_GE_90,8.0,182
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_GE_90,8.0,469
+ravenpack,Operations / Demand / Customers,false,RELEVANCE_GE_90,7.0,414
+ravenpack,Management / Governance,false,RELEVANCE_GE_90,6.0,39
+ravenpack,Financing / Capital Structure,false,RELEVANCE_GE_90,8.0,764
+ravenpack,Financing / Capital Structure,false,RELEVANCE_GE_90,7.0,712
+ravenpack,Litigation / Regulatory,false,RELEVANCE_LT_90,7.0,79
+ravenpack,Insider Transactions,false,RELEVANCE_GE_90,8.0,309
+ravenpack,Insider Transactions,false,RELEVANCE_GE_90,7.0,1058
+ravenpack,Earnings / Guidance,false,RELEVANCE_GE_90,8.0,2221
+ravenpack,Other / Unclassified,false,RELEVANCE_LT_90,6.0,319
+ravenpack,Analyst Revisions,false,RELEVANCE_LT_90,7.0,776
+ravenpack,Analyst Revisions,false,RELEVANCE_LT_90,8.0,580
+ravenpack,Earnings / Guidance,false,RELEVANCE_LT_90,6.0,70
+ravenpack,Litigation / Regulatory,false,RELEVANCE_GE_90,8.0,198
+ravenpack,Insider Transactions,false,RELEVANCE_LT_90,7.0,3
+ciq_transcripts,Other / Unclassified,true,UNKNOWN,7.0,16
+ciq_transcripts,Other / Unclassified,true,UNKNOWN,8.0,9
+ciq_transcripts,Analyst Revisions,true,UNKNOWN,7.0,2
+ciq_transcripts,Earnings / Guidance,true,UNKNOWN,6.0,2
+ciq_keydev,Operations / Demand / Customers,true,UNKNOWN,6.0,1
+ciq_keydev,Earnings / Guidance,true,UNKNOWN,6.0,7
+ciq_keydev,Financing / Capital Structure,true,UNKNOWN,7.0,19
+ciq_keydev,Analyst Revisions,true,UNKNOWN,7.0,2
+ciq_keydev,Other / Unclassified,true,UNKNOWN,6.0,3
+ciq_keydev,M&A / Restructuring,true,UNKNOWN,7.0,1
+ciq_keydev,Financing / Capital Structure,true,UNKNOWN,8.0,2
+sec,Other / Unclassified,true,UNKNOWN,7.0,347
+sec,Other / Unclassified,true,UNKNOWN,8.0,100
+sec,Other / Unclassified,true,UNKNOWN,UNKNOWN,1
+sec_insiders,Insider Transactions,true,UNKNOWN,7.0,2297
+sec_insiders,Insider Transactions,true,UNKNOWN,8.0,712
+ravenpack,Other / Unclassified,true,RELEVANCE_LT_90,9.0,14907
+ravenpack,Other / Unclassified,false,RELEVANCE_LT_90,9.0,1281
+ravenpack,Other / Unclassified,false,RELEVANCE_GE_90,9.0,494
+ravenpack,M&A / Restructuring,false,RELEVANCE_LT_90,9.0,19
+ravenpack,Management / Governance,false,RELEVANCE_LT_90,9.0,2
+ravenpack,Earnings / Guidance,false,RELEVANCE_LT_90,9.0,94
+ravenpack,Management / Governance,false,RELEVANCE_GE_90,9.0,7
+ravenpack,M&A / Restructuring,false,RELEVANCE_LT_90,6.0,2
+ravenpack,Insider Transactions,false,RELEVANCE_LT_90,8.0,4

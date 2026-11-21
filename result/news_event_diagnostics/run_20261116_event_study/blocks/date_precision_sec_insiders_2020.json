@@ -1,0 +1,13 @@
+{
+  "source": "sec_insiders",
+  "year": 2020,
+  "before_native_events": 36298,
+  "after_native_events": 36303,
+  "boundary_supplement_candidates": 0,
+  "unavailable_physical_label_rows": 446,
+  "old_file_sha256": {
+    "sec_insiders_2020_0000_9b695daa60ac1942.parquet": "34ba3b8b04bf77621a5776881992fd74834373d8f2d2ee321ad8bb0833ba2a19"
+  },
+  "purchase_action_evidence": true,
+  "complete": true
+}

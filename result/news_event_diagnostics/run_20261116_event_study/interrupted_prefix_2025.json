@@ -1,0 +1,201 @@
+{
+  "year": 2025,
+  "completed_quarters": 3,
+  "trace": "logs/news_event_resume1.log",
+  "trace_sha256": "100635f3de4c480ab1047a941c53012c8a618b1797001f4c3ec8f40cf8ec8d99",
+  "logged_native_rows": {
+    "1": 699162,
+    "2": 682965,
+    "3": 672831,
+    "4": 572296
+  },
+  "published_native_rows": {
+    "1": 699162,
+    "2": 682965,
+    "3": 672831,
+    "4": 670732
+  },
+  "paired_parts": [
+    {
+      "part": "ravenpack_2025_0006_05f2071dbc7f004d.parquet",
+      "rows": 97480,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "05f2071dbc7f004d4616daf4f4bd0049969a91dd9f25385629f25fcaff5b0e20"
+    },
+    {
+      "part": "ravenpack_2025_0005_665caa2782c1d592.parquet",
+      "rows": 99421,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "665caa2782c1d5927430c0aeec6e8dc72e1a92412a255ecd5d1120245718d73f"
+    },
+    {
+      "part": "ravenpack_2025_0005_034a5d941a2c9b33.parquet",
+      "rows": 97413,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "034a5d941a2c9b3388baa4c9b374f5c82ac816c22bc972f90c22d16858499cdb"
+    },
+    {
+      "part": "ravenpack_2025_0002_731e4514de05146b.parquet",
+      "rows": 79890,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "731e4514de05146b6e555520027c944bec23f261ab5af6887b4dad69766e2cd8"
+    },
+    {
+      "part": "ravenpack_2025_0003_aa99d50a6ceab531.parquet",
+      "rows": 99688,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "aa99d50a6ceab53142b82ed586a5292b11bf937183c270afa0eb31b32fe849e5"
+    },
+    {
+      "part": "ravenpack_2025_0000_c65e691c74aa76d2.parquet",
+      "rows": 99002,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "c65e691c74aa76d2fe23141a821cf0cf6ebc5a139796851fd8ea4b7e235338a0"
+    },
+    {
+      "part": "ravenpack_2025_0002_5c61a331cc87f58d.parquet",
+      "rows": 83634,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "5c61a331cc87f58d4f2f9e5a48fc336743d7e69741119f249097db8840e9d5f1"
+    },
+    {
+      "part": "ravenpack_2025_0003_96cd64072d9355bb.parquet",
+      "rows": 97877,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "96cd64072d9355bb9643695dc53ef28b4b3af7e7d6a3eea8d0e89afdea3388d5"
+    },
+    {
+      "part": "ravenpack_2025_0001_04523dca4f4ee641.parquet",
+      "rows": 98622,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "04523dca4f4ee64165f4332bc3ca2d39837cf7247ff892eef61351c27be22b63"
+    },
+    {
+      "part": "ravenpack_2025_0002_32877a7ce9e0b7ae.parquet",
+      "rows": 92484,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "32877a7ce9e0b7ae7b1ae76f3b32ee8e7d0feb0dd6321d2b11995c831dd52f62"
+    },
+    {
+      "part": "ravenpack_2025_0007_34efe0ab9d9d647c.parquet",
+      "rows": 10271,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "34efe0ab9d9d647cb5ab34ffc7d1abf23c53f126b1364751606e0fbaf653d664"
+    },
+    {
+      "part": "ravenpack_2025_0002_be6ebbb428fdef1e.parquet",
+      "rows": 80123,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "be6ebbb428fdef1e227442cc1bda84ac6d79a42a013b88e03691e82dc76a63bd"
+    },
+    {
+      "part": "ravenpack_2025_0000_03d3adf820faf7d3.parquet",
+      "rows": 99881,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "03d3adf820faf7d3c0ac14426f7e14ed5c7a2fe1008c4ec0b47fbe02cd1681ea"
+    },
+    {
+      "part": "ravenpack_2025_0005_76ce217fe5b8fb51.parquet",
+      "rows": 98910,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "76ce217fe5b8fb5125df6d4efac548f7ec53c6d3d8326bedff8d8e8ef85d0117"
+    },
+    {
+      "part": "ravenpack_2025_0003_6cb6e61142265916.parquet",
+      "rows": 98092,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "6cb6e61142265916bf739b8b05880c004b98d23a4f5862608ecdec1d85bea2c5"
+    },
+    {
+      "part": "ravenpack_2025_0001_aff876df42fe7de4.parquet",
+      "rows": 98909,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "aff876df42fe7de47f6d53864e3c088942a045cdb7428f4d4ff3ea1210d4376c"
+    },
+    {
+      "part": "ravenpack_2025_0001_5e11e60fe43f964b.parquet",
+      "rows": 98466,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "5e11e60fe43f964b823f0be0ff9da52dd8c9dce20e26e7aed5792b5bec60bdb6"
+    },
+    {
+      "part": "ravenpack_2025_0006_d8109772c11999f9.parquet",
+      "rows": 98296,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "d8109772c11999f9d1d7ed1de100ea009a02f69230cb14b550185305b49297c1"
+    },
+    {
+      "part": "ravenpack_2025_0001_199e53316c372e2b.parquet",
+      "rows": 98391,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "199e53316c372e2b06a6ffcd464d73bdd974cb15888ea762c4414ec59c4cb40b"
+    },
+    {
+      "part": "ravenpack_2025_0006_6d5a22abcebfcbd9.parquet",
+      "rows": 98436,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "6d5a22abcebfcbd96af02c8df03fcb95e4ed02e6457578cb66800c8c3ca0e960"
+    },
+    {
+      "part": "ravenpack_2025_0004_eb9c2276e447e6e0.parquet",
+      "rows": 96038,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "eb9c2276e447e6e0525e21cd3436d427f307ce0879b94937383e07310c4de8d2"
+    },
+    {
+      "part": "ravenpack_2025_0004_c2fd1fa26197649f.parquet",
+      "rows": 97700,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "c2fd1fa26197649f612a0bef6065aa252fdbe0f3c30e85534371f3be5e6199ce"
+    },
+    {
+      "part": "ravenpack_2025_0006_7d4f3e972e1f5a38.parquet",
+      "rows": 99077,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "7d4f3e972e1f5a380a4eb4556bcdb1ff3eb0a8de247e918f73c75876d3e4a2c0"
+    },
+    {
+      "part": "ravenpack_2025_0007_4267564f4f3b5639.parquet",
+      "rows": 29678,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "4267564f4f3b5639873dadef12819a36f546c7fbfffb8babad78c748d2724d3a"
+    },
+    {
+      "part": "ravenpack_2025_0003_c676e5100483a61d.parquet",
+      "rows": 89456,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "c676e5100483a61d50306e999d23093cb1b0a0e36e2c06fe322610ced72dab17"
+    },
+    {
+      "part": "ravenpack_2025_0004_5e44fec05a1b8554.parquet",
+      "rows": 95919,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "5e44fec05a1b8554291c2a582c591ae14054e07096176af2d008c8b721d24f38"
+    },
+    {
+      "part": "ravenpack_2025_0005_d9a296a261060737.parquet",
+      "rows": 97166,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "d9a296a2610607375fc1e4462c3d03f1d8afb018477e1ad65026a939f1bba828"
+    },
+    {
+      "part": "ravenpack_2025_0004_5cad993b26a15b0b.parquet",
+      "rows": 97300,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "5cad993b26a15b0b7ecd0cdf493952fc9877f78fb57564157072c8413cea0cfb"
+    },
+    {
+      "part": "ravenpack_2025_0000_5ae86116f7c7eb27.parquet",
+      "rows": 98070,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "5ae86116f7c7eb276c9e98cc831e8ac06b574af3133d3c7386bcc92552f97b4f"
+    },
+    {
+      "part": "ravenpack_2025_0000_4ecca7128685d21e.parquet",
+      "rows": 100000,
+      "paired_ids_equal": true,
+      "event_ids_sha256": "4ecca7128685d21e50bbd15866a608a5a1240a436c14cde7875c804756bd1692"
+    }
+  ],
+  "raw_mapping_counters": "not persisted at interruption; unknown"
+}

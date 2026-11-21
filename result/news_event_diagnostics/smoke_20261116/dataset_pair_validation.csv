@@ -1,0 +1,9 @@
+part,master_rows,return_rows,identical_event_id_order
+ciq_keydev_2023_01_0000.parquet,327,327,True
+ciq_transcripts_2023_01_0000.parquet,60,60,True
+datefix_ibes_2023.parquet,41178,41178,True
+datefix_sec_2023.parquet,482,482,True
+datefix_sec_insiders_2023_588ea5f1.parquet,3216,3216,True
+ravenpack_2023_01_0000.parquet,100000,100000,True
+ravenpack_2023_01_0001.parquet,93298,93298,True
+ravenpack_2023_01_0002.parquet,75578,75578,True

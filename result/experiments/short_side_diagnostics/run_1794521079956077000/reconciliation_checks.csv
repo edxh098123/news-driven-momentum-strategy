@@ -1,0 +1,23 @@
+portfolio,policy,borrow,max_accounting_error,assumed_financing_cost_excluded,pending_days,check_type,comparison,days,mismatch_days,first_divergence,definition
+A,fixed,0.0,1.942890293094024e-16,True,1.0,daily_pnl_reconciliation,,,,,
+A,fixed,0.005,3.174543961037557e-16,True,1.0,daily_pnl_reconciliation,,,,,
+A,fixed,0.01,2.576064361825558e-16,True,1.0,daily_pnl_reconciliation,,,,,
+A,fixed,0.02,2.706168622523819e-16,True,1.0,daily_pnl_reconciliation,,,,,
+A,fixed,0.05,2.714842239903703e-16,True,1.0,daily_pnl_reconciliation,,,,,
+B,fixed,0.01,2.246466901389965e-16,True,1.0,daily_pnl_reconciliation,,,,,
+C,fixed,0.01,2.8969882048812683e-16,True,1.0,daily_pnl_reconciliation,,,,,
+A,beta,0.01,2.8015784137025435e-16,True,1.0,daily_pnl_reconciliation,,,,,
+B,beta,0.01,1.9775847626135598e-16,True,1.0,daily_pnl_reconciliation,,,,,
+C,beta,0.01,2.96637714392034e-16,True,1.0,daily_pnl_reconciliation,,,,,
+,fixed,,,,,long_book_reconciliation,A-B,3320.0,0.0,,same security IDs and normalized within-long-sleeve weights
+,fixed,,,,,long_book_reconciliation,C-B,4025.0,0.0,,same security IDs and normalized within-long-sleeve weights
+,fixed,,,,,long_book_reconciliation,C-A,3320.0,0.0,,same security IDs and normalized within-long-sleeve weights
+,beta,,,,,long_book_reconciliation,A-B,3320.0,0.0,,same security IDs and normalized within-long-sleeve weights
+,beta,,,,,long_book_reconciliation,C-B,4025.0,0.0,,same security IDs and normalized within-long-sleeve weights
+,beta,,,,,long_book_reconciliation,C-A,3320.0,0.0,,same security IDs and normalized within-long-sleeve weights
+A,vol,0.01,2.6367796834847473e-16,True,1.0,daily_pnl_reconciliation,,,,,
+B,vol,0.01,2.3245294578089215e-16,True,1.0,daily_pnl_reconciliation,,,,,
+C,vol,0.01,2.775557561562891e-16,True,1.0,daily_pnl_reconciliation,,,,,
+,vol,,,,,long_book_reconciliation,A-B,3320.0,0.0,,same security IDs and normalized within-long-sleeve weights
+,vol,,,,,long_book_reconciliation,C-B,4025.0,0.0,,same security IDs and normalized within-long-sleeve weights
+,vol,,,,,long_book_reconciliation,C-A,3320.0,0.0,,same security IDs and normalized within-long-sleeve weights

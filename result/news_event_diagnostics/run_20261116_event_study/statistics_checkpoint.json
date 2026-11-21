@@ -1,0 +1,58 @@
+{
+  "complete": true,
+  "dataset_signature": "6ba432e7213206f326dcd2c23e637abfb0fd286d367189d7c40c3f629ded44a0",
+  "native_rows": 44949960,
+  "test_rows": 4451,
+  "config": {
+    "start": "2010-01-01",
+    "end": "2025-12-31",
+    "price_warm_start": "2009-01-01",
+    "original_run": "result/news_only/run_1794547316521639000",
+    "method_a_run": "result/news_only/method_a_1794800827439189000",
+    "sources": [
+      "ravenpack",
+      "ciq_keydev",
+      "ciq_transcripts",
+      "sec",
+      "sec_insiders",
+      "ibes"
+    ],
+    "chunksize": 100000,
+    "cash_interest_after_verified_terminal_settlement": 0,
+    "minimum_group_events": 50,
+    "minimum_group_companies": 10,
+    "minimum_group_date_blocks": 12,
+    "date_cluster": "calendar_month",
+    "fdr": 0.05,
+    "windows": {
+      "pre": [
+        -5,
+        -1
+      ],
+      "initial": [
+        0,
+        1
+      ],
+      "early": [
+        2,
+        5
+      ],
+      "medium": [
+        6,
+        21
+      ],
+      "late": [
+        22,
+        63
+      ]
+    },
+    "split": [
+      "2010_2021",
+      "2022_2025_previously_observed"
+    ],
+    "selection": "all targeted structured company observations; no macro scan, no text, no return-based selection"
+  },
+  "statistics_sha256": "4f693da58fb07afcf6d53fa996c43d2b93651de76c150854aecbf3bb6d15bf39",
+  "counts_sha256": "57198104a101291c2a8e5b40811ef3cc70e787119505f83c2787353315905628",
+  "validation": "All declared test families and primary cells present; global BH/BY recomputed; population and input modification times checked. Independent economic fact identity remains unverified."
+}

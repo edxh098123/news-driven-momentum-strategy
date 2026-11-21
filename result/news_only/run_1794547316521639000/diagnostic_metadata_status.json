@@ -1,0 +1,7 @@
+{
+  "company_field": "issuernm",
+  "industry_field": "siccd",
+  "market_cap_field": "dlycap",
+  "purpose": "posthoc grouping only; not available to signal/selector",
+  "ambiguous_names_not_first_matched": true
+}

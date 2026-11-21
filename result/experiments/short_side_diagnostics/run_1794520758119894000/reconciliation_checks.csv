@@ -1,0 +1,14 @@
+portfolio,policy,borrow,max_accounting_error,assumed_financing_cost_excluded,pending_days
+A,fixed,0.0,1.708702623837155e-16,True,1
+A,fixed,0.005,2.1152784385192192e-16,True,1
+A,fixed,0.01,2.220446049250313e-16,True,1
+A,fixed,0.02,2.2724877535296173e-16,True,1
+A,fixed,0.05,2.3418766925686896e-16,True,1
+B,fixed,0.01,2.246466901389965e-16,True,1
+C,fixed,0.01,2.896988204881268e-16,True,1
+A,beta,0.01,2.3418766925686896e-16,True,1
+B,beta,0.01,1.8366384801904445e-16,True,1
+C,beta,0.01,2.914335439641036e-16,True,1
+A,vol,0.01,2.220446049250313e-16,True,1
+B,vol,0.01,2.229119666630197e-16,True,1
+C,vol,0.01,3.0791341698588326e-16,True,1

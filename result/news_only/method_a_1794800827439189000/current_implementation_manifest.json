@@ -1,0 +1,7 @@
+{
+  "method/delisting_accounting.py": "a3846ebc9ed7f1fc719525942f6f334248555b6407131e10e2ebf380833ef412",
+  "method/news_only_evaluation.py": "b9aadec4e162be03cc75361c435c6b9ea8d5e4db7a41d154c2c2b7b7c2258585",
+  "method/news_method_a.py": "c309994fce32ae1117d8ed601a7d9cbf143e1cc55dfa3f26597b4fd560523a2c",
+  "experiments/recalculate_news_method_a.py": "29d3dfb059b46a8176bc6bfbab1efbd971d6df9da75e8868abc10a279c4c050e",
+  "tests/test_delisting_accounting.py": "d57f66b29586b8a88320a28215c03ca0c8f788449712a85af9287f4181514c1c"
+}

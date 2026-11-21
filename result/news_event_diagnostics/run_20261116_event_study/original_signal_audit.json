@@ -1,0 +1,18 @@
+{
+  "module": "data/news/history.py::aggregate_ravenpack; method/news_directional.py::source_score",
+  "old_neutral_definition": "NULL ESS or ESS = 0",
+  "missing_ess_role": "no signed numerator; retained total activity and prior 252-session denominator",
+  "diagnostic_correction": "missing, true neutral, conflicting and PIT-excluded states separate; original strategy untouched",
+  "diagnostic_native_population": {
+    "ravenpack_native_candidates": 38249804,
+    "raw_ess_present_candidates": 8428278,
+    "stock_gain_loss_candidates": 1893287,
+    "stock_gain_loss_share_of_ess_present": 0.2246350915335256,
+    "ess_missing_candidates": 29821526,
+    "ess_missing_and_no_raw_subtype": 29821526,
+    "high_relevance_raw_ess_presence": 0.6015565689259945,
+    "lower_relevance_raw_ess_presence": 0.09254489345785898,
+    "scope": "Current targeted native-event cohort, not the exact original physical-observation census",
+    "interpretation": "Observed co-missing taxonomy and ESS; not proof of a recoverable sentiment value. Price-move categories create an endogeneity risk; no event was filtered or relabeled after outcomes were inspected."
+  }
+}

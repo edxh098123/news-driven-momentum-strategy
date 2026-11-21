@@ -1,0 +1,12 @@
+date,permno,flag,duration,scenario,kind,assumed
+2010-01-27,10078,NA,DD,,observed_delisting_return,False
+2011-04-28,90609,NA,DD,,observed_delisting_return,False
+2012-05-25,77481,NA,DD,,observed_delisting_return,False
+2015-03-17,75646,NA,DD,,observed_delisting_return,False
+2016-03-03,79588,NA,DD,,observed_delisting_return,False
+2017-02-27,91650,NA,DD,,observed_delisting_return,False
+2020-10-05,61815,NA,DD,,observed_delisting_return,False
+2022-04-11,90805,NA,DD,,observed_delisting_return,False
+2022-04-11,92778,NA,DD,,observed_delisting_return,False
+2022-10-28,14295,NA,DD,,observed_delisting_return,False
+2023-03-13,90090,DG,MR,,unresolved_delisting,False

@@ -1,0 +1,17 @@
+{
+  "source": "ibes",
+  "month": "2025-01-01",
+  "stop_exclusive": "2026-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 369547,
+  "mapped_rows": 358441,
+  "new_native_events": 358441,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 11106,
+  "ambiguous_mapping": 0,
+  "archived_observations": 369547,
+  "repair": "failed metadata block only; saved price labels reused",
+  "labels_reused": 335685,
+  "focused_price_rows": 340741
+}

@@ -1,0 +1,13 @@
+side,horizon_sessions,eligible_formation_dates,candidate_slots,observations,excluded_slots,coverage_fraction,exclusion_reason
+bottom10,21,192,1920,1914,6,0.996875,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+top10,21,192,1920,1906,14,0.9927083333333333,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+short_candidate,21,192,5760,5749,11,0.9980902777777778,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+long_candidate,21,192,5760,5733,27,0.9953125,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+bottom10,63,190,1900,1878,22,0.988421052631579,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+top10,63,190,1900,1868,32,0.9831578947368421,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+short_candidate,63,190,5700,5658,42,0.9926315789473684,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+long_candidate,63,190,5700,5627,73,0.9871929824561404,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+bottom10,126,187,1870,1828,42,0.9775401069518717,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+top10,126,187,1870,1820,50,0.9732620320855615,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+short_candidate,126,187,5610,5523,87,0.9844919786096257,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"
+long_candidate,126,187,5610,5499,111,0.9802139037433155,"future price/return, P-series observation, or historical beta unavailable; end-of-sample truncated formations excluded"

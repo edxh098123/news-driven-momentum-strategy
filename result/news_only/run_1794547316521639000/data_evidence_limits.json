@@ -1,0 +1,10 @@
+{
+  "archive_zero_vs_no_news": "A complete targeted archive query defines database record counts only, not complete real-world news coverage. No absent record is a negative event or confirmed No-News.",
+  "event_unit": "RP vendor story/entity/event-index/category/analytics observation after exact selected-field DISTINCT; Form4 accession observation. Reprints with distinct story IDs are retained.",
+  "cross_source_overlap": "Same issuer/session flags are possible overlap only, not proof of independent or duplicate economic facts. Source contributions remain separate; no independent-fact claim.",
+  "dedup_counts": "Block raw_rows count DISTINCT selected observations. directional_field_census.csv separately measures physical/unique rows, duplicates and used-field nulls for admitted directional sources; unmeasured metadata-only fields remain unavailable, not zero.",
+  "missing_fields": "Directional-field census is explicit and status-checked. A per-field null census of unused metadata-only source fields is unavailable, not zero.",
+  "metadata_mapping": "CIQ, SEC8K, transcripts and IBES are targeted-ID coverage/count audits only in this implementation. Event-level mapping rate is not measured; whole-universe interval-link coverage is separate.",
+  "text": "No licensed raw full text or raw CRSP prices saved. No semantic polarity inferred from headers or unverified text.",
+  "borrow_financing": "Stock borrow availability is assumed only in explicitly labeled rate scenarios; cash/short proceeds earn zero; real financing and recall costs remain unverified."
+}

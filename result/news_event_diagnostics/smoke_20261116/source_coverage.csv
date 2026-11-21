@@ -1,0 +1,7 @@
+source,month,status,raw_or_grouped_rows,mapped_rows,new_native_events,duplicate_native_observations,mapping_unresolved,ambiguous_mapping,archived_observations,seconds,stop_exclusive,period
+ravenpack,2023-01-01,complete,275680,268876,268876,0,62,6742,275680,20.135719207988586,,
+ciq_keydev,2023-01-01,complete,408,408,327,0,0,0,408,1.0912374579929747,2023-02-01,monthly_smoke
+ciq_transcripts,2023-01-01,complete,60,60,60,0,0,0,60,0.2956494159880094,,
+sec,2023-01-01,complete,490,483,481,0,2,5,490,0.25061537500005215,2023-02-01,monthly_smoke
+sec_insiders,2023-01-01,complete,3233,3216,3216,0,5,12,3233,1.7322539589949884,,
+ibes,2023-01-01,complete,41178,41178,41178,0,0,0,41178,3.4582457079959568,,

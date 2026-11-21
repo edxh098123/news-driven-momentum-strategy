@@ -1,0 +1,7 @@
+version,source,positive,negative,neutral,total
+A,ravenpack,0,0,38249064,38249064
+A,ravenpack_macro,0,0,323318215,323318215
+A,sec_insiders,0,0,528604,528604
+B,ravenpack,3632206,2192749,32424109,38249064
+B,ravenpack_macro,0,0,323318215,323318215
+B,sec_insiders,9902,0,518702,528604

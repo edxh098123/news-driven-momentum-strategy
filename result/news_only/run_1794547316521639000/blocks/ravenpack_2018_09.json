@@ -1,0 +1,20 @@
+{
+  "source": "ravenpack",
+  "start": "2018-09-01",
+  "stop": "2018-10-01",
+  "fingerprint": "4a3ffed00628e1545c04da3f08b4629cfbaec2dbf41cc7c9710667b3f5800f1b",
+  "status": "archive_query_complete",
+  "raw_rows": 173698,
+  "mapped_rows": 166925,
+  "ambiguous": 6621,
+  "unresolved": 152,
+  "directional_A": 0,
+  "directional_B": 18299,
+  "technical_duplicate_policy": "SQL DISTINCT complete selected observation; reprints retained",
+  "feed_coverage": "UNKNOWN",
+  "no_news_certified": false,
+  "target_entities": 456,
+  "aggregation": "exact SQL sufficient statistics; no raw news persisted",
+  "sha256": "98a1abcc87ee332a80c467635dead43d4fa0ca8407b68033c696be683aa6802a",
+  "elapsed_seconds": 1.162
+}

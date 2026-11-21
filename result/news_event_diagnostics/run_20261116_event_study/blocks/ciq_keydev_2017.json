@@ -1,0 +1,15 @@
+{
+  "source": "ciq_keydev",
+  "month": "2017-01-01",
+  "stop_exclusive": "2018-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 4451,
+  "mapped_rows": 4168,
+  "new_native_events": 3378,
+  "duplicate_native_observations": 2,
+  "mapping_unresolved": 283,
+  "ambiguous_mapping": 0,
+  "archived_observations": 4451,
+  "seconds": 2.5480125000176486
+}

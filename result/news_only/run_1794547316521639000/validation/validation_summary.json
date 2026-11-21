@@ -1,0 +1,22 @@
+{
+  "csv_readable": 343,
+  "csv_errors": [],
+  "ledger_errors": [],
+  "invalid_full_period_metrics": [],
+  "frozen_files_checked": 86,
+  "frozen_changed": [],
+  "actual_paths": 91,
+  "path_statuses": {
+    "strict_complete": 61,
+    "strict_incomplete": 30
+  },
+  "source_blocks": 1470,
+  "source_block_statuses": {
+    "archive_query_complete": 1470
+  },
+  "study_formation_cutoff": "2009-12-31",
+  "original_diagnostics_preserved": true,
+  "scope_correction": "Exclude older warm-up forecasts only; no signal, position, cost, return path or strategy result modified",
+  "validation_code_sha256": "ebad8ea83f88f243e18547ca4544da64d7ef2f26a4048d1416682ae8b80880b8",
+  "plots": 18
+}

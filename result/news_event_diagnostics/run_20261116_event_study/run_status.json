@@ -1,0 +1,11 @@
+{
+  "status": "DIAGNOSTICS_COMPLETE_WITH_LIMITATIONS",
+  "validation_passed": true,
+  "report": "result/news_event_diagnostics/run_20261116_event_study/RESEARCH_REPORT.md",
+  "limitations": [
+    "historical annotation vintages/known-at mappings",
+    "independent economic fact clusters/material updates/cross-source diffusion",
+    "unresolved individual price windows",
+    "post-terminal cash continuation is a separate assumption sensitivity"
+  ]
+}

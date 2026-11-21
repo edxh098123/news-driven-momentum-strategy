@@ -1,0 +1,6 @@
+{
+  "policy_version": 3,
+  "files": 5,
+  "reclassified": 0,
+  "rule": "receipt/header creation/activation DATE are not asserted first public announcement; missing ESS evidence repaired consistently in paired tables; first_available metadata clocks and physical price labels retained"
+}

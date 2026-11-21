@@ -1,0 +1,2 @@
+days,cumulative_return,cumulative_gross_return,annualized_gross_return,annualized_return,volatility,sharpe,sortino,max_drawdown,alpha,beta,turnover,trade_cost,borrow_cost,average_gross,average_net,max_gross,min_net,max_net,cagr
+4024,7.283243760062078,7.283243760062078,0.14156755797665954,0.14156755797665954,0.17334152055904928,0.7715395336415224,1.0847849048530955,-0.33790428140483575,4.098284211995207e-16,0.999999999999997,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0,0.14126770401395383

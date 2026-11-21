@@ -1,0 +1,8 @@
+source,availability_evidence,strict_eligible,rows,events
+ciq_keydev,field_level_v2_partial_evidence,False,60,60
+ciq_transcripts,field_level_v2_partial_evidence,False,60,60
+ibes,field_level_v2_partial_evidence,False,60,60
+ravenpack,field_level_v2_partial_evidence,False,60,60
+ravenpack_macro,field_level_v2_partial_evidence,False,60,60
+sec,field_level_v2_partial_evidence,False,60,60
+sec_insiders,field_level_v2_partial_evidence,False,60,60

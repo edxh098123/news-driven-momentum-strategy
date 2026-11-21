@@ -1,0 +1,12 @@
+{
+  "output": "result/news_event_diagnostics/smoke_20261116",
+  "seconds": 23.076808000012534,
+  "smoke": true,
+  "blocks": 6,
+  "failed_blocks": [],
+  "protected_changes": [],
+  "queries": 9,
+  "raw_text_saved": false,
+  "portfolio_backtests": 0,
+  "method_a": "existing verified policy; unresolved windows excluded, no haircut scenarios"
+}

@@ -1,0 +1,4 @@
+horizon,mean_ic,ci_low,ci_high,months,block_months,replications,limitation
+5,-0.0022189855217236913,-0.01677263907117618,0.010774808856249145,197,6,1000,cross-sectional aggregation; overlapping horizons and few historical shocks remain
+21,-0.0028396845072468707,-0.013181488146089477,0.0060537277242351615,197,6,1000,cross-sectional aggregation; overlapping horizons and few historical shocks remain
+63,-0.00778758581590422,-0.019918945602723902,0.0046116300505228795,195,6,1000,cross-sectional aggregation; overlapping horizons and few historical shocks remain

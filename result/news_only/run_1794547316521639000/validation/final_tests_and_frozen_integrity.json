@@ -1,0 +1,12 @@
+{
+  "tests_passed": 130,
+  "test_command": "MPLCONFIGDIR=/private/tmp/news-driven-mpl-cache python -m unittest discover -s tests -q",
+  "test_seconds": 8.953,
+  "frozen_files_checked": 86,
+  "frozen_changed": [],
+  "executed_trading_function_matches_current_source": true,
+  "executed_signal_module_matches_current_source": true,
+  "main_exit_code": 0,
+  "data_raw_prices_saved": false,
+  "data_raw_text_saved": false
+}

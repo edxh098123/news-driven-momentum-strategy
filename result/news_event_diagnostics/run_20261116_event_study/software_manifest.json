@@ -1,0 +1,21 @@
+{
+  "python": "3.11.8 | packaged by conda-forge | (main, Feb 16 2024, 20:49:36) [Clang 16.0.6 ]",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "scipy": "1.11.4",
+  "pyarrow": "14.0.2",
+  "duckdb": "1.5.6",
+  "current_validated_code_sha256": {
+    "data/news/event_diagnostics.py": "3969144ae4851dae5a6aaa4cb7a649b8919c15efbfc7906a727b5eb6466f969e",
+    "data/news/event_date_repair.py": "1cc1718550baf464266abb5d586303ae7255610b92e206b574535530bd3d7f25",
+    "data/news/event_source_repair.py": "04d5acdd198209138e55171da133e1ce94c1eeebf3d0787249e9f79e6f9d2da2",
+    "data/news/event_validation.py": "51378315f2555e5cf0234d5ef4bb6a0731d4074834e7c54427eef1f9b4de4530",
+    "method/news_event_returns.py": "65f426f057942523ba96553c99b538a1db6d93a6d548db07371e2e11db97774f",
+    "method/news_event_study.py": "78f7b2fb0335e66d44f9635cba0157c1aaef43d921159be63886b7751d1fbe13",
+    "method/news_event_statistics.py": "dc1f8a4c91532a3a25088f8aa84d6a8ee7584edb422829345d3632cebf4c98df",
+    "method/news_event_curves.py": "a4b1dd10d8e6850b791de3945caaaefe3b86c5b9438d39fbd309c3f5e0068b37",
+    "experiments/run_news_event_diagnostics.py": "98f8ee7e0d82d40d413cbfa8d817adb83a32dc9c1651e88d20ddddaf39685548",
+    "config/news_event_diagnostics.json": "96404f9e8ac681c9f1c35e38b19093ae48a0d5189009522599301aa57af93baf"
+  },
+  "provenance_note": "Initial extraction encountered a connection failure and intermediate date precision corrections; attempt summaries and superseded parts retained. These hashes describe the validated implementation, not an immutable source commit for the first attempt."
+}

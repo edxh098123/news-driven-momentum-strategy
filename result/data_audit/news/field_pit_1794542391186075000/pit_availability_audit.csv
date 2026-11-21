@@ -1,0 +1,8 @@
+source,availability_evidence,strict_eligible,rows,events
+ciq_keydev,semantics_unverified,False,60,60
+ciq_transcripts,semantics_unverified,False,60,60
+ibes,semantics_unverified,False,60,60
+ravenpack,semantics_unverified,False,60,60
+ravenpack_macro,semantics_unverified,False,60,60
+sec,semantics_unverified,False,60,60
+sec_insiders,semantics_unverified,False,60,60

@@ -1,0 +1,15 @@
+{
+  "source": "sec_insiders",
+  "month": "2011-01-01",
+  "stop_exclusive": "2012-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 42307,
+  "mapped_rows": 41159,
+  "new_native_events": 41159,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 1067,
+  "ambiguous_mapping": 81,
+  "archived_observations": 42307,
+  "seconds": 6.585988625010941
+}

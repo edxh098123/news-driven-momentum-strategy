@@ -1,0 +1,12 @@
+seconds,query,source,scope
+0.09703887498471886,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and ",,
+5.021417874988401,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.0984936250024475,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+0.04808350000530481,"select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de",,
+0.02886962500633672,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an",,
+0.02031224998063408,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+1.0912364999821875,"select distinct ""keydevid"",""entereddateutc"",""companyid"",""eventtype"",""sourcetypename"",""objectroletype"",""speffectivedate"",",ciq_keydev,targeted structured native observations; no macro/text
+0.016890541999600828,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+0.25061424999148585,"select distinct ""accession"",""fdate"",""cik"",""form"",""rdate"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"".""wrds_forms",sec,targeted structured native observations; no macro/text

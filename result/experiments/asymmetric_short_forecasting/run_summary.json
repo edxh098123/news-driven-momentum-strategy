@@ -1,0 +1,37 @@
+{
+  "start": "2010-01-01",
+  "end": "2025-12-31",
+  "elapsed_seconds": 1277.51,
+  "wrds_query_count": 5,
+  "queries": [
+    {
+      "seconds": 0.046066207985859364,
+      "query": "select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+    },
+    {
+      "seconds": 78.39081137499306,
+      "query": "select d.permno,d.dlycaldt,d.dlyprc,d.dlyret,d.dlyretx,d.dlydelflg,d.tradingstatusflg,d.dlyretmissfl"
+    },
+    {
+      "seconds": 0.09335116599686444,
+      "query": "select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+    },
+    {
+      "seconds": 0.05990283298888244,
+      "query": "select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+    },
+    {
+      "seconds": 0.02571437502047047,
+      "query": "select date,rf from ff.factors_daily where date between %(start)s and %(end)s order by date"
+    }
+  ],
+  "log_file": "/Users/edward/Desktop/news-driven/logs/asymmetric_short_20261112_183648.log",
+  "ivol_training": "2009 monthly historical-membership pooled 80th percentile",
+  "ivol_threshold": 0.5871259637013502,
+  "factor_model": "causal market model; FF3 historical vintages unavailable",
+  "stock_borrow": "assumed available at 1% annualized",
+  "financing": "unknown; not charged",
+  "index": "total-return proxy, 10bps execution, carry unavailable",
+  "crowding": "publication-aware historical short-interest and stock-loan coverage not established; unavailable",
+  "attempts": "B0/B1/B2 and S1\u2013S6/SCOV; fixed and beta controls; no threshold or parameter search"
+}

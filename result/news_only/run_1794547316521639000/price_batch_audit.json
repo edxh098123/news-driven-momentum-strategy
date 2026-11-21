@@ -1,0 +1,97 @@
+{
+  "disjoint_date_batches": [
+    {
+      "start": "2008-07-01",
+      "stop_exclusive": "2009-01-01",
+      "rows": 66508
+    },
+    {
+      "start": "2009-01-01",
+      "stop_exclusive": "2010-01-01",
+      "rows": 134463
+    },
+    {
+      "start": "2010-01-01",
+      "stop_exclusive": "2011-01-01",
+      "rows": 134365
+    },
+    {
+      "start": "2011-01-01",
+      "stop_exclusive": "2012-01-01",
+      "rows": 135029
+    },
+    {
+      "start": "2012-01-01",
+      "stop_exclusive": "2013-01-01",
+      "rows": 135631
+    },
+    {
+      "start": "2013-01-01",
+      "stop_exclusive": "2014-01-01",
+      "rows": 139382
+    },
+    {
+      "start": "2014-01-01",
+      "stop_exclusive": "2015-01-01",
+      "rows": 141266
+    },
+    {
+      "start": "2015-01-01",
+      "stop_exclusive": "2016-01-01",
+      "rows": 144272
+    },
+    {
+      "start": "2016-01-01",
+      "stop_exclusive": "2017-01-01",
+      "rows": 147295
+    },
+    {
+      "start": "2017-01-01",
+      "stop_exclusive": "2018-01-01",
+      "rows": 149475
+    },
+    {
+      "start": "2018-01-01",
+      "stop_exclusive": "2019-01-01",
+      "rows": 152007
+    },
+    {
+      "start": "2019-01-01",
+      "stop_exclusive": "2020-01-01",
+      "rows": 152787
+    },
+    {
+      "start": "2020-01-01",
+      "stop_exclusive": "2021-01-01",
+      "rows": 153020
+    },
+    {
+      "start": "2021-01-01",
+      "stop_exclusive": "2022-01-01",
+      "rows": 154198
+    },
+    {
+      "start": "2022-01-01",
+      "stop_exclusive": "2023-01-01",
+      "rows": 153835
+    },
+    {
+      "start": "2023-01-01",
+      "stop_exclusive": "2024-01-01",
+      "rows": 154501
+    },
+    {
+      "start": "2024-01-01",
+      "stop_exclusive": "2025-01-01",
+      "rows": 158952
+    },
+    {
+      "start": "2025-01-01",
+      "stop_exclusive": "2026-01-01",
+      "rows": 159590
+    }
+  ],
+  "queries": 18,
+  "raw_saved": false,
+  "all_strategies_reuse_same_in_memory_panels": true
+}

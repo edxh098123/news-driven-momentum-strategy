@@ -1,0 +1,93 @@
+{
+  "original": "result/news_only/run_1794547316521639000",
+  "output": "result/news_only/method_a_1794800827439189000",
+  "affected_paths": 27,
+  "restored_to_2025": 27,
+  "remaining_incomplete": [],
+  "unchanged_original_paths": 64,
+  "preserved_equity_depletion_paths": [
+    "B_directional_quarterly_short_only_borrow0_strict",
+    "B_directional_quarterly_short_only_borrow0.01_strict",
+    "B_directional_quarterly_short_only_borrow0.03_strict"
+  ],
+  "query_count": 3,
+  "queries": [
+    {
+      "seconds": 2.004550042009214,
+      "query": "select permno,dlycaldt,dlyprc,tradingstatusflg,dlydelflg from crsp.dsf_v2 where dlycaldt=any(%(dates"
+    },
+    {
+      "seconds": 4.620137959020212,
+      "query": "select permno,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretdurflg,d"
+    },
+    {
+      "seconds": 0.026572041999315843,
+      "query": "select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+    }
+  ],
+  "queried_security_count": 319,
+  "price_rows": 210727,
+  "news_queries": 0,
+  "seconds": 246.79986691699014,
+  "signal_regression": {
+    "main_score_max_absolute_difference": 3.552713678800501e-15,
+    "saved_score_values": 1647355,
+    "signal_module_sha256": "f019a937bc6530de1cdf89f86da77b063d603638d856293504604647da92ac62"
+  },
+  "unique_terminal_market_events": 1,
+  "accounting_policy": "Method A \u2014 Academic Return Ledger",
+  "limitations": [
+    "source_record_available_at unknown",
+    "academic economic settlement is not verified OTC execution",
+    "News version B remains retrospective exploratory",
+    "stock-only consideration requires verified inventory-transfer terms; unsupported terms remain unresolved"
+  ],
+  "total_paths": 91,
+  "economic_strict_complete_paths": 88,
+  "economic_strict_incomplete_paths": 3,
+  "bounded_evidence_queries": 2,
+  "max_cash_residual": 1.0710182740680807e-14,
+  "max_pnl_residual": 1.3153405231322582e-16,
+  "valuation_pending_sessions": 54,
+  "total_wrds_queries_including_case_verification": 5,
+  "tests_passed": 154,
+  "protected_files_unchanged": true,
+  "selection_regression": {
+    "max_absolute_score_difference": 3.552713678800501e-15,
+    "all_history_rank_changes": 26,
+    "continuation_rank_changes": 6,
+    "changed_dates": [
+      "2010-05-24",
+      "2013-10-09",
+      "2014-04-01",
+      "2015-09-28",
+      "2017-05-10",
+      "2017-12-18",
+      "2019-04-03",
+      "2021-04-08",
+      "2021-07-07",
+      "2022-01-03",
+      "2023-09-29",
+      "2024-05-14",
+      "2025-05-15"
+    ],
+    "values": 1647355,
+    "nan_patterns_equal": true,
+    "selection_effect_on_resumed_paths": 0,
+    "selection_evidence": {
+      "only_changed_monthly_quarterly_formation": "2023-09-29",
+      "changed_permnos": [
+        40539,
+        52038
+      ],
+      "largest_actual_short_selection_score": -1.1292241949395376,
+      "changed_scores": {
+        "40539": -0.26481102599638445,
+        "52038": -0.2648110259963845
+      },
+      "source_of_valid_bottom_ten": "immutable original weekly short holdings on 2023-10-02, formed 2023-09-29",
+      "other_changed_dates": "2024-05-14 and 2025-05-15 are not monthly/quarterly formations; their one-session shifts are also not monthly formation days",
+      "future_runner": "uses exact saved directional score values after regression validation"
+    }
+  }
+}

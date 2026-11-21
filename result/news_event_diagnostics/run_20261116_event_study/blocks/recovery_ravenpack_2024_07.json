@@ -1,0 +1,14 @@
+{
+  "start": "2024-07-01",
+  "stop_exclusive": "2024-10-01",
+  "period": "recovery_quarter",
+  "status": "complete",
+  "raw_rows": 764984,
+  "mapped_rows": 735780,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 9749,
+  "ambiguous_mapping": 19455,
+  "archived_observations": 764984,
+  "new_native_events": 735780,
+  "seconds": 521.5623681249999
+}

@@ -1,0 +1,12 @@
+{
+  "source": "ibes",
+  "year": 2023,
+  "before_native_events": 41178,
+  "after_native_events": 41178,
+  "boundary_supplement_candidates": 0,
+  "unavailable_physical_label_rows": 0,
+  "old_file_sha256": {
+    "ibes_2023_01_0000.parquet": "7383930a439a7f9ef494ace30dce670655340a690cf324390e17d0a5fcf9f866"
+  },
+  "complete": true
+}

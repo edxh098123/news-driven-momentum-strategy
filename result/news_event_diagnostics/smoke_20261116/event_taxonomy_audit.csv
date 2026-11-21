@@ -1,0 +1,493 @@
+first_source,event_subtype,event_type,ess_missing,native_candidates
+ciq_transcripts,Company Conference Presentations,Other / Unclassified,true,20
+ciq_transcripts,Analyst/Investor Day,Analyst Revisions,true,2
+ravenpack,layoffs,Other / Unclassified,false,920
+ravenpack,earnings,Earnings / Guidance,false,2591
+ravenpack,executive-death,Management / Governance,false,3
+ravenpack,clinical-trials-start,Other / Unclassified,false,10
+ravenpack,analyst-ratings-change-positive,Analyst Revisions,false,412
+ravenpack,price-target-downgrade,Analyst Revisions,false,556
+ravenpack,revenue-guidance-up,Earnings / Guidance,false,309
+ravenpack,earnings-up,Earnings / Guidance,false,320
+ravenpack,conference-call,Other / Unclassified,false,1318
+ravenpack,conference-participant,Other / Unclassified,false,84
+ravenpack,conference-call-opinion,Other / Unclassified,false,31
+ravenpack,executive-appointment,Management / Governance,false,480
+ravenpack,unit-acquisition-acquiree,M&A / Restructuring,false,39
+ravenpack,acquisition-interest-acquiree,M&A / Restructuring,false,15
+ravenpack,product-release,Operations / Demand / Customers,false,420
+ravenpack,demand-increase,Operations / Demand / Customers,false,29
+ravenpack,revenue-up,Other / Unclassified,false,785
+ravenpack,stock-price,Other / Unclassified,false,56
+ravenpack,executive-resignation,Management / Governance,false,119
+ravenpack,stock-gain-opinion,Other / Unclassified,false,10
+ravenpack,revenue-volume-up,Other / Unclassified,false,152
+ravenpack,stock-gain,Other / Unclassified,false,15302
+ravenpack,insider-buy,Insider Transactions,false,438
+ravenpack,insider-gift,Insider Transactions,false,46
+ravenpack,analyst-ratings-set-positive,Analyst Revisions,false,61
+ravenpack,spin-off,M&A / Restructuring,false,46
+ravenpack,patent-filing,Other / Unclassified,false,2
+ravenpack,market-guidance-up,Earnings / Guidance,false,2
+ravenpack,sanctions-target,Other / Unclassified,false,60
+ravenpack,analyst-ratings-change-neutral-rater,Analyst Revisions,false,1427
+ravenpack,credit-rating-provisional-rating,Financing / Capital Structure,false,7
+ravenpack,market-share-gain,Other / Unclassified,false,16
+ravenpack,product-price-raise,Operations / Demand / Customers,false,89
+ravenpack,acquisition-acquiree,M&A / Restructuring,false,78
+ravenpack,insider-surrender,Insider Transactions,false,405
+ravenpack,insider-sell,Insider Transactions,false,325
+ravenpack,executive-firing,Management / Governance,false,8
+ravenpack,sanctions-opinion-target,Other / Unclassified,false,4
+ravenpack,market-entry,Other / Unclassified,false,17
+ravenpack,analyst-ratings-change-negative-rater,Analyst Revisions,false,658
+ravenpack,revenue-above-expectations-rater,Other / Unclassified,false,15
+ravenpack,earnings-per-share-guidance,Earnings / Guidance,false,200
+ravenpack,earnings-per-share-up,Earnings / Guidance,false,92
+ravenpack,investment-opinion-investor,Other / Unclassified,false,7
+ravenpack,regulatory-investigation,Litigation / Regulatory,false,122
+ravenpack,earnings-positive,Earnings / Guidance,false,751
+ravenpack,clinical-trials,Other / Unclassified,false,76
+ravenpack,insider-sell-registration,Insider Transactions,false,253
+ravenpack,clinical-trials-positive,Other / Unclassified,false,14
+ravenpack,regulatory-product-approval-granted,Litigation / Regulatory,false,178
+ravenpack,spin-off-opinion,M&A / Restructuring,false,5
+ravenpack,credit-rating-affirmation,Financing / Capital Structure,false,61
+ravenpack,expenses-down,Other / Unclassified,false,61
+ravenpack,legal-issues-plaintiff,Litigation / Regulatory,false,25
+ravenpack,reorganization-complete,Other / Unclassified,false,5
+ravenpack,ipo,Other / Unclassified,false,15
+ravenpack,legal-verdict-disfavored,Litigation / Regulatory,false,8
+ravenpack,antitrust-suit-defendant,Litigation / Regulatory,false,1
+ravenpack,ownership-decrease-owner,Other / Unclassified,false,23
+ravenpack,campaign-ad-release,Other / Unclassified,false,13
+ravenpack,fundraising-opinion,Other / Unclassified,false,3
+ravenpack,public-offering,Other / Unclassified,false,12
+ravenpack,violent-attack-rater,Other / Unclassified,false,5
+ravenpack,partnership-terminated,Other / Unclassified,false,4
+ravenpack,ebit,Other / Unclassified,false,30
+ravenpack,strike,Other / Unclassified,false,25
+ravenpack,grant-recipient,Other / Unclassified,false,2
+ravenpack,stock-loss-opinion,Other / Unclassified,false,1
+ravenpack,acquisition-completed-opinion-acquirer,M&A / Restructuring,false,1
+ravenpack,name-change,Other / Unclassified,false,16
+ravenpack,assets,Other / Unclassified,false,239
+ravenpack,transportation-disruption,Other / Unclassified,false,129
+ravenpack,debt-reduction,Financing / Capital Structure,false,28
+ravenpack,shareholders-meeting,Other / Unclassified,false,24
+ravenpack,legal-issues-opinion-defendant,Litigation / Regulatory,false,56
+ravenpack,public-offering-pricing,Other / Unclassified,false,3
+ravenpack,operating-earnings,Earnings / Guidance,false,404
+ravenpack,operating-margin,Operations / Demand / Customers,false,76
+ravenpack,analyst-ratings-set-positive-rater,Analyst Revisions,false,44
+ravenpack,market-share-loss,Other / Unclassified,false,36
+ravenpack,revenue-guidance-down,Earnings / Guidance,false,75
+ravenpack,dividend-up,Financing / Capital Structure,false,219
+ravenpack,analyst-ratings-set-neutral,Analyst Revisions,false,50
+ravenpack,capex-guidance,Earnings / Guidance,false,33
+ravenpack,trading-delisting-opinion,Other / Unclassified,false,5
+ravenpack,reorganization-considered,Other / Unclassified,false,14
+ravenpack,major-shareholders-disclosure,Other / Unclassified,false,452
+ravenpack,earnings-per-share-down,Earnings / Guidance,false,53
+ravenpack,expenses-up,Other / Unclassified,false,102
+ravenpack,interest-income,Other / Unclassified,false,89
+ravenpack,interest-income-down,Other / Unclassified,false,4
+ravenpack,debt,Financing / Capital Structure,false,26
+ravenpack,index-delisting,Other / Unclassified,false,3
+ravenpack,buybacks,Financing / Capital Structure,false,164
+ravenpack,fraud-opinion-defendant,Other / Unclassified,false,27
+ravenpack,ownership-decrease-held,Other / Unclassified,false,9
+ravenpack,board-member-resignation,Management / Governance,false,20
+ravenpack,buybacks-approved,Financing / Capital Structure,false,40
+ravenpack,operating-earnings-up,Earnings / Guidance,false,71
+ravenpack,earnings-below-expectations,Earnings / Guidance,false,139
+ravenpack,demand-decrease,Operations / Demand / Customers,false,30
+ravenpack,trading-halt,Other / Unclassified,false,44
+ravenpack,interest-income-up,Other / Unclassified,false,17
+ravenpack,revenue-volume-down,Other / Unclassified,false,17
+ravenpack,operating-earnings-negative,Earnings / Guidance,false,33
+ravenpack,ebitda-guidance,Earnings / Guidance,false,13
+ravenpack,clinical-trials-suspended,Other / Unclassified,false,1
+ravenpack,ipo-opinion,Other / Unclassified,false,2
+ravenpack,buybacks-opinion,Financing / Capital Structure,false,3
+ravenpack,capital-increase,Financing / Capital Structure,false,5
+ravenpack,reorganization,Other / Unclassified,false,77
+ravenpack,demand-guidance-increase,Earnings / Guidance,false,12
+ravenpack,ebit-positive,Other / Unclassified,false,11
+ravenpack,private-placement,Other / Unclassified,false,1
+ravenpack,expenses-guidance-up,Earnings / Guidance,false,21
+ravenpack,unit-for-sale,Other / Unclassified,false,15
+ravenpack,product-promotion,Operations / Demand / Customers,false,9
+ravenpack,market-share,Other / Unclassified,false,3
+ciq_keydev,Earnings Calls,Earnings / Guidance,true,39
+ciq_keydev,Buyback Tranche Update,Financing / Capital Structure,true,15
+ciq_keydev,Analyst/Investor Day,Analyst Revisions,true,1
+ciq_keydev,M&A Transaction Closings,Other / Unclassified,true,6
+ciq_keydev,Executive Changes - CEO,Management / Governance,true,2
+ciq_keydev,Client Announcements,Other / Unclassified,true,10
+ciq_keydev,Strategic Alliances,Other / Unclassified,true,3
+ciq_keydev,Shelf Registration Filings,Other / Unclassified,true,5
+ciq_keydev,M&A Rumors and Discussions,Other / Unclassified,true,1
+ciq_keydev,Auditor Changes,Other / Unclassified,true,1
+ciq_keydev,Announcements of Earnings,Earnings / Guidance,true,15
+ciq_keydev,Corporate Guidance - New/Confirmed,Earnings / Guidance,true,6
+ciq_keydev,Buyback - Change in Plan Terms,Financing / Capital Structure,true,1
+ciq_keydev,Impairments/Write Offs,Other / Unclassified,true,1
+ciq_keydev,Discontinued Operations/Downsizings,Operations / Demand / Customers,true,1
+ciq_keydev,Public Offering Lead Underwriter Change,Other / Unclassified,true,6
+ciq_keydev,Annual General Meeting,Other / Unclassified,true,1
+ciq_keydev,Buyback Transaction Announcements,Financing / Capital Structure,true,2
+ciq_keydev,Estimated Earnings Release Date (S&P Global Derived),Earnings / Guidance,true,1
+sec_insiders,4,Insider Transactions,true,3195
+sec_insiders,4/A,Insider Transactions,true,21
+ravenpack,economic-growth-guidance-up-rater,Earnings / Guidance,false,3
+ravenpack,workforce-salary-increase,Other / Unclassified,false,37
+ravenpack,capex-opinion,Other / Unclassified,false,2
+ravenpack,credit-rating-provisional-rating-rater,Financing / Capital Structure,false,18
+ravenpack,earnings-per-share-estimate-upgrade,Earnings / Guidance,false,1
+ravenpack,credit-extension-recipient,Financing / Capital Structure,false,13
+ravenpack,ipo-unit,Other / Unclassified,false,3
+ravenpack,credit-rating-outlook-stable-rater,Financing / Capital Structure,false,49
+ravenpack,credit-rating-upgrade-rater,Financing / Capital Structure,false,87
+ravenpack,clinical-trials-complete,Other / Unclassified,false,4
+ravenpack,employment-up-rater,Other / Unclassified,false,1
+ravenpack,employment-guidance-up-rater,Earnings / Guidance,false,1
+ravenpack,patent-awarded,Other / Unclassified,false,4
+ravenpack,currency-guidance-rater,Earnings / Guidance,false,1
+ravenpack,product-recall,Operations / Demand / Customers,false,6
+ravenpack,credit-rating-outlook-negative,Financing / Capital Structure,false,9
+ravenpack,earnings-estimate-downgrade-rater,Earnings / Guidance,false,1
+ravenpack,loan-recipient,Financing / Capital Structure,false,1
+ravenpack,merger-opinion,M&A / Restructuring,false,9
+ravenpack,legal-issues-opinion-plaintiff,Litigation / Regulatory,false,1
+ravenpack,government-contract-supplier,Operations / Demand / Customers,false,23
+ravenpack,capex-guidance-down,Earnings / Guidance,false,5
+ravenpack,buyback-suspended,Financing / Capital Structure,false,1
+ravenpack,gdp-guidance-up-rater,Earnings / Guidance,false,16
+ravenpack,executive-scandal,Management / Governance,false,3
+ravenpack,market-exit,Other / Unclassified,false,30
+ravenpack,pipeline-accident,Other / Unclassified,false,5
+ravenpack,dividend-guidance-up,Earnings / Guidance,false,7
+ravenpack,executive-search,Management / Governance,false,39
+ravenpack,credit-rating-withdrawn-rating,Financing / Capital Structure,false,1
+ravenpack,credit-rating-outlook-positive-rater,Financing / Capital Structure,false,15
+ravenpack,analyst-ratings-history-positive-rater,Analyst Revisions,false,2
+ravenpack,credit-rating-upgrade,Financing / Capital Structure,false,1
+ravenpack,credit-rating-outlook-negative-rater,Financing / Capital Structure,false,53
+ravenpack,economic-growth-guidance-rater,Earnings / Guidance,false,11
+ravenpack,operating-margin-guidance,Earnings / Guidance,false,6
+ravenpack,asset-down,Other / Unclassified,false,4
+ravenpack,stake-interest-acquirer,Other / Unclassified,false,4
+ravenpack,pretax-earnings-positive,Earnings / Guidance,false,17
+ravenpack,reorganization-unit-complete,Other / Unclassified,false,1
+ravenpack,asset-up,Other / Unclassified,false,11
+ravenpack,pretax-earnings-guidance,Earnings / Guidance,false,2
+ravenpack,stake-opinion-acquiree,Other / Unclassified,false,5
+ravenpack,savings-guidance,Earnings / Guidance,false,7
+ravenpack,clinical-trials-opinion,Other / Unclassified,false,2
+ravenpack,refinery-accident,Other / Unclassified,false,1
+ravenpack,commodity-buy,Other / Unclassified,false,4
+ravenpack,joint-venture-terminated,Other / Unclassified,false,1
+ravenpack,resource-discovery,Other / Unclassified,false,1
+ravenpack,revenue-unchanged,Other / Unclassified,false,13
+ravenpack,analyst-ratings-history-neutral-rater,Analyst Revisions,false,1
+ravenpack,demand,Operations / Demand / Customers,false,1
+ravenpack,unit-acquisition-interest-acquiree,M&A / Restructuring,false,6
+ravenpack,revenue-guidance-unchanged,Earnings / Guidance,false,6
+ravenpack,revenue-volume-unchanged,Other / Unclassified,false,2
+ravenpack,pretax-earnings-negative,Earnings / Guidance,false,12
+ravenpack,patent-expired,Other / Unclassified,false,3
+ravenpack,regulatory-product-review-positive,Litigation / Regulatory,false,4
+ravenpack,same-store-sales-down,Operations / Demand / Customers,false,2
+ravenpack,regulatory-product-approval-granted-opinion,Litigation / Regulatory,false,2
+ravenpack,ebitda-estimate,Other / Unclassified,false,2
+ravenpack,regulatory-product-application,Litigation / Regulatory,false,1
+ravenpack,supply-guidance-decrease,Earnings / Guidance,false,4
+ravenpack,same-store-sales-guidance,Earnings / Guidance,false,4
+ravenpack,expenses-charge-opinion,Other / Unclassified,false,2
+ravenpack,joint-venture,Other / Unclassified,false,8
+ravenpack,bombing-attack-target,Other / Unclassified,false,1
+ravenpack,earnings-per-share-guidance-below-expectations,Earnings / Guidance,false,17
+ravenpack,manufacturing-pmi-rater,Other / Unclassified,false,11
+ravenpack,business-contract-opinion-customer,Operations / Demand / Customers,false,5
+ravenpack,stock-pick-buy-rater,Other / Unclassified,false,18
+ravenpack,consumer-confidence-rater,Other / Unclassified,false,1
+ravenpack,credit-rating-outlook-revision-rater,Financing / Capital Structure,false,3
+ravenpack,recession-rater,Other / Unclassified,false,1
+ravenpack,debt-restructuring-complete,M&A / Restructuring,false,1
+ravenpack,executive-retirement-opinion,Management / Governance,false,2
+ravenpack,union-pact,Other / Unclassified,false,2
+ravenpack,going-private,Other / Unclassified,false,13
+ravenpack,regulatory-product-approval-denied,Litigation / Regulatory,false,6
+ravenpack,going-private-opinion,Other / Unclassified,false,3
+ravenpack,accelerated-approval-designation-declined,Other / Unclassified,false,1
+ravenpack,acquisition-interest-rater,M&A / Restructuring,false,1
+ravenpack,services-pmi-guidance-rater,Earnings / Guidance,false,1
+ravenpack,workforce-salary,Other / Unclassified,false,4
+ravenpack,ebitda-guidance-up,Earnings / Guidance,false,1
+ravenpack,supply-guidance-unchanged,Earnings / Guidance,false,1
+ravenpack,earnings-per-share-unchanged,Earnings / Guidance,false,1
+ravenpack,economic-growth-rater,Other / Unclassified,false,1
+ravenpack,economic-growth-guidance-down-rater,Earnings / Guidance,false,1
+ravenpack,note-acquisition,M&A / Restructuring,false,1
+ravenpack,market-guidance,Earnings / Guidance,false,2
+ravenpack,credit-rating-revision-enhancement-rater,Financing / Capital Structure,false,1
+ravenpack,trading-listing-opinion,Other / Unclassified,false,1
+ciq_transcripts,Earnings Calls,Earnings / Guidance,true,29
+ciq_transcripts,Special Calls,Other / Unclassified,true,9
+ibes,estimate observation; revision direction unverified,Analyst Revisions,true,41178
+ravenpack,,Other / Unclassified,true,203618
+ravenpack,investment-investor,Other / Unclassified,false,166
+ravenpack,stock-loss,Other / Unclassified,false,13379
+ravenpack,facility-open,Other / Unclassified,false,117
+ravenpack,partnership,Other / Unclassified,false,1272
+ravenpack,trading-listing,Other / Unclassified,false,43
+ravenpack,analyst-ratings-change-negative,Analyst Revisions,false,697
+ravenpack,acquisition-acquirer,M&A / Restructuring,false,430
+ravenpack,price-target-upgrade,Analyst Revisions,false,927
+ravenpack,revenues,Other / Unclassified,false,1324
+ravenpack,analyst-ratings-change-positive-rater,Analyst Revisions,false,438
+ravenpack,price-target-upgrade-rater,Analyst Revisions,false,990
+ravenpack,earnings-per-share-positive,Earnings / Guidance,false,1009
+ravenpack,price-target-set,Analyst Revisions,false,205
+ravenpack,analyst-ratings-change-neutral,Analyst Revisions,false,1213
+ravenpack,supply-decrease,Other / Unclassified,false,45
+ravenpack,revenue-guidance,Earnings / Guidance,false,307
+ravenpack,acquisition-interest-opinion-acquiree,M&A / Restructuring,false,2
+ravenpack,supply-increase,Other / Unclassified,false,33
+ravenpack,product-price,Operations / Demand / Customers,false,32
+ravenpack,credit-rating-set,Financing / Capital Structure,false,75
+ravenpack,dividend,Financing / Capital Structure,false,446
+ravenpack,acquisition-completed-acquiree,M&A / Restructuring,false,13
+ravenpack,ownership-owner,Other / Unclassified,false,5
+ravenpack,acquisition-interest-acquirer,M&A / Restructuring,false,62
+ravenpack,board-member-appointment,Management / Governance,false,169
+ravenpack,conference-organizer,Other / Unclassified,false,754
+ravenpack,stock-pick,Other / Unclassified,false,41
+ravenpack,price-target-downgrade-rater,Analyst Revisions,false,748
+ravenpack,supply-guidance-increase,Earnings / Guidance,false,56
+ravenpack,stock-pick-buy-opinion,Other / Unclassified,false,35
+ravenpack,business-contract-supplier,Operations / Demand / Customers,false,32
+ravenpack,revenue-volume,Other / Unclassified,false,113
+ravenpack,revenue-down,Other / Unclassified,false,295
+ravenpack,earnings-guidance,Earnings / Guidance,false,377
+ravenpack,stake-opinion-acquirer,Other / Unclassified,false,26
+ravenpack,legal-issues-defendant,Litigation / Regulatory,false,100
+ravenpack,partnership-opinion,Other / Unclassified,false,5
+ravenpack,business-contract,Operations / Demand / Customers,false,311
+ravenpack,expenses-guidance-down,Earnings / Guidance,false,18
+ravenpack,earnings-per-share-above-expectations-rater,Earnings / Guidance,false,16
+ravenpack,price-target-set-rater,Analyst Revisions,false,177
+ravenpack,earnings-per-share,Earnings / Guidance,false,397
+ravenpack,earnings-per-share-below-expectations-rater,Earnings / Guidance,false,2
+ravenpack,earnings-per-share-below-expectations,Earnings / Guidance,false,18
+ravenpack,revenue-above-expectations,Other / Unclassified,false,30
+ravenpack,earnings-down,Earnings / Guidance,false,348
+ravenpack,earnings-per-share-estimate,Earnings / Guidance,false,62
+ravenpack,product-development,Operations / Demand / Customers,false,93
+ravenpack,facility-upgrade,Other / Unclassified,false,21
+ravenpack,fundraising,Other / Unclassified,false,36
+ravenpack,stake-acquirer,Other / Unclassified,false,127
+ravenpack,earnings-negative,Earnings / Guidance,false,200
+ravenpack,business-contract-terminated,Operations / Demand / Customers,false,17
+ravenpack,priority-review-designation,Other / Unclassified,false,20
+ravenpack,stake-acquiree,Other / Unclassified,false,70
+ravenpack,earnings-guidance-down,Earnings / Guidance,false,81
+ravenpack,unit-acquisition-acquirer,M&A / Restructuring,false,108
+ravenpack,credit-rating-downgrade,Financing / Capital Structure,false,8
+ravenpack,credit-rating-unchanged,Financing / Capital Structure,false,2
+ravenpack,earnings-per-share-estimate-rater,Earnings / Guidance,false,21
+ravenpack,settlement,Litigation / Regulatory,false,61
+ravenpack,acquisition-completed-acquirer,M&A / Restructuring,false,75
+ravenpack,note-sale,Other / Unclassified,false,67
+ravenpack,commodity-price-gain-rater,Other / Unclassified,false,2
+ravenpack,price-target-unchanged,Analyst Revisions,false,1
+ravenpack,credit-rating-watch-negative,Financing / Capital Structure,false,1
+ravenpack,facility-close,Other / Unclassified,false,19
+ravenpack,revenue-below-expectations-rater,Other / Unclassified,false,8
+ravenpack,operating-earnings-guidance,Earnings / Guidance,false,21
+ravenpack,supply-guidance,Earnings / Guidance,false,2
+ravenpack,executive-retirement,Management / Governance,false,71
+ravenpack,executive-health,Management / Governance,false,4
+ravenpack,earnings-per-share-guidance-unchanged,Earnings / Guidance,false,6
+ravenpack,patent-infringement-defendant,Other / Unclassified,false,3
+ravenpack,revenue-guidance-below-expectations,Earnings / Guidance,false,3
+ravenpack,analyst-ratings-set-negative,Analyst Revisions,false,6
+ravenpack,layoffs-opinion,Other / Unclassified,false,29
+ravenpack,earnings-per-share-guidance-below-expectations-rater,Earnings / Guidance,false,1
+ravenpack,revenue-guidance-above-expectations,Earnings / Guidance,false,3
+ravenpack,earnings-per-share-guidance-down,Earnings / Guidance,false,1
+ravenpack,index-listing,Other / Unclassified,false,27
+ravenpack,earnings-guidance-up,Earnings / Guidance,false,60
+ravenpack,facility-sale,Other / Unclassified,false,11
+ravenpack,competition,Other / Unclassified,false,17
+ravenpack,expenses,Other / Unclassified,false,345
+ravenpack,earnings-per-share-above-expectations,Earnings / Guidance,false,17
+ravenpack,earnings-above-expectations,Earnings / Guidance,false,216
+ravenpack,stock-pick-buy,Other / Unclassified,false,9
+ravenpack,capex-down,Other / Unclassified,false,4
+ravenpack,product-enhancement,Operations / Demand / Customers,false,121
+ravenpack,credit-rating-action,Financing / Capital Structure,false,1
+ravenpack,bankruptcy,Financing / Capital Structure,false,2
+ravenpack,expenses-charge,Other / Unclassified,false,22
+ravenpack,product-price-cut,Operations / Demand / Customers,false,267
+ravenpack,operating-earnings-positive,Earnings / Guidance,false,145
+ravenpack,earnings-per-share-guidance-up,Earnings / Guidance,false,16
+ravenpack,earnings-meet-expectations,Earnings / Guidance,false,8
+ravenpack,donation,Other / Unclassified,false,15
+ravenpack,credit-rating-outlook-stable,Financing / Capital Structure,false,14
+ravenpack,accelerated-approval-designation,Other / Unclassified,false,7
+ravenpack,breakthrough-therapy-designation,Other / Unclassified,false,11
+ravenpack,reorganization-approval,Other / Unclassified,false,3
+ravenpack,acquisition-opinion-acquirer,M&A / Restructuring,false,45
+ravenpack,ebitda-positive,Other / Unclassified,false,39
+ravenpack,ebitda,Other / Unclassified,false,173
+ravenpack,revenue-volume-opinion,Other / Unclassified,false,11
+ravenpack,earnings-guidance-opinion,Earnings / Guidance,false,6
+ravenpack,hirings,Other / Unclassified,false,66
+ravenpack,award,Other / Unclassified,false,112
+ravenpack,ownership-increase-owner,Other / Unclassified,false,16
+ravenpack,board-member-retirement,Management / Governance,false,13
+ravenpack,earnings-guidance-suspended,Earnings / Guidance,false,7
+ravenpack,reorganization-costs,Other / Unclassified,false,33
+ravenpack,capex,Other / Unclassified,false,65
+ravenpack,operating-earnings-down,Earnings / Guidance,false,33
+ravenpack,revenue-below-expectations,Other / Unclassified,false,16
+ravenpack,operating-margin-down,Operations / Demand / Customers,false,7
+ravenpack,capex-up,Other / Unclassified,false,7
+ravenpack,trading-resumed,Other / Unclassified,false,39
+ravenpack,earnings-opinion,Earnings / Guidance,false,36
+ravenpack,earnings-estimate,Earnings / Guidance,false,60
+ravenpack,demand-guidance-decrease,Earnings / Guidance,false,9
+ravenpack,ebitda-up,Other / Unclassified,false,18
+ravenpack,earnings-per-share-negative,Earnings / Guidance,false,61
+ravenpack,patient-enrollment-start,Other / Unclassified,false,8
+ravenpack,revenue-estimate-rater,Other / Unclassified,false,3
+ravenpack,supply,Other / Unclassified,false,34
+ravenpack,product-release-opinion,Operations / Demand / Customers,false,11
+ravenpack,dividend-guidance,Earnings / Guidance,false,10
+ravenpack,acquisition-rumor-acquirer,M&A / Restructuring,false,8
+ravenpack,market-share-gain-opinion,Other / Unclassified,false,1
+ravenpack,earnings-guidance-unchanged,Earnings / Guidance,false,13
+ravenpack,expenses-guidance,Earnings / Guidance,false,23
+ravenpack,product-outage,Operations / Demand / Customers,false,9
+ravenpack,operating-margin-up,Operations / Demand / Customers,false,10
+ravenpack,earnings-guidance-above-expectations,Earnings / Guidance,false,2
+ravenpack,product-discontinued,Operations / Demand / Customers,false,5
+ravenpack,operating-earnings-guidance-down,Earnings / Guidance,false,1
+ravenpack,headquarters-change,Other / Unclassified,false,16
+ravenpack,executive-salary,Management / Governance,false,61
+ravenpack,ebit-guidance,Earnings / Guidance,false,1
+ravenpack,index-listing-opinion,Other / Unclassified,false,6
+ravenpack,business-contract-customer,Operations / Demand / Customers,false,21
+ravenpack,product-delayed,Operations / Demand / Customers,false,5
+ciq_keydev,Product-Related Announcements,Operations / Demand / Customers,true,8
+ciq_keydev,Private Placements,Other / Unclassified,true,9
+ciq_keydev,Company Conference Presentations,Other / Unclassified,true,41
+ciq_keydev,Earnings Release Date,Earnings / Guidance,true,28
+ciq_keydev,Conferences,Other / Unclassified,true,74
+ciq_keydev,Executive/Board Changes - Other,Management / Governance,true,19
+ciq_keydev,Debt Financing Related,Financing / Capital Structure,true,4
+ciq_keydev,Special Calls,Other / Unclassified,true,3
+ciq_keydev,Seeking Acquisitions/Investments,M&A / Restructuring,true,1
+ciq_keydev,Fixed Income Offerings,Other / Unclassified,true,19
+ciq_keydev,Corporate Guidance - Raised,Earnings / Guidance,true,1
+ciq_keydev,Changes in Company Bylaws/Rules,Other / Unclassified,true,2
+ciq_keydev,Shareholder/Analyst Calls,Analyst Revisions,true,1
+sec,8-K,Other / Unclassified,true,473
+sec,8-K/A,Other / Unclassified,true,9
+ravenpack,merger-interest,M&A / Restructuring,false,7
+ravenpack,unit-acquisition-completed-acquiree,M&A / Restructuring,false,3
+ravenpack,credit-rating-set-rater,Financing / Capital Structure,false,174
+ravenpack,credit-rating-affirmation-rater,Financing / Capital Structure,false,124
+ravenpack,acquisition-interest-opinion-acquirer,M&A / Restructuring,false,2
+ravenpack,merger-completed,M&A / Restructuring,false,4
+ravenpack,business-combination,Operations / Demand / Customers,false,6
+ravenpack,credit-rating-downgrade-rater,Financing / Capital Structure,false,114
+ravenpack,analyst-ratings-set-negative-rater,Analyst Revisions,false,9
+ravenpack,acquisition-opinion-acquiree,M&A / Restructuring,false,2
+ravenpack,earnings-per-share-guidance-above-expectations,Earnings / Guidance,false,1
+ravenpack,earnings-revision,Earnings / Guidance,false,4
+ravenpack,unit-acquisition-completed-acquirer,M&A / Restructuring,false,8
+ravenpack,analyst-ratings-set-neutral-rater,Analyst Revisions,false,39
+ravenpack,business-contract-opinion,Operations / Demand / Customers,false,9
+ravenpack,credit-rating-confirmation,Financing / Capital Structure,false,3
+ravenpack,orphan-drug-designation,Other / Unclassified,false,2
+ravenpack,revenue-estimate,Other / Unclassified,false,6
+ravenpack,earnings-estimate-upgrade,Earnings / Guidance,false,1
+ravenpack,product-resumed,Operations / Demand / Customers,false,3
+ravenpack,merger-failed,M&A / Restructuring,false,9
+ravenpack,credit-rating-watch-negative-rater,Financing / Capital Structure,false,6
+ravenpack,credit-rating-confirmation-rater,Financing / Capital Structure,false,10
+ravenpack,credit-rating-withdrawn-rating-rater,Financing / Capital Structure,false,30
+ravenpack,dividend-suspended,Financing / Capital Structure,false,18
+ravenpack,ebitda-guidance-down,Earnings / Guidance,false,7
+ravenpack,executive-salary-increase,Management / Governance,false,3
+ravenpack,board-meeting,Management / Governance,false,3
+ravenpack,credit-rating-unchanged-rater,Financing / Capital Structure,false,5
+ravenpack,ownership-increase-held,Other / Unclassified,false,8
+ravenpack,debt-extension-recipient,Financing / Capital Structure,false,4
+ravenpack,demand-unchanged,Operations / Demand / Customers,false,24
+ravenpack,credit-rating-outlook-unchanged-rater,Financing / Capital Structure,false,6
+ravenpack,regulatory-product-approval-conditional,Litigation / Regulatory,false,5
+ravenpack,reorganization-unit,Other / Unclassified,false,5
+ravenpack,merger,M&A / Restructuring,false,16
+ravenpack,clinical-trials-negative,Other / Unclassified,false,2
+ravenpack,buybacks-extended,Financing / Capital Structure,false,2
+ravenpack,cyber-attacks,Other / Unclassified,false,14
+ravenpack,earnings-guidance-below-expectations,Earnings / Guidance,false,2
+ravenpack,settlement-opinion,Litigation / Regulatory,false,6
+ravenpack,ipo-considered,Other / Unclassified,false,1
+ravenpack,executive-compensation-opinion,Management / Governance,false,4
+ravenpack,executive-salary-decrease,Management / Governance,false,26
+ravenpack,ebitda-negative,Other / Unclassified,false,2
+ravenpack,same-store-sales-up,Operations / Demand / Customers,false,16
+ravenpack,legal-verdict-favored,Litigation / Regulatory,false,1
+ravenpack,supply-increase-opinion,Other / Unclassified,false,1
+ravenpack,debt-increase,Financing / Capital Structure,false,2
+ravenpack,sovereign-debt-guidance-rater,Earnings / Guidance,false,1
+ravenpack,same-store-sales,Operations / Demand / Customers,false,17
+ravenpack,bankruptcy-unit,Financing / Capital Structure,false,2
+ravenpack,debt-reduction-opinion,Financing / Capital Structure,false,2
+ravenpack,earnings-early-release,Earnings / Guidance,false,1
+ravenpack,ebitda-down,Other / Unclassified,false,10
+ravenpack,credit-rating-expected,Financing / Capital Structure,false,2
+ravenpack,earnings-per-share-estimate-upgrade-rater,Earnings / Guidance,false,16
+ravenpack,asset-sale,Other / Unclassified,false,3
+ravenpack,shooting,Other / Unclassified,false,4
+ravenpack,facility-accident-opinion,Other / Unclassified,false,1
+ravenpack,discrimination-opinion-defendant,Other / Unclassified,false,1
+ravenpack,manufacturing-pmi-down-rater,Other / Unclassified,false,43
+ravenpack,tax-break,Other / Unclassified,false,3
+ravenpack,ownership-held,Other / Unclassified,false,1
+ravenpack,sanctions-guidance-target,Earnings / Guidance,false,2
+ravenpack,approval-rating-down,Other / Unclassified,false,1
+ravenpack,credit-extension-provider,Financing / Capital Structure,false,2
+ravenpack,services-pmi-rater,Other / Unclassified,false,1
+ravenpack,services-pmi-down-rater,Other / Unclassified,false,4
+ravenpack,aircraft-accident,Other / Unclassified,false,2
+ravenpack,price-target-unchanged-rater,Analyst Revisions,false,1
+ravenpack,recession-guidance-rater,Earnings / Guidance,false,2
+ravenpack,credit-rating-watch-positive-rater,Financing / Capital Structure,false,9
+ravenpack,regulatory-investigation-opinion,Litigation / Regulatory,false,2
+ravenpack,house-prices-rater,Other / Unclassified,false,4
+ravenpack,capex-guidance-up,Earnings / Guidance,false,2
+ravenpack,auditor-appointment,Management / Governance,false,3
+ravenpack,dividend-guidance-down,Earnings / Guidance,false,1
+ravenpack,public-transport-accident-opinion,Other / Unclassified,false,1
+ravenpack,non-farm-payrolls-guidance-up-rater,Earnings / Guidance,false,2
+ravenpack,demand-guidance-unchanged,Earnings / Guidance,false,1
+ravenpack,operating-margin-guidance-up,Earnings / Guidance,false,1
+ravenpack,credit-rating-corrected-rater,Financing / Capital Structure,false,1
+ravenpack,credit-rating-watch-unchanged-rater,Financing / Capital Structure,false,1
+ravenpack,manufacturing-pmi-guidance-rater,Earnings / Guidance,false,1
+ravenpack,economic-growth-down-rater,Other / Unclassified,false,5
+ravenpack,antitrust-investigation,Litigation / Regulatory,false,4
+ravenpack,revenue-estimate-downgrade,Other / Unclassified,false,1
+ravenpack,exports-guidance-up-exporter,Earnings / Guidance,false,1
+ravenpack,same-store-sales-guidance-up,Earnings / Guidance,false,1
+ravenpack,embargo-lifted-issuer,Other / Unclassified,false,1
+ravenpack,exports-up-exporter,Other / Unclassified,false,1
+ravenpack,real-gdp-guidance-down-rater,Earnings / Guidance,false,1
+ravenpack,merger-rumor,M&A / Restructuring,false,1
+ravenpack,credit-rating-outlook-revision,Financing / Capital Structure,false,1

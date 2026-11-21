@@ -1,0 +1,8 @@
+source,normalized_records,STRICT,CONSERVATIVE,EXPLORATORY,event_rows_with_observed_text_features,event_rows_with_observed_numeric_features,historical_event_text_features,historical_event_numeric_features,historical_company_date_rows_with_real_features,semantic_company_date_rows,numeric_company_date_rows
+ciq_keydev,60,0,60,0,60,0,0,0,42,0,0
+ciq_transcripts,60,0,54,6,60,0,0,0,32,0,0
+ibes,60,0,60,0,0,60,0,0,13,0,0
+ravenpack,60,0,60,0,60,0,0,0,20,0,0
+ravenpack_macro,60,0,60,0,60,0,0,0,0,0,0
+sec,60,0,60,0,60,0,60,0,55,55,0
+sec_insiders,60,0,60,0,2,23,2,23,19,2,11

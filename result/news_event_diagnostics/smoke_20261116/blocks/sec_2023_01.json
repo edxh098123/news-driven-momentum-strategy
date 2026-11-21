@@ -1,0 +1,15 @@
+{
+  "source": "sec",
+  "month": "2023-01-01",
+  "stop_exclusive": "2023-02-01",
+  "period": "monthly_smoke",
+  "status": "complete",
+  "raw_or_grouped_rows": 490,
+  "mapped_rows": 483,
+  "new_native_events": 481,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 2,
+  "ambiguous_mapping": 5,
+  "archived_observations": 490,
+  "seconds": 0.25061537500005215
+}

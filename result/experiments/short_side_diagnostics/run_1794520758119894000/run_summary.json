@@ -1,0 +1,37 @@
+{
+  "start": "2010-01-01",
+  "end": "2025-12-31",
+  "elapsed_seconds": 207.53,
+  "wrds_queries": [
+    {
+      "seconds": 0.0668556250166148,
+      "query": "select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+    },
+    {
+      "seconds": 139.75767362501938,
+      "query": "select d.permno,d.dlycaldt,d.dlyprc,d.dlyret,d.dlyretx,d.dlydelflg,d.tradingstatusflg,d.dlyretmissfl"
+    },
+    {
+      "seconds": 0.09338258299976587,
+      "query": "select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+    },
+    {
+      "seconds": 0.05290366700501181,
+      "query": "select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+    },
+    {
+      "seconds": 0.025312667014077306,
+      "query": "select date,rf from ff.factors_daily where date between %(start)s and %(end)s order by date"
+    },
+    {
+      "seconds": 0.06956862498191185,
+      "query": "select permno,ticker,issuernm,namedt,nameenddt from crsp.stocknames_v2 where permno=any(%(ids)s) and"
+    }
+  ],
+  "query_count": 6,
+  "log_file": "/Users/edward/Desktop/news-driven/logs/short_diagnostics_20261112_165918.log",
+  "financing_cost": "unknown, not charged",
+  "index_proxy": "S&P 500 total return proxy; 10 bps per side, zero separately observed carry",
+  "borrow_availability": "assumed; historical data unavailable",
+  "annual_supplement": "annual long, monthly short; non-December rebalance holds long shares fixed"
+}

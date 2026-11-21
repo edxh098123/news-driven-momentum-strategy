@@ -1,0 +1,8 @@
+{
+  "command": "python -m unittest discover -s tests -v",
+  "tests": 154,
+  "passed": 154,
+  "failed": 0,
+  "log": "logs/method_a_tests.log",
+  "new_method_a_tests": 24
+}

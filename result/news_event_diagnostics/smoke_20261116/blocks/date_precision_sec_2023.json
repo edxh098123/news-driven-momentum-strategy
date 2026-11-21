@@ -1,0 +1,12 @@
+{
+  "source": "sec",
+  "year": 2023,
+  "before_native_events": 481,
+  "after_native_events": 482,
+  "boundary_supplement_candidates": 0,
+  "unavailable_physical_label_rows": 1,
+  "old_file_sha256": {
+    "sec_2023_01_0000.parquet": "bad7632ca557bf7a3a8335749b52af30a5e475a3e2958a369cc1ea5f9a9bb3e5"
+  },
+  "complete": true
+}

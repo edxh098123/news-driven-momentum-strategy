@@ -1,0 +1,59 @@
+{
+  "categories": [
+    "Earnings / Guidance",
+    "Operations / Demand / Customers",
+    "Financing / Capital Structure",
+    "M&A / Restructuring",
+    "Litigation / Regulatory",
+    "Management / Governance",
+    "Insider Transactions",
+    "Analyst Revisions",
+    "Other / Unclassified"
+  ],
+  "directions": [
+    "Positive",
+    "Negative",
+    "Neutral",
+    "Unknown"
+  ],
+  "windows": {
+    "pre": [
+      -5,
+      -1
+    ],
+    "initial": [
+      0,
+      1
+    ],
+    "early": [
+      2,
+      5
+    ],
+    "medium": [
+      6,
+      21
+    ],
+    "late": [
+      22,
+      63
+    ]
+  },
+  "versions": [
+    "A metadata/field-admitted",
+    "B retrospective"
+  ],
+  "split": [
+    "2010_2021",
+    "2022_2025_previously_observed"
+  ],
+  "inference": "two-way company/calendar-month clustered intercept, finite cluster correction; month-boundary overlap remains a limitation",
+  "minimum_events": 50,
+  "minimum_companies": 10,
+  "minimum_date_blocks": 12,
+  "multiple_tests": "Benjamini-Hochberg over all reported non-null p-values, all groups/versions/benchmarks/windows/splits",
+  "clustering": "native event identity only; economic cluster uncertainty retained",
+  "risk": "2022-25 already observed; not pristine holdout",
+  "inference_sensitivity": "company/calendar-quarter overlap sensitivity; all results retained in global FDR",
+  "source_stratification": "same fixed matrix separately by six actual sources",
+  "date_precision_amendment": "DATE-only metadata remains date-only; acceptance day and activation calendar day mapping revalidated; no return-based change"
+}

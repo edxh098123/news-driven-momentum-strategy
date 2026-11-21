@@ -1,0 +1,19 @@
+{
+  "source": "sec_insiders",
+  "start": "2012-06-01",
+  "stop": "2012-07-01",
+  "fingerprint": "4a3ffed00628e1545c04da3f08b4629cfbaec2dbf41cc7c9710667b3f5800f1b",
+  "status": "archive_query_complete",
+  "raw_rows": 2458,
+  "mapped_rows": 2434,
+  "ambiguous": 0,
+  "unresolved": 24,
+  "directional_A": 0,
+  "directional_B": 61,
+  "technical_duplicate_policy": "SQL DISTINCT complete selected observation; reprints retained",
+  "feed_coverage": "UNKNOWN",
+  "no_news_certified": false,
+  "target_entities": 553,
+  "sha256": "cbd0aec1c4b8172ec32f4ed0164cab154b0ff0960db35215f722d37ea9587d1d",
+  "elapsed_seconds": 4.235
+}

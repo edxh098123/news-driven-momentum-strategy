@@ -1,0 +1,20 @@
+permno,date,status,reason,event_id
+10909,2022-06-08,unresolved,2022-06-08 unresolved economic period/terms for 10909; no haircut of an existing actual return,
+11786,2023-03-13,unresolved,2023-03-13 missing delisting return: 11786 (DG),
+12073,2022-04-04,unresolved,2022-04-04 unresolved economic period/terms for 12073; no haircut of an existing actual return,
+12448,2023-05-03,verified_terminal_economic_settlement_then_zero_interest_cash,,ff864736315551778a377a83
+12542,2022-10-12,unresolved,2022-10-12 unresolved economic period/terms for 12542; no haircut of an existing actual return,
+14295,2022-10-28,unresolved,2022-10-28 unresolved economic period/terms for 14295; no haircut of an existing actual return,
+14704,2022-02-28,unresolved,2022-02-28 unresolved economic period/terms for 14704; no haircut of an existing actual return,
+18327,2022-10-13,unresolved,2022-10-13 unresolved economic period/terms for 18327; no haircut of an existing actual return,
+38682,2022-02-28,unresolved,2022-02-28 unresolved economic period/terms for 38682; no haircut of an existing actual return,
+75107,2022-12-22,unresolved,2022-12-22 unresolved economic period/terms for 75107; no haircut of an existing actual return,
+75341,2022-10-03,unresolved,2022-10-03 unresolved economic period/terms for 75341; no haircut of an existing actual return,
+76201,2022-02-14,unresolved,2022-02-14 unresolved economic period/terms for 76201; no haircut of an existing actual return,
+77659,2023-05-03,verified_terminal_economic_settlement_then_zero_interest_cash,,1bede4146505fb43bd2c67a7
+79678,2023-10-13,unresolved,2023-10-13 unresolved economic period/terms for 79678; no haircut of an existing actual return,
+82686,2022-09-30,unresolved,2022-09-30 unresolved economic period/terms for 82686; no haircut of an existing actual return,
+88436,2022-08-26,verified_terminal_economic_settlement_then_zero_interest_cash,,c5a8b052c2193fa655d9ac8a
+90090,2023-03-13,unresolved,2023-03-13 missing delisting return: 90090 (DG),
+90805,2022-04-11,unresolved,2022-04-11 unresolved economic period/terms for 90805; no haircut of an existing actual return,
+92778,2022-04-11,unresolved,2022-04-11 unresolved economic period/terms for 92778; no haircut of an existing actual return,

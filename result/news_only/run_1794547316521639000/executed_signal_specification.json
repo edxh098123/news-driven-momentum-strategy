@@ -1,0 +1,29 @@
+{
+  "evaluation_sha256": "15c14975c52f24122d81b7cc4f7e00183cfa669ad285c239f63056a0db9057af",
+  "direction_module_sha256": "f019a937bc6530de1cdf89f86da77b063d603638d856293504604647da92ac62",
+  "source_rosters": {
+    "A": [
+      "sec_insiders_verified_public_market_direction_only"
+    ],
+    "B": [
+      "ravenpack_archived_ESS",
+      "sec_insiders_P_A_purchase_action_candidate"
+    ]
+  },
+  "A_admission": "no inferred positive P/A without public-market and security-class evidence; none currently certified",
+  "B_status": "RETROSPECTIVE_EXPLORATORY; revision/identity/transaction-context assumptions",
+  "normalization": "source sign-preserving contemporaneous RMS; equal fixed source weights; every source needs archive-window coverage; unknown is never zero",
+  "lookbacks": "21 sessions plus preceding non-overlapping 252 sessions; no price factor",
+  "costs": {
+    "transaction": 0.001,
+    "borrow_scenarios": [
+      0.0,
+      0.01,
+      0.03
+    ],
+    "cash_interest": 0.0,
+    "short_proceeds_interest": 0.0,
+    "unverified_negative_cash_financing": "path incomplete"
+  },
+  "diagnostic_only": "SIC/size groups and future labels never enter signal or selector"
+}

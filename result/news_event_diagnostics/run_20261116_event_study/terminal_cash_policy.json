@@ -1,0 +1,6 @@
+{
+  "primary": "Exclude windows requiring cash conversion after a verified economic terminal value without settlement evidence",
+  "secondary": "Preserve modeled zero-interest terminal-value cash continuation separately; never claim actual settlement or executable exit",
+  "economic_terminal_losses": "Retained to their verified economic endpoint; unresolved/assumed continuation remains visible",
+  "raw_panel_contract": "Persisted *_hpr and *_car are derived economic labels; inspect *_cash_days and *_status. Primary statistics mask assumed continuation."
+}

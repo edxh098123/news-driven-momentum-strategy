@@ -1,0 +1,16 @@
+{
+  "surprise": "NOT TESTABLE: no verified prior consensus/units/version",
+  "text_direction": "NOT TESTABLE: no certified semantic direction; headers/arrival do not imply positive or negative",
+  "industry_size_groups": {
+    "company_field": "issuernm",
+    "industry_field": "siccd",
+    "market_cap_field": "dlycap",
+    "purpose": "posthoc grouping only; not available to signal/selector",
+    "ambiguous_names_not_first_matched": true
+  },
+  "feed_coverage": "archive query completion and effective-interval identity are explicit research assumptions; confirmed No-News remains UNKNOWN",
+  "borrow": "0/1/3% assumed borrow, availability/recalls unknown; no claim of executable net alpha",
+  "financing": "not verified or deducted; zero cash/proceeds interest; transaction and borrow costs separate",
+  "delayed_valuation": "MP pending NAV is provisional; recovery not split into invented daily returns",
+  "historical_splits": "all periods exploratory, including 2023-2025; prior project exploration prevents a clean OOS claim"
+}

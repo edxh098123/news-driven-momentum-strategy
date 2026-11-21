@@ -1,0 +1,5 @@
+seconds,query
+0.025720250006997958,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.23093108300236054,"select accession,
+      sum(case when transactioncode='P' and transactionacquireddisposedcode='A' th"

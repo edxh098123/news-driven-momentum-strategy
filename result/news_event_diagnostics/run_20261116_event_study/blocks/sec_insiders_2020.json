@@ -1,0 +1,15 @@
+{
+  "source": "sec_insiders",
+  "month": "2020-01-01",
+  "stop_exclusive": "2021-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 37398,
+  "mapped_rows": 36298,
+  "new_native_events": 36298,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 806,
+  "ambiguous_mapping": 294,
+  "archived_observations": 37398,
+  "seconds": 25.78021133400034
+}

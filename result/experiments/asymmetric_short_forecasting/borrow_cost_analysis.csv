@@ -1,0 +1,5 @@
+data,status,detail
+stock_loan_fee,unavailable,Cboe view denied by underlying cboe_eod schema; no historical executable loan fee used
+borrow_availability_recall,unavailable,not accessible with verified point-in-time history; assumed available
+short_interest,unavailable_for_PIT,comp.sec_shortint accessible 2010–2025 but has no release timestamp; FINRA schema usage denied
+borrow_cost_assumption,scenario_assumption,1% annualized stock borrow; no observed fee; index borrow 0; financing unknown

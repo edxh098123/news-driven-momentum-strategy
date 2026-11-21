@@ -1,0 +1,15 @@
+{
+ "start":"2010-01-01", "end":"2025-12-31", "warm_start":"2008-07-01",
+ "output":"result/news_only", "chunksize":10000,
+ "formation_sessions":21,"baseline_sessions":252,"count":10,
+ "transaction_cost":0.001,"borrow_rates":[0.0,0.01,0.03],
+ "frequencies":["monthly","weekly","quarterly","annual"],
+ "versions":["A","B"],"delisting_scenarios":[null,-0.3,-0.55,-1.0],
+ "coverage_assumption":"complete targeted archive SQL + unique effective-interval links, not certified complete real-time feed",
+ "cash_interest":0.0,"short_proceeds_interest":0.0,"financing_cost":"unverified, excluded; borrow-rate scenarios are not financing quotes",
+ "ablations":["directional","novelty","attention"],
+ "surprise":"NOT TESTABLE without certified units, vintage and prior expectation",
+ "semantic_direction":"NOT TESTABLE: no verified financial semantic direction model or historical text version; no lexical guessing",
+ "rp_scale":"DJPR ESS -1..1, neutral 0; other editions not substituted",
+ "statement_timeout_ms":180000
+}

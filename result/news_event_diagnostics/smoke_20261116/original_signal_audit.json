@@ -1,0 +1,6 @@
+{
+  "module": "data/news/history.py::aggregate_ravenpack; method/news_directional.py::source_score",
+  "old_neutral_definition": "NULL ESS or ESS = 0",
+  "missing_ess_role": "no signed numerator; retained total activity and prior 252-session denominator",
+  "diagnostic_correction": "missing, true neutral, conflicting and PIT-excluded states separate; original strategy untouched"
+}

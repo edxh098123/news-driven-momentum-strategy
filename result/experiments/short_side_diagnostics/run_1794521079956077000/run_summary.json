@@ -1,0 +1,76 @@
+{
+  "start": "2010-01-01",
+  "end": "2025-12-31",
+  "elapsed_seconds": 169.8,
+  "wrds_queries": [
+    {
+      "seconds": 0.039857458003098145,
+      "query": "select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+    },
+    {
+      "seconds": 70.49724287498975,
+      "query": "select d.permno,d.dlycaldt,d.dlyprc,d.dlyret,d.dlyretx,d.dlydelflg,d.tradingstatusflg,d.dlyretmissfl"
+    },
+    {
+      "seconds": 0.05749666699557565,
+      "query": "select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+    },
+    {
+      "seconds": 0.048564249998889863,
+      "query": "select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+    },
+    {
+      "seconds": 0.02665608300594613,
+      "query": "select date,rf from ff.factors_daily where date between %(start)s and %(end)s order by date"
+    },
+    {
+      "seconds": 0.052665459021227434,
+      "query": "select permno,ticker,issuernm,namedt,nameenddt from crsp.stocknames_v2 where permno=any(%(ids)s) and"
+    }
+  ],
+  "query_count": 6,
+  "log_file": "/Users/edward/Desktop/news-driven/logs/short_diagnostics_20261112_170439.log",
+  "financing_cost": "unknown, not charged",
+  "index_proxy": "S&P 500 total return proxy; 10 bps per side, zero separately observed carry",
+  "borrow_availability": "assumed; historical data unavailable",
+  "annual_supplement": "annual long, monthly short; non-December rebalance holds long shares fixed",
+  "volatility_target_rerun": {
+    "start": "2010-01-01",
+    "end": "2025-12-31",
+    "elapsed_seconds": 80.06,
+    "wrds_queries": [
+      {
+        "seconds": 0.04471137499785982,
+        "query": "select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+      },
+      {
+        "seconds": 45.99545783299254,
+        "query": "select d.permno,d.dlycaldt,d.dlyprc,d.dlyret,d.dlyretx,d.dlydelflg,d.tradingstatusflg,d.dlyretmissfl"
+      },
+      {
+        "seconds": 0.046444457984762266,
+        "query": "select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+      },
+      {
+        "seconds": 0.041979749978054315,
+        "query": "select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+      },
+      {
+        "seconds": 0.022145082999486476,
+        "query": "select date,rf from ff.factors_daily where date between %(start)s and %(end)s order by date"
+      },
+      {
+        "seconds": 0.044499042007373646,
+        "query": "select permno,ticker,issuernm,namedt,nameenddt from crsp.stocknames_v2 where permno=any(%(ids)s) and"
+      }
+    ],
+    "query_count": 6,
+    "log_file": "/Users/edward/Desktop/news-driven/logs/short_diagnostics_20261112_170934.log",
+    "financing_cost": "unknown, not charged",
+    "index_proxy": "S&P 500 total return proxy; 10 bps per side, zero separately observed carry",
+    "borrow_availability": "assumed; historical data unavailable",
+    "annual_supplement": "not run in vol-only rerun"
+  },
+  "volatility_target_output": "/Users/edward/Desktop/news-driven/result/experiments/short_side_diagnostics/run_1794521374539840000",
+  "volatility_policy": "common 15% ex-ante target, uncapped scaling; financing costs unknown"
+}

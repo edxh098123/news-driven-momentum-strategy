@@ -1,0 +1,6 @@
+{
+  "files": 62,
+  "corrected_fields": 65009,
+  "database_queries": 0,
+  "rule": "unique source/PERMNO/date official GVKEY only; effective interval is not known-at proof"
+}

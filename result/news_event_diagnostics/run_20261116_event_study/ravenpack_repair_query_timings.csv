@@ -1,0 +1,21 @@
+seconds,query,source,scope
+0.13966537499982223,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+17.239913875000184,"select count(*) as n from (select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story",,
+0.2678539999997156,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and ",,
+25.994757582999682,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+0.04815641699997286,"select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de",,
+0.4810294580001937,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an",,
+490.66477804199985,"select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story_event_index as native_index,
+          min(tim",ravenpack,failed quarter only
+521.5623681249999,"select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story_event_index as native_index,
+          min(tim",ravenpack,failed quarter only
+396.5612005420003,"select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story_event_index as native_index,
+          min(tim",ravenpack,failed quarter only
+0.13129833299990423,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+16.619257874999676,"select count(*) as n,coalesce(sum(archived_observations),0) as physical from (select rp_entity_id as",,
+1.728388666999308,"select count(*) as n,coalesce(sum(archived_observations),0) as physical from (select rp_entity_id as",,
+1.7505760000003647,"select count(*) as n,coalesce(sum(archived_observations),0) as physical from (select rp_entity_id as",,
+51.69006554200041,"select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story_event_index as native_index,
+          min(tim",ravenpack,failed quarter only

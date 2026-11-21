@@ -1,0 +1,13 @@
+{
+  "source": "ibes",
+  "year": 2025,
+  "before_native_events": 358441,
+  "after_native_events": 358441,
+  "boundary_supplement_candidates": 13342,
+  "unavailable_physical_label_rows": 0,
+  "old_file_sha256": {
+    "ibes_2025_repaired_30386390.parquet": "bcb80126eb1a0a7e2f02181702259d30f23634742ef9dc437f023daa85b9e38d"
+  },
+  "purchase_action_evidence": false,
+  "complete": true
+}

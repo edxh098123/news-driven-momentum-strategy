@@ -1,0 +1,17 @@
+{
+  "source": "sec",
+  "month": "2025-01-01",
+  "stop_exclusive": "2026-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 6716,
+  "mapped_rows": 6245,
+  "new_native_events": 6245,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 154,
+  "ambiguous_mapping": 274,
+  "archived_observations": 6716,
+  "repair": "failed metadata block only; saved price labels reused",
+  "labels_reused": 6062,
+  "focused_price_rows": 340741
+}

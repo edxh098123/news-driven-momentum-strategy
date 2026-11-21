@@ -1,0 +1,7 @@
+source,target_PERMNOs,linked_PERMNOs,linked_entities,missing_PERMNOs,coverage,known_at_verified
+ravenpack,504,484,482,20,0.9603174603174603,False
+ciq_keydev,504,46,46,458,0.09126984126984126,False
+ciq_transcripts,504,46,46,458,0.09126984126984126,False
+sec,504,502,514,2,0.996031746031746,False
+sec_insiders,504,502,514,2,0.996031746031746,False
+ibes,504,501,501,3,0.9940476190476191,False

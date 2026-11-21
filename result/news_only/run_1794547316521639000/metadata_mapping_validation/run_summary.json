@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "queries": 139,
+  "elapsed_seconds": 46.85,
+  "rows": 714776,
+  "mapping_chain_failures": [],
+  "provenance": "post-extraction identity audit of same WRDS official-link views; not substitution for original strategy mapping or historical knowledge-date proof",
+  "raw_text_saved": false,
+  "strategy_rerun": false
+}

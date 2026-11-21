@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "scope": "2023-01 bounded real six-source integration; not full history",
+  "checks": {
+    "passed": true,
+    "paired_parts": 8,
+    "event_rows": 314139,
+    "unique_native_event_ids": 314139,
+    "raw_native_candidates_not_proven_independent_economic_events": true,
+    "protected_files_checked": 3868,
+    "protected_files_changed": [],
+    "source_blocks": 6,
+    "failed_source_blocks": 0,
+    "statistical_test_rows": 2930,
+    "eligible_p_values": 0,
+    "BH_significant": 0,
+    "BY_significant": 0,
+    "actual_initial_label_rows": 314138,
+    "actual_late_label_rows": 313585,
+    "raw_text_persisted": false,
+    "historical_portfolio_backtests": 0
+  }
+}

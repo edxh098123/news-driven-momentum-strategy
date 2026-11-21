@@ -1,0 +1,15 @@
+{
+  "source": "ciq_transcripts",
+  "month": "2019-01-01",
+  "stop_exclusive": "2020-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 1795,
+  "mapped_rows": 1716,
+  "new_native_events": 1716,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 79,
+  "ambiguous_mapping": 0,
+  "archived_observations": 1795,
+  "seconds": 2.3020219999889378
+}

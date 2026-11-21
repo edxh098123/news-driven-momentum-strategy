@@ -1,0 +1,55 @@
+{
+  "source": "ravenpack",
+  "month": "2024-01-01",
+  "stop_exclusive": "2025-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 3023024,
+  "mapped_rows": 2898761,
+  "new_native_events": 2898761,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 45249,
+  "ambiguous_mapping": 79014,
+  "archived_observations": 3023024,
+  "seconds": null,
+  "recovery": {
+    "certified_complete_prefix_quarters": 1,
+    "prefix_evidence": [
+      {
+        "start": "2024-01-01",
+        "stop_exclusive": "2024-04-01",
+        "bounded_native_groups": 766466,
+        "cumulative_groups": 766466,
+        "saved_attempt_groups": 766466
+      }
+    ],
+    "original_failed_attempt": {
+      "source": "ravenpack",
+      "month": "2024-01-01",
+      "stop_exclusive": "2025-01-01",
+      "period": "annual",
+      "status": "failed",
+      "raw_or_grouped_rows": 766466,
+      "mapped_rows": 736476,
+      "new_native_events": 736476,
+      "duplicate_native_observations": 0,
+      "mapping_unresolved": 10028,
+      "ambiguous_mapping": 19962,
+      "archived_observations": 766466,
+      "error_type": "OperationalError",
+      "sqlstate": null,
+      "error_primary": "could not receive data from server: Operation timed out",
+      "seconds": 916.8338067909935
+    },
+    "labels_reused": 875256,
+    "labels_generated_for_absent_keys": 1287029,
+    "focused_price_rows": 382137,
+    "prior_manifest_error": {
+      "error_type": "OperationalError",
+      "sqlstate": null,
+      "error_primary": "could not receive data from server: Operation timed out"
+    }
+  },
+  "runtime_scope": "Full source-year runtime unavailable across interrupted attempts; measured completed recovery streams reported separately",
+  "recovery_stream_seconds": 1408.788346709
+}

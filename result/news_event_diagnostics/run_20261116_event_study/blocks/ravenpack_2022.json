@@ -1,0 +1,15 @@
+{
+  "source": "ravenpack",
+  "month": "2022-01-01",
+  "stop_exclusive": "2023-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 3259536,
+  "mapped_rows": 3141289,
+  "new_native_events": 3141289,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 36410,
+  "ambiguous_mapping": 81837,
+  "archived_observations": 3259536,
+  "seconds": 3674.0380416660046
+}

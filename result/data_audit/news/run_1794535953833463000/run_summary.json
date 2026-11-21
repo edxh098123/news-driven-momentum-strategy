@@ -1,0 +1,238 @@
+{
+  "input_rows": 160,
+  "mapped_rows": 160,
+  "event_rows": 160,
+  "unique_events": 160,
+  "strict_event_rows": 0,
+  "technical_duplicates": 0,
+  "excluded_reason_counts": {
+    "availability_unknown": 160,
+    "revision_history_unverified": 160,
+    "mapping_unknown": 120
+  },
+  "source_count": 9,
+  "queries": 222,
+  "elapsed_seconds": 48.55,
+  "sample_start": "2023-01-03",
+  "sample_end": "2023-01-06",
+  "base_panel_rows": 2013,
+  "company_date_rows": 18117,
+  "source_status": {
+    "ravenpack": "LIMITED",
+    "ravenpack_macro": "LIMITED",
+    "ciq_keydev": "LIMITED",
+    "ciq_transcripts": "LIMITED",
+    "sec": "LIMITED",
+    "sec_insiders": "LIMITED",
+    "ibes": "LIMITED",
+    "supply_chain": "UNAVAILABLE",
+    "macro_calendar": "LIMITED"
+  },
+  "raw_saved": false,
+  "models_trained": false,
+  "backtests_run": false,
+  "related_access_checks": {
+    "transcript_components": {
+      "status": "readable_prefix_sample",
+      "rows": 20,
+      "text_nonempty": 20,
+      "text_scope": "prefix_only_in_memory; no historical_revision_claim",
+      "columns": [
+        {
+          "column_name": "transcriptcomponentid",
+          "data_type": "integer",
+          "description": null
+        },
+        {
+          "column_name": "transcriptid",
+          "data_type": "integer",
+          "description": null
+        },
+        {
+          "column_name": "componentorder",
+          "data_type": "smallint",
+          "description": null
+        },
+        {
+          "column_name": "transcriptcomponenttypeid",
+          "data_type": "smallint",
+          "description": null
+        },
+        {
+          "column_name": "transcriptpersonid",
+          "data_type": "integer",
+          "description": null
+        },
+        {
+          "column_name": "componenttext",
+          "data_type": "character varying",
+          "description": null
+        }
+      ]
+    },
+    "sec_filing_text": {
+      "status": "readable_prefix_sample",
+      "rows": 10,
+      "text_nonempty": 10,
+      "text_scope": "prefix_only_in_memory; no historical_revision_claim",
+      "columns": [
+        {
+          "column_name": "accession",
+          "data_type": "text",
+          "description": null
+        },
+        {
+          "column_name": "form",
+          "data_type": "text",
+          "description": null
+        },
+        {
+          "column_name": "filing_date",
+          "data_type": "date",
+          "description": null
+        },
+        {
+          "column_name": "report_date",
+          "data_type": "date",
+          "description": null
+        },
+        {
+          "column_name": "acceptance",
+          "data_type": "timestamp without time zone",
+          "description": null
+        },
+        {
+          "column_name": "filing",
+          "data_type": "text",
+          "description": null
+        },
+        {
+          "column_name": "filing_tsv",
+          "data_type": "tsvector",
+          "description": null
+        }
+      ]
+    },
+    "form4_transactions": {
+      "status": "readable_structured_sample",
+      "rows": 16,
+      "text_nonempty": null,
+      "text_scope": "prefix_only_in_memory; no historical_revision_claim",
+      "columns": [
+        {
+          "column_name": "accession",
+          "data_type": "character varying(20)",
+          "description": null
+        },
+        {
+          "column_name": "issuercik",
+          "data_type": "character varying(10)",
+          "description": null
+        },
+        {
+          "column_name": "issuertradingsymbol",
+          "data_type": "character varying(10)",
+          "description": null
+        },
+        {
+          "column_name": "order",
+          "data_type": "double precision",
+          "description": null
+        },
+        {
+          "column_name": "type",
+          "data_type": "character varying(13)",
+          "description": null
+        },
+        {
+          "column_name": "index",
+          "data_type": "character varying(200)",
+          "description": null
+        },
+        {
+          "column_name": "fdate",
+          "data_type": "date",
+          "description": null
+        },
+        {
+          "column_name": "securitytitle",
+          "data_type": "character varying(60)",
+          "description": null
+        },
+        {
+          "column_name": "transactiondate",
+          "data_type": "date",
+          "description": null
+        },
+        {
+          "column_name": "deemedexecutiondate",
+          "data_type": "date",
+          "description": null
+        },
+        {
+          "column_name": "transactionacquireddisposedcode",
+          "data_type": "character varying(1)",
+          "description": null
+        },
+        {
+          "column_name": "transactioncode",
+          "data_type": "character varying(1)",
+          "description": null
+        },
+        {
+          "column_name": "transactiontimeliness",
+          "data_type": "character varying(1)",
+          "description": null
+        },
+        {
+          "column_name": "transactionpricepershare",
+          "data_type": "double precision",
+          "description": null
+        },
+        {
+          "column_name": "transactionshares",
+          "data_type": "double precision",
+          "description": null
+        },
+        {
+          "column_name": "directorindirectownership",
+          "data_type": "character varying(1)",
+          "description": null
+        },
+        {
+          "column_name": "equityswapinvolved",
+          "data_type": "character varying(5)",
+          "description": null
+        },
+        {
+          "column_name": "natureofownership",
+          "data_type": "character varying(150)",
+          "description": null
+        },
+        {
+          "column_name": "transactionformtype",
+          "data_type": "character varying(3)",
+          "description": null
+        },
+        {
+          "column_name": "sharesownedfollowingtransaction",
+          "data_type": "double precision",
+          "description": null
+        },
+        {
+          "column_name": "valueownedfollowingtransaction",
+          "data_type": "double precision",
+          "description": null
+        }
+      ]
+    }
+  },
+  "limitation": "Bounded coverage probes and current snapshot metadata; no complete entity coverage or PIT knowledge-date certification",
+  "offline_validation": {
+    "total_tests_passed": 98,
+    "news_tests_passed": 26,
+    "test_command": "python -m unittest discover -s tests -q",
+    "frozen_files_unchanged": 85,
+    "frozen_integrity_report": "frozen_integrity_audit.json"
+  }
+}

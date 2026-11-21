@@ -1,0 +1,20 @@
+{
+  "source": "ravenpack_macro",
+  "start": "2011-03-01",
+  "stop": "2011-04-01",
+  "fingerprint": "4a3ffed00628e1545c04da3f08b4629cfbaec2dbf41cc7c9710667b3f5800f1b",
+  "status": "archive_query_complete",
+  "raw_rows": 2141369,
+  "mapped_rows": 2141369,
+  "ambiguous": 0,
+  "unresolved": 0,
+  "directional_A": 0,
+  "directional_B": 0,
+  "technical_duplicate_policy": "SQL DISTINCT complete selected observation; reprints retained",
+  "feed_coverage": "UNKNOWN",
+  "no_news_certified": false,
+  "target_entities": null,
+  "aggregation": "exact SQL sufficient statistics; no raw news persisted",
+  "sha256": "a2d27d8ed5537681d0cff71f5dd3f478514626426411cc05c072abe8338ec8f9",
+  "elapsed_seconds": 6.32
+}

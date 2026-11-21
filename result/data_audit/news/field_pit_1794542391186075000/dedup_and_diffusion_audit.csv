@@ -1,0 +1,17 @@
+source,diffusion_class,rows,events
+ciq_keydev,event_reprint,1,1
+ciq_keydev,event_update,6,6
+ciq_keydev,first_observed_in_sample,49,49
+ciq_keydev,possible_event_update,4,4
+ciq_transcripts,event_reprint,19,19
+ciq_transcripts,event_update,10,10
+ciq_transcripts,first_observed_in_sample,29,29
+ciq_transcripts,possible_event_update,2,2
+ibes,first_observed_in_sample,60,60
+ravenpack,event_reprint,18,18
+ravenpack,first_observed_in_sample,34,34
+ravenpack,possible_event_update,8,8
+ravenpack_macro,first_observed_in_sample,48,48
+ravenpack_macro,possible_event_update,12,12
+sec,first_observed_in_sample,60,60
+sec_insiders,first_observed_in_sample,60,60

@@ -1,0 +1,4 @@
+portfolio,policy,borrow,max_accounting_error,assumed_financing_cost_excluded,pending_days
+A,vol,0.01,2.636779683484747e-16,True,1
+B,vol,0.01,2.3245294578089215e-16,True,1
+C,vol,0.01,2.7755575615628914e-16,True,1

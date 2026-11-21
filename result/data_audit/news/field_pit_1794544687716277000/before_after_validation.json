@@ -1,0 +1,13 @@
+{
+  "previous_input_records": 160,
+  "previous_strict_records": 0,
+  "previous_price_warmup_months": 0,
+  "current_input_records": 420,
+  "current_STRICT": 0,
+  "current_CONSERVATIVE": 414,
+  "current_EXPLORATORY": 6,
+  "note": "Targeted sample/window changed; count increases are not a paired statistical experiment. No historical borrowing/portfolio run.",
+  "previous_tests_passed": 98,
+  "current_tests_passed": 112,
+  "frozen_files_unchanged": 85
+}

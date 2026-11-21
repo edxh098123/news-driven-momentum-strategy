@@ -1,0 +1,2 @@
+strategy,status,error,sample_end,note,partial_cumulative_return
+annual_long_monthly_short,incomplete,2023-03-13 missing delisting return: 90090 (DG),2023-03-10,Long shares held until next January-phase execution; short candidates exclude held long names.,-0.25379027181870195

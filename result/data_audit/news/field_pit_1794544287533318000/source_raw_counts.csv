@@ -1,0 +1,8 @@
+source,raw_records,sample_truncated
+ravenpack,60,True
+ravenpack_macro,60,True
+ciq_keydev,60,True
+ciq_transcripts,60,True
+sec,60,True
+sec_insiders,60,True
+ibes,60,True

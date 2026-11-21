@@ -9,3 +9,10 @@ __pycache__/
 
 *.parquet
 *.partial
+
+*.duckdb
+*.duckdb.wal
+
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

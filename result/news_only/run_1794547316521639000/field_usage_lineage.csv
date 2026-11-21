@@ -1,0 +1,10 @@
+source,version,field,direction,version_verified,forward_risk
+ravenpack,A,receipt/count only,UNKNOWN,False,scores excluded
+ravenpack,B,"ESS sign, ESD>=1 novelty proxy",sign(ESS),False,retrospective annotations; future correction possible
+sec_insiders,A,original accession P/A and S/D action counts,UNKNOWN without verified public-market/security-class context,False,original rendition assumption; P includes private purchases
+sec_insiders,B,P/A action candidate,purchase-positive candidate; sales UNKNOWN,False,issuer/security class and economic-direction assumption
+ciq_keydev,A/B,targeted metadata coverage only,UNKNOWN,False,no certified revision/surprise/semantic direction used
+ciq_transcripts,A/B,targeted metadata coverage only,UNKNOWN,False,no certified revision/surprise/semantic direction used
+sec,A/B,targeted metadata coverage only,UNKNOWN,False,no certified revision/surprise/semantic direction used
+ibes,A/B,targeted metadata coverage only,UNKNOWN,False,no certified revision/surprise/semantic direction used
+ravenpack_macro,A/B,targeted metadata coverage only,UNKNOWN,False,no certified revision/surprise/semantic direction used

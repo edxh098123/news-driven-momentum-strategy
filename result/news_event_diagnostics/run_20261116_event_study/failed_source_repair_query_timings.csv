@@ -1,0 +1,27 @@
+seconds,query
+0.11875229200086324,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+2.2974918749996505,"select distinct ""keydevid"",""entereddateutc"",""companyid"",""eventtype"",""sourcetypename"",""objectroletype"
+0.06095979099973192,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+21.848294417000034,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+0.10284445799970854,"select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+0.1174154999998791,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+0.0962811250001323,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.9153611669999009,"select distinct ""keydevid"",""entereddateutc"",""companyid"",""eventtype"",""sourcetypename"",""objectroletype"
+0.04252470800020092,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+11.293778332999864,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+0.30972016699979577,"select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+0.05741604099966935,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+0.028186625000671484,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.549562958000024,"select distinct ""transcriptid"",""transcriptcreationdate_utc"",""companyid"",""keydevid"",""transcriptcreati"
+0.05716641599974537,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+13.626789250000002,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pd"
+0.046334624999872176,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.0229181669992613,"select distinct ""accession"",""fdate"",""cik"",""form"",""rdate"",""secadate"",""secatime"",""secpdate"" from ""wrds"
+0.09762912499991216,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+3.3026691670002037,"select distinct ""accession"",""fdate"",""issuercik"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_i"

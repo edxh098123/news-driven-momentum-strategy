@@ -1,0 +1,13 @@
+{
+  "source": "sec",
+  "year": 2024,
+  "before_native_events": 6116,
+  "after_native_events": 6119,
+  "boundary_supplement_candidates": 0,
+  "unavailable_physical_label_rows": 2,
+  "old_file_sha256": {
+    "sec_2024_0000_41a70978f7b57d17.parquet": "c8597cc43af2de3e04bace158e23b3a410f8deb9d2e4b6647bdb55bca023e8b4"
+  },
+  "purchase_action_evidence": false,
+  "complete": true
+}

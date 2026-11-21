@@ -1,0 +1,19 @@
+{
+  "source": "sec_insiders",
+  "start": "2020-10-01",
+  "stop": "2020-11-01",
+  "fingerprint": "4a3ffed00628e1545c04da3f08b4629cfbaec2dbf41cc7c9710667b3f5800f1b",
+  "status": "archive_query_complete",
+  "raw_rows": 2065,
+  "mapped_rows": 2028,
+  "ambiguous": 74,
+  "unresolved": 0,
+  "directional_A": 0,
+  "directional_B": 44,
+  "technical_duplicate_policy": "SQL DISTINCT complete selected observation; reprints retained",
+  "feed_coverage": "UNKNOWN",
+  "no_news_certified": false,
+  "target_entities": 521,
+  "sha256": "64e286fb8400f6d9cecd302a53cd604954d0bab1ac2647400e26709937ef0c77",
+  "elapsed_seconds": 2.446
+}

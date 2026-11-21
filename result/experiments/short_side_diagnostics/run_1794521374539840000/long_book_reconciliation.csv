@@ -1,0 +1,10 @@
+policy,comparison,days,mismatch_days,first_divergence,definition
+fixed,A-B,0,0,,same security IDs and normalized within-long-sleeve weights
+fixed,C-B,0,0,,same security IDs and normalized within-long-sleeve weights
+fixed,C-A,0,0,,same security IDs and normalized within-long-sleeve weights
+beta,A-B,0,0,,same security IDs and normalized within-long-sleeve weights
+beta,C-B,0,0,,same security IDs and normalized within-long-sleeve weights
+beta,C-A,0,0,,same security IDs and normalized within-long-sleeve weights
+vol,A-B,3320,0,,same security IDs and normalized within-long-sleeve weights
+vol,C-B,4025,0,,same security IDs and normalized within-long-sleeve weights
+vol,C-A,3320,0,,same security IDs and normalized within-long-sleeve weights

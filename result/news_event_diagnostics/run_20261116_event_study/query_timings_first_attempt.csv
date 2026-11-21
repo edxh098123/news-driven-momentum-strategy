@@ -1,0 +1,84 @@
+seconds,query,source,scope
+0.03905941700213589,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and ",,
+2.5995413339987863,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.320852333010407,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.2739544169744477,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.3288797500135843,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.602715792017989,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.6285716670099646,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.496432832995197,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.37434716700227,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.504427875013789,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.380778791004559,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.3059655420074705,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.2213260419957805,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.393787666980643,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.3299104160105344,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.1055576670041773,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.3225653750123456,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+2.3068205829767976,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd",,
+0.05027479198179208,"select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de",,
+0.058430584002053365,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an",,
+0.019084083993220702,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+99.86948666599346,"select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story_event_index as native_index,
+          min(tim",ravenpack,targeted structured native observations; no macro/text
+0.020123666006838903,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+0.9920789999887347,"select distinct ""keydevid"",""entereddateutc"",""companyid"",""eventtype"",""sourcetypename"",""objectroletype"",""speffectivedate"",",ciq_keydev,targeted structured native observations; no macro/text
+0.014848708000499755,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+0.4743694589997176,"select distinct ""transcriptid"",""transcriptcreationdate_utc"",""companyid"",""keydevid"",""transcriptcreationtime_utc"",""transcr",ciq_transcripts,targeted structured native observations; no macro/text
+0.012977583974134177,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+0.8909661250072531,"select distinct ""accession"",""fdate"",""cik"",""form"",""rdate"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"".""wrds_forms",sec,targeted structured native observations; no macro/text
+0.01626333300373517,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+5.051689332991373,"select distinct ""accession"",""fdate"",""issuercik"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_insiders"".""document_i",sec_insiders,targeted structured native observations; no macro/text
+0.019553625024855137,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+23.62917600001674,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pdf"",""acttims"",""anndat",ibes,targeted structured native observations; no macro/text
+0.018093833001330495,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+114.83260837499984,"select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story_event_index as native_index,
+          min(tim",ravenpack,targeted structured native observations; no macro/text
+1.1518267909996212,"select distinct ""keydevid"",""entereddateutc"",""companyid"",""eventtype"",""sourcetypename"",""objectroletype"",""speffectivedate"",",ciq_keydev,targeted structured native observations; no macro/text
+1.170109875005437,"select distinct ""transcriptid"",""transcriptcreationdate_utc"",""companyid"",""keydevid"",""transcriptcreationtime_utc"",""transcr",ciq_transcripts,targeted structured native observations; no macro/text
+1.8093715000140946,"select distinct ""accession"",""fdate"",""cik"",""form"",""rdate"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"".""wrds_forms",sec,targeted structured native observations; no macro/text
+6.585986916994443,"select distinct ""accession"",""fdate"",""issuercik"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_insiders"".""document_i",sec_insiders,targeted structured native observations; no macro/text
+27.725732749997405,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pdf"",""acttims"",""anndat",ibes,targeted structured native observations; no macro/text
+0.015704082994489,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+135.7611492080032,"select rp_entity_id as source_entity_id,rp_story_id as native_id,rp_story_event_index as native_index,
+          min(tim",ravenpack,targeted structured native observations; no macro/text
+0.6061548339785077,"select distinct ""keydevid"",""entereddateutc"",""companyid"",""eventtype"",""sourcetypename"",""objectroletype"",""speffectivedate"",",ciq_keydev,targeted structured native observations; no macro/text
+0.5267932910064701,"select distinct ""transcriptid"",""transcriptcreationdate_utc"",""companyid"",""keydevid"",""transcriptcreationtime_utc"",""transcr",ciq_transcripts,targeted structured native observations; no macro/text
+1.5573368329787627,"select distinct ""accession"",""fdate"",""cik"",""form"",""rdate"",""secadate"",""secatime"",""secpdate"" from ""wrdssec_all"".""wrds_forms",sec,targeted structured native observations; no macro/text
+4.28676312501193,"select distinct ""accession"",""fdate"",""issuercik"",""documenttype"",""secadate"",""secatime"" from ""wrdssec_insiders"".""document_i",sec_insiders,targeted structured native observations; no macro/text
+28.38518679200206,"select distinct ""ticker"",""actdats"",""value"",""curr"",""fpedats"",""measure"",""analys"",""estimator"",""fpi"",""pdf"",""acttims"",""anndat",ibes,targeted structured native observations; no macro/text
+0.01301375002367422,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+3.724999260157347e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.5999994250014424e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.4999986635521054e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.449998282827437e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.70830059889704e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.4832988856360316e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+3.0208000680431724e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.55830236710608e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.5124987587332726e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.7250003768131137e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.8582988306879997e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,
+2.4999986635521054e-05,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des",,

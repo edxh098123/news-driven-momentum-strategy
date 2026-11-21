@@ -1,0 +1,19 @@
+{
+  "source": "sec_insiders",
+  "start": "2008-08-01",
+  "stop": "2008-09-01",
+  "fingerprint": "6b7fc633f73cbb6ed595fcf5202625281c2b2e094993d52652e58068648d73d7",
+  "status": "archive_query_complete",
+  "raw_rows": 2674,
+  "mapped_rows": 2626,
+  "ambiguous": 8,
+  "unresolved": 44,
+  "directional_A": 187,
+  "directional_B": 187,
+  "technical_duplicate_policy": "SQL DISTINCT complete selected observation; reprints retained",
+  "feed_coverage": "UNKNOWN",
+  "no_news_certified": false,
+  "target_entities": 562,
+  "sha256": "ed5f395c9847bffd54cbdc5485763cf6dfe0a75e2314bf52936936c2eaeec063",
+  "elapsed_seconds": 9.557
+}

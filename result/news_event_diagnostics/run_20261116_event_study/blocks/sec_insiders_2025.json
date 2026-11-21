@@ -1,0 +1,10 @@
+{
+  "source": "sec_insiders",
+  "month": "2025-01-01",
+  "stop_exclusive": "2026-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 0,
+  "new_native_events": 0,
+  "scope": "bounded target query returned zero rows; not proof of complete feed/No-News"
+}

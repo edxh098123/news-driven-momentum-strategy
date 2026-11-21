@@ -1,0 +1,5 @@
+seconds,query
+17.239643125009025,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+12.156307958997786,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"

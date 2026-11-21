@@ -1,0 +1,32 @@
+seconds,query
+0.04025966699919081,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+14.380511332999959,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+13.166834417001155,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+13.676377040999796,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+13.456692207999367,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+14.393573749999632,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+14.969855999999709,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+14.863836457998332,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+14.547424624999621,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+14.788278249998257,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+15.247750708998865,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+15.012688291000813,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+15.686392957999487,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+16.488483375000214,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+17.141365792000215,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"
+1.6714016250007262,"select d.permno,d.dlycaldt,d.dlyret,d.dlyretmissflg,d.dlyretdurflg,d.dlydelflg
+             from jso"

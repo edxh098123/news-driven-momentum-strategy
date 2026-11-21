@@ -1,0 +1,23 @@
+{
+  "source": "ibes",
+  "start": "2009-02-01",
+  "stop": "2009-03-01",
+  "fingerprint": "1b73a323002d4b5f68ac5fae41c259ca92bc1e18c32448ccbdfe2ea7e85482fc",
+  "status": "archive_query_complete",
+  "raw_rows": 28333,
+  "mapped_rows": null,
+  "ambiguous": 0,
+  "unresolved": 0,
+  "directional_A": 0,
+  "directional_B": 0,
+  "technical_duplicate_policy": "SQL DISTINCT complete selected observation; reprints retained",
+  "feed_coverage": "UNKNOWN",
+  "no_news_certified": false,
+  "target_entities": 501,
+  "first_observed": "2009-02-01",
+  "last_observed": "2009-02-27",
+  "feature_scope": "complete targeted metadata audit only; direction UNKNOWN; not counted as generated directional features",
+  "mapping_rate_reason": "event-level mapping not evaluated for metadata-only source; interval-link coverage reported separately",
+  "sha256": "575b0254b9b0c2b4ce71d4848710b5cf83619b36bdc0e32c19ddc2a29aef8810",
+  "elapsed_seconds": 0.497
+}

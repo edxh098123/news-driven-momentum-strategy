@@ -1,0 +1,103 @@
+{
+  "purpose": "bounded audit of first observed orphan-P2 failure; not a signal/parameter change",
+  "price_records": [
+    {
+      "permno": 12448,
+      "dlycaldt": "2023-04-24",
+      "dlyprc": 16.0,
+      "dlyret": 0.12202,
+      "dlyretx": 0.12202,
+      "dlyretmissflg": "NA",
+      "dlyretdurflg": "D3",
+      "dlyprevdt": "2023-04-21",
+      "dlydelflg": "N",
+      "tradingstatusflg": "A",
+      "dlyprcflg": "TR"
+    },
+    {
+      "permno": 12448,
+      "dlycaldt": "2023-04-25",
+      "dlyprc": 8.1,
+      "dlyret": -0.49375,
+      "dlyretx": -0.49375,
+      "dlyretmissflg": "NA",
+      "dlyretdurflg": "D1",
+      "dlyprevdt": "2023-04-24",
+      "dlydelflg": "N",
+      "tradingstatusflg": "A",
+      "dlyprcflg": "TR"
+    },
+    {
+      "permno": 12448,
+      "dlycaldt": "2023-04-26",
+      "dlyprc": 5.69,
+      "dlyret": -0.297531,
+      "dlyretx": -0.297531,
+      "dlyretmissflg": "NA",
+      "dlyretdurflg": "D1",
+      "dlyprevdt": "2023-04-25",
+      "dlydelflg": "N",
+      "tradingstatusflg": "A",
+      "dlyprcflg": "TR"
+    },
+    {
+      "permno": 12448,
+      "dlycaldt": "2023-04-27",
+      "dlyprc": 6.19,
+      "dlyret": 0.087874,
+      "dlyretx": 0.087874,
+      "dlyretmissflg": "NA",
+      "dlyretdurflg": "D1",
+      "dlyprevdt": "2023-04-26",
+      "dlydelflg": "N",
+      "tradingstatusflg": "A",
+      "dlyprcflg": "TR"
+    },
+    {
+      "permno": 12448,
+      "dlycaldt": "2023-04-28",
+      "dlyprc": 3.51,
+      "dlyret": -0.432956,
+      "dlyretx": -0.432956,
+      "dlyretmissflg": "NA",
+      "dlyretdurflg": "D1",
+      "dlyprevdt": "2023-04-27",
+      "dlydelflg": "N",
+      "tradingstatusflg": "A",
+      "dlyprcflg": "TR"
+    },
+    {
+      "permno": 12448,
+      "dlycaldt": "2023-05-01",
+      "dlyprc": 0.334,
+      "dlyret": -0.904843,
+      "dlyretx": -0.904843,
+      "dlyretmissflg": "NA",
+      "dlyretdurflg": "P2",
+      "dlyprevdt": "2023-04-28",
+      "dlydelflg": "Y",
+      "tradingstatusflg": "D",
+      "dlyprcflg": "DP"
+    }
+  ],
+  "delisting_records": [
+    {
+      "permno": 12448,
+      "delistingdt": "2023-04-28",
+      "deldlydt": "2023-05-01",
+      "deldtprc": 3.51,
+      "deldtprcflg": "TR",
+      "delactiontype": "GDR",
+      "delstatustype": "VCL",
+      "delreasontype": "FING",
+      "delpaymenttype": "PRCF",
+      "delret": -0.904843,
+      "delretmisstype": "NA",
+      "delnextdt": "2023-05-03",
+      "delnextprc": 0.334,
+      "delamtdt": "2023-05-03",
+      "deldivamt": 0.0
+    }
+  ],
+  "queries": 2
+}

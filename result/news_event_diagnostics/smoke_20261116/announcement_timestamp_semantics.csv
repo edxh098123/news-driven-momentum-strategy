@@ -1,0 +1,6 @@
+file,rows,publication_instants_correctly_unknown,reclassified_proxy_values
+datefix_ibes_2023.parquet,41178,41178,0
+ciq_transcripts_2023_01_0000.parquet,60,60,0
+ravenpack_2023_01_0001.parquet,93298,93298,0
+ravenpack_2023_01_0000.parquet,100000,100000,0
+ravenpack_2023_01_0002.parquet,75578,75578,0

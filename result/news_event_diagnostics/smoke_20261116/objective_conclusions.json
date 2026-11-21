@@ -1,0 +1,21 @@
+{
+  "stable_direction_consistent_drift": [],
+  "initial_reaction_association_types": [],
+  "conditional_reversal_cells": 0,
+  "incremental_significant_terms": {
+    "ESS": [],
+    "Event_Type_Joint": [],
+    "InitialReactionZ": [],
+    "ESS_x_InitialReactionZ": [],
+    "LogVendorSimilarityDays": []
+  },
+  "ess_native_availability_by_year": {
+    "2022": 0.10810810810810811,
+    "2023": 0.2427251998407969
+  },
+  "independent_economic_events_verified": false,
+  "material_updates_identifiable": false,
+  "cross_source_fact_diffusion_identifiable": false,
+  "second_strategy_supported": false,
+  "reason": "retrospective annotations, unknown fact clusters and non-pristine validation period; associations are not executable alpha"
+}

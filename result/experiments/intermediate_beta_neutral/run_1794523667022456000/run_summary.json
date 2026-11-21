@@ -1,0 +1,32 @@
+{
+  "start": "2010-01-01",
+  "end": "2025-12-31",
+  "queries": [
+    {
+      "seconds": 0.043767625000327826,
+      "query": "select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+    },
+    {
+      "seconds": 41.787588583974866,
+      "query": "select d.permno,d.dlycaldt,d.dlyprc,d.dlyret,d.dlyretx,d.dlydelflg,d.tradingstatusflg,d.dlyretmissfl"
+    },
+    {
+      "seconds": 0.04693099998985417,
+      "query": "select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+    },
+    {
+      "seconds": 0.051909125002566725,
+      "query": "select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+    },
+    {
+      "seconds": 0.030541042011464015,
+      "query": "select date,rf from ff.factors_daily where date between %(start)s and %(end)s order by date"
+    }
+  ],
+  "elapsed_seconds": 105.13,
+  "log_file": "/Users/edward/Desktop/news-driven/logs/beta_neutral_20261112_174747.log",
+  "scope": "annual-only rerun",
+  "implementation": "nontradable S&P total-return short proxy, 10bps trade; carry assumptions 0/1/2/5%; 10% notional restricted cash, cash earns 0; not a futures/ETF backtest",
+  "beta": "rolling 252 session actual long sleeve excess returns; minimum 126; no Pn or pending observations; 2009 long-only warmup",
+  "target_caps": "long 100%, short 150%, target gross <=250%; post-trade price drift may exceed caps"
+}

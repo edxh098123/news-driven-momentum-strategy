@@ -1,0 +1,29 @@
+{
+  "final_files": {
+    "scripts/run_news_only_backtest.py": "dbb9fa98d15a676f16fd9ffa98b373528a2a92ad42f1cb06151de35bf8f7fd4e",
+    "config/news_only_backtest.json": "a7efc6acfffedb03461f659dd4e43a677031667900cdf1d20bbc3a29224e1497",
+    "experiments/validate_news_only_run.py": "ebad8ea83f88f243e18547ca4544da64d7ef2f26a4048d1416682ae8b80880b8",
+    "experiments/audit_news_metadata_mapping.py": "ea21abd3465ac43716aca1a204e323a5bbedd39f1fabf034a6696227e0c8e58b",
+    "tests/test_news_directional.py": "8edc436f52a09fa4dfa256388b60944aa7a94c2ea7a301ee0afb96fa2fe50366",
+    "tests/test_news_only_integration.py": "dac132c68a90d46bc19e7b124a384d95a3978aa6bc1f3ccb6ebadb9e0a8dde44",
+    "data/news/audit.py": "9c36ce811d14fa107867cc81cbe7f3195b9404121c724c3e520bb668c15986e6",
+    "data/news/timestamps.py": "c897c887cae517e592ea26295397167fdcd056ccf860a655f571182b44dd9d5f",
+    "data/news/diagnostics.py": "a5c5635d01050433af5720f4698705656856a1739160376f08f9f70e2d284433",
+    "data/news/__init__.py": "a2a2f90591d9a6994ca54289b873403156942a1591e56c2fc19f7a17095da53e",
+    "data/news/features.py": "4a913a1436824763433b4e7e5050b67a1602509ab804afae444018d1f4bbd4ea",
+    "data/news/model.py": "ea992501add1e399610d485dcc0f6a663143e4526ef4ef8fbb332629d680b4da",
+    "data/news/sources.py": "d2f54ecfbd956518ecfe5df819c624a5095f44c103bc0f39a08b214c71f847d6",
+    "data/news/pipeline.py": "8fd6494859ec49674b4e203db06faca82ed72ed52f733e6c35b70fbab9147478",
+    "data/news/pit.py": "5baefb84c10d1315769e6061f956c13753bf7720b9b57ee200f4caeed7e50bf0",
+    "data/news/mapping.py": "4d1e67bb3befe3b401ec6ec947931bb53261ada32a097ba356a532d4d1b4e5ea",
+    "data/news/cleaning.py": "404bbac2966d31654f5bc9ac95aa452de01166ba98e88cb00eb48fba7c5db85b",
+    "data/news/adapters.py": "76982b5279d8f2866cbd74cc50639284cef056f5e54e31e120d382685895e84d",
+    "data/news/history.py": "665bec81165da7b8b7a9780b3a88f59df9010bf65d0bee761b23c63235912088",
+    "method/news_only_reporting.py": "92b85ada9420275a8248ab57230e195e00b40cd0a78ec61f238a39d15f02f3a3",
+    "method/news_only_evaluation.py": "6cf5f6f644c36b7ee37717e796c761297a81684a41f976bfede1d796e6ab44a1",
+    "method/news_directional.py": "f019a937bc6530de1cdf89f86da77b063d603638d856293504604647da92ac62"
+  },
+  "executed_definition": "executed_signal_specification.json",
+  "legacy_cache_compatibility": "cache_compatibility.json",
+  "note": "Execution specification identifies the trading definition; final reporting adds explicit source weights, scope correction and completion labels without rerunning or changing strategy paths."
+}

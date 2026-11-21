@@ -1,0 +1,15 @@
+{
+  "source": "sec_insiders",
+  "month": "2018-01-01",
+  "stop_exclusive": "2019-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 38412,
+  "mapped_rows": 36626,
+  "new_native_events": 36626,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 1361,
+  "ambiguous_mapping": 425,
+  "archived_observations": 38412,
+  "seconds": 21.59482204201049
+}

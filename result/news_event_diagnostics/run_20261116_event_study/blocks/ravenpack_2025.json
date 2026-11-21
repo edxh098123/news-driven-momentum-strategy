@@ -1,0 +1,81 @@
+{
+  "source": "ravenpack",
+  "month": "2025-01-01",
+  "stop_exclusive": "2026-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 2838749,
+  "mapped_rows": null,
+  "new_native_events": 2725690,
+  "duplicate_native_observations": null,
+  "mapping_unresolved": null,
+  "ambiguous_mapping": null,
+  "archived_observations": 2838749,
+  "seconds": null,
+  "counter_scope": "Raw group/physical counts restored by aggregate-only recount; original mapping failure/replay counters remain unknown after abort",
+  "certified_prefix_after_abort": {
+    "quarters": 3,
+    "evidence_file": "interrupted_prefix_2025.json",
+    "evidence_sha256": "d37eea23aa9618986d9fc19fdec782e00adbb4ba030331436d038dae845b9753"
+  },
+  "recovery": {
+    "certified_complete_prefix_quarters": 3,
+    "prefix_evidence": [
+      {
+        "start": "2025-01-01",
+        "stop_exclusive": "2025-04-01",
+        "bounded_native_groups": 729678,
+        "physical_observations": 729678,
+        "proof": "preserved execution trace + paired-cache verification; aggregate-only recount"
+      },
+      {
+        "start": "2025-04-01",
+        "stop_exclusive": "2025-07-01",
+        "bounded_native_groups": 710271,
+        "physical_observations": 710271,
+        "proof": "preserved execution trace + paired-cache verification; aggregate-only recount"
+      },
+      {
+        "start": "2025-07-01",
+        "stop_exclusive": "2025-10-01",
+        "bounded_native_groups": 699550,
+        "physical_observations": 699550,
+        "proof": "preserved execution trace + paired-cache verification; aggregate-only recount"
+      }
+    ],
+    "original_failed_attempt": {
+      "source": "ravenpack",
+      "month": "2025-01-01",
+      "stop_exclusive": "2026-01-01",
+      "period": "annual",
+      "status": "failed",
+      "raw_or_grouped_rows": null,
+      "mapped_rows": null,
+      "new_native_events": 2725690,
+      "duplicate_native_observations": null,
+      "mapping_unresolved": null,
+      "ambiguous_mapping": null,
+      "archived_observations": 2139499,
+      "error_type": "PendingRollbackError",
+      "sqlstate": null,
+      "error_primary": "Can't reconnect until invalid transaction is rolled back.  Please rollback() fully before proceeding (Background on this error at: https://sqlalche.me/e/20/8s2b)",
+      "seconds": 0.00041216600220650434,
+      "counter_scope": "lost raw/mapping counters remain unknown; completed native prefix verified from trace and paired cache",
+      "certified_prefix_after_abort": {
+        "quarters": 3,
+        "evidence_file": "interrupted_prefix_2025.json",
+        "evidence_sha256": "d37eea23aa9618986d9fc19fdec782e00adbb4ba030331436d038dae845b9753"
+      }
+    },
+    "labels_reused": 0,
+    "labels_generated_for_absent_keys": 0,
+    "focused_price_rows": 0,
+    "prior_manifest_error": {
+      "error_type": "PendingRollbackError",
+      "sqlstate": null,
+      "error_primary": "Can't reconnect until invalid transaction is rolled back.  Please rollback() fully before proceeding (Background on this error at: https://sqlalche.me/e/20/8s2b)"
+    }
+  },
+  "runtime_scope": "Full source-year runtime unavailable across interrupted attempts; measured completed recovery streams reported separately",
+  "recovery_stream_seconds": 51.69006554200041
+}

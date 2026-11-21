@@ -1,0 +1,15 @@
+{
+  "source": "sec",
+  "month": "2024-01-01",
+  "stop_exclusive": "2025-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 6608,
+  "mapped_rows": 6142,
+  "new_native_events": 6116,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 192,
+  "ambiguous_mapping": 274,
+  "archived_observations": 6608,
+  "seconds": 7.453086209017783
+}

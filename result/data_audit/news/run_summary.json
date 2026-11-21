@@ -1,0 +1,55 @@
+{
+  "input_rows": 140,
+  "mapped_rows": 140,
+  "event_rows": 140,
+  "unique_events": 140,
+  "strict_event_rows": 0,
+  "technical_duplicates": 0,
+  "excluded_reason_counts": {
+    "availability_unknown": 120,
+    "revision_history_unverified": 120,
+    "mapping_unknown": 120
+  },
+  "source_count": 9,
+  "queries": 212,
+  "elapsed_seconds": 64.73,
+  "sample_start": "2023-01-03",
+  "sample_end": "2023-01-06",
+  "base_panel_rows": 2013,
+  "company_date_rows": 18117,
+  "source_status": {
+    "ravenpack": "LIMITED",
+    "ravenpack_macro": "LIMITED",
+    "ciq_keydev": "LIMITED",
+    "ciq_transcripts": "LIMITED",
+    "sec": "LIMITED",
+    "sec_insiders": "LIMITED",
+    "ibes": "LIMITED",
+    "supply_chain": "UNAVAILABLE",
+    "macro_calendar": "LIMITED"
+  },
+  "raw_saved": false,
+  "models_trained": false,
+  "backtests_run": false,
+  "related_access_checks": {
+    "transcript_components": {
+      "status": "readable_prefix_sample",
+      "rows": 20,
+      "text_nonempty": 20,
+      "text_scope": "prefix_only_in_memory; no historical_revision_claim"
+    },
+    "sec_filing_text": {
+      "status": "readable_prefix_sample",
+      "rows": 10,
+      "text_nonempty": 10,
+      "text_scope": "prefix_only_in_memory; no historical_revision_claim"
+    },
+    "form4_transactions": {
+      "status": "readable_structured_sample",
+      "rows": 16,
+      "text_nonempty": null,
+      "text_scope": "prefix_only_in_memory; no historical_revision_claim"
+    }
+  },
+  "limitation": "Bounded coverage probes and current snapshot metadata; no complete entity coverage or PIT knowledge-date certification"
+}

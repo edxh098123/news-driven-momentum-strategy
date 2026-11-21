@@ -1,0 +1,13 @@
+{
+  "source": "sec_insiders",
+  "year": 2023,
+  "before_native_events": 3216,
+  "after_native_events": 3216,
+  "boundary_supplement_candidates": 0,
+  "unavailable_physical_label_rows": 0,
+  "old_file_sha256": {
+    "datefix_sec_insiders_2023.parquet": "253c5fe4bb6808d61a734bb5eef9d00cc819e9097714df1ca2486eb551895e32"
+  },
+  "purchase_action_evidence": true,
+  "complete": true
+}

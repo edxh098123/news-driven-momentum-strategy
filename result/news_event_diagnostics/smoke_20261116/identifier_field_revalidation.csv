@@ -1,0 +1,5 @@
+file,source,rows,verified_interval_gvkey,corrected,known_at_certified
+ciq_keydev_2023_01_0000.parquet,ciq_keydev,327,327,327,False
+datefix_sec_insiders_2023_588ea5f1.parquet,sec_insiders,3216,3216,0,False
+ciq_transcripts_2023_01_0000.parquet,ciq_transcripts,60,60,60,False
+datefix_sec_2023.parquet,sec,482,482,0,False

@@ -1,0 +1,17 @@
+{
+  "source": "ciq_keydev",
+  "month": "2025-01-01",
+  "stop_exclusive": "2026-01-01",
+  "period": "annual",
+  "status": "complete",
+  "raw_or_grouped_rows": 5614,
+  "mapped_rows": 4075,
+  "new_native_events": 4075,
+  "duplicate_native_observations": 0,
+  "mapping_unresolved": 39,
+  "ambiguous_mapping": 0,
+  "archived_observations": 5614,
+  "repair": "failed metadata block only; saved price labels reused",
+  "labels_reused": 3860,
+  "focused_price_rows": 340741
+}
