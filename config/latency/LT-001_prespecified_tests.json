@@ -1,0 +1,4721 @@
+{
+ "exp_id": "LT-001",
+ "spec": "research/LATENCY_DIAGNOSTIC_SPEC.md v1.0",
+ "registered_before_run": true,
+ "results_seen_before_design": true,
+ "statistic": "mean of sign x abnormal segment return (decimal returns); 95% interval = mean +- 1.96 x SE clustered by entry session; two-sided normal p",
+ "multiple_testing": {
+  "family": "all 518 cells together",
+  "correction": "Benjamini-Hochberg",
+  "alpha": 0.05
+ },
+ "metrics": {
+  "S1": "[e-5,e-1] close-to-close",
+  "S2": "e overnight",
+  "S3": "e intraday",
+  "S4": "e+1",
+  "S5": "e+2..e+5",
+  "S6": "e+6..e+21",
+  "C0": "S3",
+  "C1": "S3+S4",
+  "C5": "S3+S4+S5",
+  "C21": "S3+S4+S5+S6"
+ },
+ "decision_rules": {
+  "cells": [
+   "C1|beta|D1|all=all|C1",
+   "C1|beta|D1|all=all|C5",
+   "C1|beta|D2|all=all|C1",
+   "C1|beta|D2|all=all|C5"
+  ],
+  "cost": 0.002,
+  "A": "all four cells: mean < 0.0020 or 95% interval contains 0 -> no capturable continuation at the open in the S&P 500; move to mid caps with the same diagnostic",
+  "B": "a cell with mean >= 0.0020, interval excluding 0, and the three subperiod means of the same cell all positive -> register an open-entry strategy on a new sample (out of time or mid caps)",
+  "C": "a cell with interval upper bound < 0 -> open over-reaction candidate, registered separately as a reversal hypothesis",
+  "otherwise": "not A and no B -> inconclusive"
+ },
+ "cells": [
+  {
+   "id": "C1|beta|D1|all=all|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|all=all|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|all=all|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|all=all|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|all=all|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|all=all|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|all=all|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|all=all|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|all=all|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|all=all|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|timing=BMO|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|timing=AMC|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|size_tercile=T3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|dollar_volume_tercile=T3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q4|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_sue_quintile=Q5|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q4|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|abs_gap_quintile=Q5|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2016_2019|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2020_2021|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D1|subperiod=2022_2025|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D1",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|all=all|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|all=all|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|all=all|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|all=all|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|all=all|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|all=all|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|all=all|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|all=all|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|all=all|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|all=all|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|timing=BMO|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "BMO",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|timing=AMC|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "timing",
+   "level": "AMC",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|size_tercile=T3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "size_tercile",
+   "level": "T3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|dollar_volume_tercile=T3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "dollar_volume_tercile",
+   "level": "T3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q4|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q4",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_sue_quintile=Q5|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_sue_quintile",
+   "level": "Q5",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q1|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q1",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q2|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q2",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q3|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q3",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q4|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q4",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|abs_gap_quintile=Q5|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "abs_gap_quintile",
+   "level": "Q5",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2016_2019|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2016_2019",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2020_2021|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2020_2021",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|S1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S1"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|S2",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S2"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|S3",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S3"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|S4",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S4"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|S5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S5"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|S6",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "S6"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|C0",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C0"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|C1",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C1"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|C5",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C5"
+  },
+  {
+   "id": "C1|beta|D2|subperiod=2022_2025|C21",
+   "part": "C1",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "subperiod",
+   "level": "2022_2025",
+   "metric": "C21"
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|S1",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S1",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|S2",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S2",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|S3",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S3",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|S4",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S4",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|S5",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S5",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|S6",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S6",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|C0",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C0",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|C1",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C1",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|C5",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C5",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D1|all=all|C21",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D1",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C21",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|S1",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S1",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|S2",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S2",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|S3",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S3",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|S4",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S4",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|S5",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S5",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|S6",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S6",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|C0",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C0",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|C1",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C1",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|C5",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C5",
+   "sensitivity": true
+  },
+  {
+   "id": "C1|mkt_adj|D2|all=all|C21",
+   "part": "C1",
+   "abnormal": "mkt_adj",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C21",
+   "sensitivity": true
+  },
+  {
+   "id": "8K|beta|D2|all=all|S1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S1"
+  },
+  {
+   "id": "8K|beta|D2|all=all|S2",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S2"
+  },
+  {
+   "id": "8K|beta|D2|all=all|S3",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S3"
+  },
+  {
+   "id": "8K|beta|D2|all=all|S4",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S4"
+  },
+  {
+   "id": "8K|beta|D2|all=all|S5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S5"
+  },
+  {
+   "id": "8K|beta|D2|all=all|S6",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "S6"
+  },
+  {
+   "id": "8K|beta|D2|all=all|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|all=all|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|all=all|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|all=all|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "all",
+   "level": "all",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=1.01|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.01",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=1.01|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.01",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=1.01|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.01",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=1.01|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.01",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=1.02|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.02",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=1.02|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.02",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=1.02|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.02",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=1.02|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.02",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=1.03|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.03",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=1.03|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.03",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=1.03|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.03",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=1.03|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "1.03",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=2.01|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.01",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=2.01|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.01",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=2.01|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.01",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=2.01|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.01",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=2.05|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.05",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=2.05|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.05",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=2.05|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.05",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=2.05|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.05",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=2.06|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.06",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=2.06|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.06",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=2.06|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.06",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=2.06|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "2.06",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=3.01|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "3.01",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=3.01|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "3.01",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=3.01|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "3.01",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=3.01|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "3.01",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=4.01|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.01",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=4.01|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.01",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=4.01|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.01",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=4.01|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.01",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=4.02|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.02",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=4.02|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.02",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=4.02|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.02",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=4.02|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "4.02",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=5.02|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "5.02",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=5.02|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "5.02",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=5.02|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "5.02",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=5.02|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "5.02",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=7.01|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "7.01",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=7.01|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "7.01",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=7.01|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "7.01",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=7.01|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "7.01",
+   "metric": "C21"
+  },
+  {
+   "id": "8K|beta|D2|item=8.01|C0",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "8.01",
+   "metric": "C0"
+  },
+  {
+   "id": "8K|beta|D2|item=8.01|C1",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "8.01",
+   "metric": "C1"
+  },
+  {
+   "id": "8K|beta|D2|item=8.01|C5",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "8.01",
+   "metric": "C5"
+  },
+  {
+   "id": "8K|beta|D2|item=8.01|C21",
+   "part": "8K",
+   "abnormal": "beta",
+   "direction": "D2",
+   "stratum": "item",
+   "level": "8.01",
+   "metric": "C21"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+# Latency Diagnostic — experiment card LT-001 (written and committed before the run). Descriptive only.
+exp_id: LT-001
+project: latency
+parent: null
+stage: diagnostic
+results_seen_before_design: true   # S&P 500 2016-2025 events and daily returns were seen in News Impact; open/close splits never computed
+spec:
+  path: research/LATENCY_DIAGNOSTIC_SPEC.md
+  version: v1.0
+  sha256: f313cccf344bf34ddb7df20542992b2a4928aed0a2edfe93f447c26db5c9ea69
+prespecified_tests: config/latency/LT-001_prespecified_tests.json
+prespecified_tests_sha256: 1a8b73bcd45b86a5efa7fb51b6d5a86111ff97d778af20e4cbf2677a3bec541f
+trials_in_run: 518                 # every registered cell; project-scoped cumulative (LT- runs only)
+scope: no model, no portfolio, no parameter selection; stop after the report
+
+inputs:
+  event_panel_exp_id: NI-B-004      # News Impact Stage B' feature panel (R1/R2, R8), verified against the registry manifest
+  data_card: config/news_impact/NI-B-001.yaml   # identical CRSP / membership / calendar reads for the Method A return context
+
+sample:
+  events_start: '2016-01-01'
+  events_end: '2025-12-31'
+  crsp_end: '2025-12-31'
+  c1: {event_kind: earnings, timing_analyzed: [BMO, AMC], timing_counted_only: [intraday, non_trading_day], exclude: day0_conflict}
+  eightk: {event_kind: 8k_other, timing_source: SEC_acceptance}
+  membership: PIT S&P 500 member on day0 (panel member flag), else counted and excluded
+
+prices:
+  table: crsp.dsf_v2
+  fields: {PRC: dlyprc, OPENPRC: dlyopen, high: dlyhigh, low: dlylow, RET: dlyret, CFACPR: dlycumfacpr, daily_factor: dlyfacprc, price_flag: dlyprcflg}
+  intraday: dlyprc / dlyopen - 1
+  overnight: (1 + dlyret) / (1 + intraday) - 1
+  exclude: [open missing or <= 0, close missing or <= 0, dlyprcflg != TR, open outside [low, high], dlyret not an observed single-session return (EventReturnContext valid)]
+  split_flag: dlyfacprc != 1 or dlycumfacpr differs from the previous session (flagged and counted, not excluded)
+  market: {name: SPY, permno: 84398, close_to_close: dlyret, split: same rules as stocks}
+
+abnormal:
+  primary: stock - beta x market (same segment definition); beta = OLS slope of daily stock returns on daily SPY returns over sessions [-252, -21] relative to day0, intercept estimated but not subtracted, >= 120 observed sessions
+  sensitivity: market adjusted (beta = 1)
+  multi_day: sum of daily abnormal returns; any unobserved session -> segment missing
+
+entry:
+  c1: e = day0 for BMO and AMC
+  eightk: {BMO: day0, intraday: day0 + 1, AMC: day0, non_trading_day: day0}
+  check: announcement / acceptance timestamp strictly before the open of e, else flagged and excluded
+
+segments: {S1: '[e-5, e-1]', S2: e overnight, S3: e intraday, S4: e+1, S5: 'e+2..e+5', S6: 'e+6..e+21'}
+capturable: {C0: S3, C1: S3+S4, C5: S3+S4+S5, C21: S3+S4+S5+S6}
+directions:
+  D1: sign(sue_eps) (C1 only); known at entry because the announcement precedes the entry open; events whose I/B/E/S activation (actual_available_at) is after the entry open are counted
+  D2: sign(S2 abnormal gap); for mkt_adj cells the market-adjusted gap
+pricing_ratio: '|S2| / (|S2| + |S3 + S4 + S5|), zero denominators excluded; quantiles 10/25/50/75/90, mean, share > 0.5; C1 all / BMO / AMC and 8-K all'
+cost_benchmark: {round_trip: 0.0020, by_dollar_volume_tercile: C(h) reported per tercile against the same 20bps}
+strata:
+  grouping: within the calendar year of day0, cross-section of the analyzed events
+  list: [timing, size_tercile (log_size_lag), dollar_volume_tercile (dollar_volume_median60), abs_sue_quintile, abs_gap_quintile, subperiod 2016-2019 / 2020-2021 / 2022-2025]
+inference:
+  cluster: entry session
+  interval: mean +- 1.96 x cluster-robust SE
+  multiple_testing: BH over all 518 cells
+decision_rules: see the prespecified tests file (A / B / C / inconclusive on C1 beta all-event cells D1/D2 x C1/C5)
