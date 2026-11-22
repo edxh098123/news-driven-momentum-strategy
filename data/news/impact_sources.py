@@ -257,6 +257,23 @@ def crsp_liquidity(reader, permnos, start, end):
     return x
 
 
+def crsp_open_close(reader, permnos, start, end):
+    """Latency Diagnostic: CRSP dsf_v2 open / high / low / close, flags and factors (read only, in memory)."""
+    cols = ['permno', 'dlycaldt', 'dlyopen', 'dlyhigh', 'dlylow', 'dlyprc', 'dlyprcflg', 'dlyret', 'dlyprevdt', 'dlyfacprc', 'dlycumfacpr']
+    table, sel = reader.table('crsp', 'dsf_v2', cols)
+    parts = []
+    for year in range(pd.Timestamp(start).year, pd.Timestamp(end).year + 1):
+        s = max(pd.Timestamp(start), pd.Timestamp(f'{year}-01-01')).date()
+        e = min(pd.Timestamp(end), pd.Timestamp(f'{year}-12-31')).date()
+        parts.append(reader.query(f'select {sel} from {table} where dlycaldt between %(s)s and %(e)s and permno=any(%(p)s)',
+                                  dict(s=str(s), e=str(e), p=[int(p) for p in permnos])))
+    x = pd.concat(parts, ignore_index=True)
+    x['dlycaldt'] = pd.to_datetime(x.dlycaldt)
+    x['dlyprevdt'] = pd.to_datetime(x.dlyprevdt)
+    x['permno'] = x.permno.astype('int64')
+    return x
+
+
 def items_8k_market_counts(reader, start, end):
     """All EDGAR filers: distinct 8-K accessions per year and item (server-side aggregate)."""
     cols = ['fdate', 'accession', 'form', 'nitem']

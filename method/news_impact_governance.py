@@ -75,3 +75,9 @@ def cumulative_trials(path):
 def cumulative_portfolio_trials(path):
     """Portfolio-level trials (Stage D books), counted separately from model trials (spec section 8)."""
     return int(sum(int(e.get('portfolio_trials_in_run', 0)) for e in read_registry(path) if e.get('record_type') is None))
+
+
+def cumulative_trials_for(path, prefix):
+    """Project-scoped trial count (run lines whose exp_id starts with `prefix`)."""
+    return int(sum(int(e.get('trials_in_run', 0)) for e in read_registry(path)
+                   if e.get('record_type') is None and str(e.get('exp_id', '')).startswith(prefix)))
