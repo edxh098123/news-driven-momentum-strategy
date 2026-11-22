@@ -1,0 +1,62 @@
+# News Impact Learning v1.3 — Stage C' experiment card (written and committed before the run).
+exp_id: NI-C-003
+parent: NI-C-002
+stage: C
+change_from_parent: >-
+  Spec v1.3: labels and residual features without alpha (V1/V2, Stage B' NI-B-002), new state-only model C-S0 (V3),
+  ISO-week-demeaned monthly pooled IC with a shuffle validity check (V4), new promotion criteria (V5), pre-commitment (V6).
+results_seen_before_design: true
+spec:
+  path: research/NEWS_IMPACT_ML_SPEC.md
+  version: v1.3
+  sha256: f8faf50061d57635adaae149a2bf9cf1c4b7ecf4fd7e2b14367cf665beb1cbdb
+scope: >-
+  Walk-forward fits of the fixed model family plus C-S0 and the full v1.2 evaluation and negative controls with the
+  V3-V5 additions. No portfolio (Stage D is not authorized by this card or by v1.3). Stop after the report.
+trials_in_run: 24          # 8 models x 3 horizons; cumulative 21 (v1.2) + 24 = 45; controls are not trials
+
+inputs:
+  stage_b_exp_id: NI-B-002                     # verified against the registry artifact manifest
+  stage_b_card: config/news_impact/NI-B-001.yaml   # data settings for the pseudo-event panel (unchanged)
+
+prespecified_tests: config/news_impact/NI-C-003_prespecified_tests.json
+prespecified_tests_sha256: bbd8b7c027819f65c82b8dbbf23a08def36cb0fdd9e96e36dbe71b9afc24f251
+
+calendar:
+  clock_start: '2013-11-01'
+  clock_end: '2026-06-30'
+
+residual:
+  subtract_alpha: false    # V1/V2; also used for the pseudo-event features and labels
+
+walk_forward:   # unchanged from NI-C-002
+  train_start: '2016-01-01'
+  oos_years: [2020, 2021, 2022, 2023, 2024, 2025]
+  retrain: expanding window at January 1 of each OOS year
+  maturity: exec_idx + 63 + 5 <= index of the first session of the OOS year, for every horizon
+  labels: y5, y21, y63 (V1 residual, NI-B-002)
+
+models:
+  family: [C-S0, C-R0, C-R1, C-L, C-G, C-GX, C-GXP, M-L]
+  c_s0: >-
+    V3: LightGBM on the corporate sample with the pre-event state block of C-G only (mom_1m, mom_3m, mom_6m, mom_12_1,
+    sigma_idio, beta, log_size_lag, amihud21, dollar_volume_median60, abn_turnover21, days_since_last_same_group,
+    days_to_next_expected_earnings; categorical sic2); LGB parameters, early stopping and refit identical to C-G
+  others: feature sets, linear preprocessing, Ridge grid/CV, LightGBM parameters and early stopping unchanged from NI-C-002
+
+evaluation:
+  ic: iso_week_demeaned_monthly_pooled   # V4; month = tau month, >= 20 events; ISO week of tau
+  daily_ic: unchanged (>= 10 events per tau date)
+  bootstrap: {block_months: 3, reps: 1000, seed: 417}
+  validity_check: shuffle 2.5-97.5% range contains 0 for every model x horizon, else stop before any model result
+  promotion_rules: v1.3                  # V5, see prespecified tests
+  c_r1: PEAD replication, separate family, not a promotion input
+
+negative_controls:
+  pseudo_models: [C-S0, C-R0, C-L, C-G, C-GX, C-GXP]
+  pseudo_rule: unchanged from NI-C-002 (seed 417), features/labels with the V1/V2 residual
+  shuffle_permutations: 200
+
+commitment: V6 — not passed -> archive and write a final research note, no v1.4 on 2020-2025; passed -> no Stage D, register an out-of-time confirmation sample first
+
+outputs: as NI-C-002 plus shuffle_validity.json and sensitivity-label IC; if the validity check fails only shuffle_validity.json and the stop report are written
