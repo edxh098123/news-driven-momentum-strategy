@@ -134,6 +134,14 @@ class V13EvaluationTests(unittest.TestCase):
         self.assertAlmostEqual(evl.monthly_pooled_ic(d, demean='iso_week').set_index('month').ic['2020-03'],
                                spearmanr(g.prediction, g.y).statistic)
 
+    def test_empty_subset_keeps_columns(self):
+        d = pd.DataFrame({'month': ['2020-01'] * 3, 'tau_date': pd.to_datetime(['2020-01-02'] * 3), 'prediction': [1.0, 2.0, 3.0],
+                          'y': [np.nan] * 3})
+        for kw in ({}, {'demean': 'iso_week'}):
+            ic = evl.monthly_pooled_ic(d, **kw)
+            self.assertEqual(list(ic.columns), ['month', 'n', 'ic'])
+            self.assertTrue(np.isnan(evl.block_bootstrap(ic.set_index('month').ic)['mean']))
+
     def test_monthly_difference_aligns_months(self):
         a = pd.Series({'2020-01': 0.1, '2020-02': 0.2, '2020-03': np.nan})
         b = pd.Series({'2020-02': 0.05, '2020-03': 0.1, '2020-04': 0.3})

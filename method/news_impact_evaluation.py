@@ -43,7 +43,7 @@ def monthly_pooled_ic(df, pred='prediction', label='y', month='month', min_event
     for m, g in df.groupby(month, sort=True):
         ok = np.isfinite(g[pred]) & np.isfinite(g[label])
         rows.append(dict(month=m, n=int(ok.sum()), ic=_spearman(g.loc[ok, pred], g.loc[ok, label]) if ok.sum() >= min_events else np.nan))
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=['month', 'n', 'ic'])
 
 
 def daily_ic(df, pred='prediction', label='y', day='tau_date', month='month', min_events=MIN_DAY_EVENTS):
