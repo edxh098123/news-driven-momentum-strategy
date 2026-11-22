@@ -1,0 +1,162 @@
+{
+ "exp_id": "NI-C-002",
+ "horizon_primary": 21,
+ "promotion": {
+  "C-GX": {
+   "criteria": {
+    "1_ic_ci_above_zero": true,
+    "2_both_subperiods_positive": true,
+    "3_increment_vs_c_r0_ci_above_zero": true,
+    "4_negative_controls": false
+   },
+   "all_1_to_4": false,
+   "primary_ic": {
+    "n_months": 71,
+    "mean": 0.2468336257286612,
+    "ci_low": 0.21203696947356535,
+    "ci_high": 0.2859308059225256,
+    "p_value": 0.001,
+    "se": 0.019047127097559936
+   },
+   "subperiods": {
+    "2020_2021": 0.2620641230909147,
+    "2022_2025_previously_observed": 0.23905635047985088
+   },
+   "increment_vs_c_r0": {
+    "id": "PROMO_C-GX_vs_C-R0_h21",
+    "family": "promotion",
+    "model": "C-GX",
+    "baseline": "C-R0",
+    "horizon": 21,
+    "n_months": 71,
+    "mean": 0.26356061972182876,
+    "ci_low": 0.22710265397982266,
+    "ci_high": 0.3070869860979136,
+    "p_value": 0.001,
+    "se": 0.020429740396162906,
+    "common_events": 33272.0,
+    "p_bh": 0.001,
+    "p_by": 0.0015
+   },
+   "shuffle": {
+    "reps": 200,
+    "mean": 0.013809111906764988,
+    "low": 0.003793712598500619,
+    "high": 0.024426787407591858
+   },
+   "pseudo": {
+    "n_months": 71,
+    "mean": 0.22757777871029886,
+    "ci_low": 0.19591553506327558,
+    "ci_high": 0.26600765566695656,
+    "p_value": 0.001,
+    "se": 0.018830351819754548
+   }
+  },
+  "C-GXP": {
+   "criteria": {
+    "1_ic_ci_above_zero": true,
+    "2_both_subperiods_positive": true,
+    "3_increment_vs_c_r0_ci_above_zero": true,
+    "4_negative_controls": false
+   },
+   "all_1_to_4": false,
+   "primary_ic": {
+    "n_months": 71,
+    "mean": 0.2397153339277226,
+    "ci_low": 0.20306371122259778,
+    "ci_high": 0.2781051736070617,
+    "p_value": 0.001,
+    "se": 0.018749662906171735
+   },
+   "subperiods": {
+    "2020_2021": 0.24994579058056288,
+    "2022_2025_previously_observed": 0.2344912709560594
+   },
+   "increment_vs_c_r0": {
+    "id": "PROMO_C-GXP_vs_C-R0_h21",
+    "family": "promotion",
+    "model": "C-GXP",
+    "baseline": "C-R0",
+    "horizon": 21,
+    "n_months": 71,
+    "mean": 0.2564423279208901,
+    "ci_low": 0.2200593929210543,
+    "ci_high": 0.29882952814003994,
+    "p_value": 0.001,
+    "se": 0.020527946611596945,
+    "common_events": 33272.0,
+    "p_bh": 0.001,
+    "p_by": 0.0015
+   },
+   "shuffle": {
+    "reps": 200,
+    "mean": 0.012281575946822925,
+    "low": 0.001994728992314659,
+    "high": 0.022132788848390508
+   },
+   "pseudo": {
+    "n_months": 71,
+    "mean": 0.22170699166753913,
+    "ci_low": 0.19007726964599933,
+    "ci_high": 0.2591750891391868,
+    "p_value": 0.001,
+    "se": 0.018530300774381465
+   }
+  }
+ },
+ "criterion_5": "not assessable in Stage C (portfolio, Stage D)",
+ "stage_d_allowed_by_criteria_1_to_4": false,
+ "eligible_models": [],
+ "primary_family_significant_bh": [
+  "IC_C-R1_h21",
+  "IC_C-R1_h63",
+  "IC_C-L_h5",
+  "IC_C-L_h21",
+  "IC_C-L_h63",
+  "IC_C-G_h5",
+  "IC_C-G_h21",
+  "IC_C-G_h63",
+  "IC_C-GX_h5",
+  "IC_C-GX_h21",
+  "IC_C-GX_h63",
+  "IC_C-GXP_h5",
+  "IC_C-GXP_h21",
+  "IC_C-GXP_h63",
+  "IC_M-L_h5",
+  "IC_M-L_h21",
+  "IC_M-L_h63",
+  "INC_C-G_vs_C-R0_h5",
+  "INC_C-G_vs_C-R0_h21",
+  "INC_C-G_vs_C-R0_h63",
+  "INC_C-GXP_vs_C-GX_h21",
+  "INC_C-GXP_vs_C-GX_h63"
+ ],
+ "primary_family_significant_by": [
+  "IC_C-R1_h21",
+  "IC_C-R1_h63",
+  "IC_C-L_h5",
+  "IC_C-L_h21",
+  "IC_C-L_h63",
+  "IC_C-G_h5",
+  "IC_C-G_h21",
+  "IC_C-G_h63",
+  "IC_C-GX_h5",
+  "IC_C-GX_h21",
+  "IC_C-GX_h63",
+  "IC_C-GXP_h5",
+  "IC_C-GXP_h21",
+  "IC_C-GXP_h63",
+  "IC_M-L_h5",
+  "IC_M-L_h21",
+  "IC_M-L_h63",
+  "INC_C-G_vs_C-R0_h5",
+  "INC_C-G_vs_C-R0_h21",
+  "INC_C-G_vs_C-R0_h63",
+  "INC_C-GXP_vs_C-GX_h21",
+  "INC_C-GXP_vs_C-GX_h63"
+ ],
+ "power_note": "72 monthly observations; with a monthly IC standard deviation near 0.10 the standard error of the mean is about 0.012. Non-significance is not evidence of no effect; significance also requires subperiod consistency.",
+ "trials_in_run": 0,
+ "cumulative_trials": 21
+}
