@@ -210,10 +210,10 @@ def regenerate_outputs(out, card):
     if (out / 'stage_d_report.md').exists() and not (out / 'stage_d_report_original.md').exists():
         (out / 'stage_d_report.md').rename(out / 'stage_d_report_original.md')
     bench = exc[~exc.versus.str.startswith('C-S0')].copy()
+    last = daily.groupby('book').date.max()
     def common_end(r):
-        a = audits[r.book]
-        end = PERIODS[r.period][2]
-        return str(min(pd.Timestamp(end), pd.Timestamp(a['cutoff']) - pd.Timedelta(days=1)).date()) if a.get('cutoff') else end
+        d = daily[daily.book.eq(r.book) & (daily.date >= PERIODS[r.period][1]) & (daily.date <= PERIODS[r.period][2])]
+        return str(d.date.max().date()) if len(d) else None
     bench['common_end'] = [common_end(r) for r in bench.itertuples()]
     new = pd.concat([bench, book_comparisons(daily, audits)], ignore_index=True)
     new.to_csv(out / 'book_excess.csv', index=False)
@@ -238,7 +238,8 @@ def write_report_d(out, card, result, notes, integrity, git):
     chk = pd.read_csv(out / 'model_reload_check.csv')
     filt = pd.read_csv(out / 'order_filter_audit.csv')
     audits = json.loads((out / 'book_audit.json').read_text())
-    cover = {k: (str((pd.Timestamp(a['cutoff']) - pd.Timedelta(days=1)).date()) + ' 前最后交易日' if a.get('cutoff') else '2025-12-31') for k, a in audits.items()}
+    daily_last = pd.read_parquet(out / 'book_daily.parquet', columns=['book', 'date']).groupby('book').date.max()
+    cover = {k: str(daily_last[k].date()) for k in audits}
     inc = {k: a for k, a in audits.items() if a['status'] != 'strict_complete'}
     L += ['## 0. 严格路径状态（先读）', '',
           f"{len(audits)} 本书中 {len(inc)} 本为 `strict_incomplete`。按实验卡预先登记的规则，持仓股票出现现有 Method A 策略判为未解析的收益区间时，严格路径在该日截止，只报告截止日之前的指标，不与完整期间指标比较，也不以假设收益补齐。", '',
@@ -246,7 +247,7 @@ def write_report_d(out, card, result, notes, integrity, git):
     import collections
     cnt = collections.Counter((a['cutoff'], a.get('reason', '').split('PERMNO ')[-1].split(' ')[0]) for a in inc.values())
     L += [f'| {c} | {p_} | {n} |' for (c, p_), n in sorted(cnt.items())]
-    L += ['', '下表“覆盖至”为该书严格路径的最后估值日；“同窗口”基准为同一窗口内的基准 CAGR。2022–2025 分段在所有截止早于 2022 年的书上无数据。', '']
+    L += ['', '下表“覆盖至”为该书严格路径的最后估值日（截止日前一个交易日）；“同窗口”基准为同一窗口内的基准 CAGR。2022–2025 分段在所有截止早于 2022 年的书上无数据。', '']
     L += ['## 1. 输入核对', '', f"已保存模型重新加载后复现 OOS 预测：{len(chk)} 个模型-年全部一致（最大绝对差 {chk.max_abs_diff.max():.2e}）。选股阈值为各模型-年训练窗口内样本内预测的 20%/80% 分位（`selection_thresholds.csv`）。", '',
           '| 模型 | h | 方向 | OOS 预测 | 入选 | 价格<5 剔除 | 成交额剔除 | 下单 |', '|---|---|---|---|---|---|---|---|']
     L += [f'| {r.model} | {r.horizon} | {r.side} | {r.predictions} | {r.selected} | {r.selected_fail_price} | {r.selected_fail_dollar_volume} | {r.orders} |' for r in filt.itertuples()]
@@ -256,10 +257,10 @@ def write_report_d(out, card, result, notes, integrity, git):
         m = met[met.book.eq(book) & met.period.eq(period)]
         return m.cagr.iloc[0] - q.cagr_difference.iloc[0] if len(q) and len(m) else np.nan
     L += ['', '## 2. 主表：long-only，10bps 单边（自 2020-01-02 起，至各书“覆盖至”）', '',
-          '| 书 | 覆盖至 | 净 CAGR | Sharpe | 最大回撤 | 波动率 | Beta | 平均持仓（笔/股） | 平均资金使用率 | 年换手 | 成本拖累/年 | 同窗口 S&P500 TR CAGR | 同窗口等权 CAGR |',
-          '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+          '| 书 | 覆盖至 | 窗口总收益 | 净 CAGR（年化） | Sharpe | 最大回撤 | 波动率 | Beta | 平均持仓（笔/股） | 平均资金使用率 | 年换手 | 成本拖累/年 | 同窗口 S&P500 TR CAGR | 同窗口等权 CAGR |',
+          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
     for r in full[full.book.str.endswith('|long_only|base')].sort_values('book').itertuples():
-        L.append(f"| {r.book.replace('|long_only|base', '')} | {cover[r.book]} | {pct(r.cagr)} | {f(r.sharpe, 2)} | {pct(r.max_drawdown)} | {pct(r.volatility)} | {f(r.beta, 2)} | "
+        L.append(f"| {r.book.replace('|long_only|base', '')} | {cover[r.book]} | {pct(r.total_return)} | {pct(r.cagr)} | {f(r.sharpe, 2)} | {pct(r.max_drawdown)} | {pct(r.volatility)} | {f(r.beta, 2)} | "
                  f"{f(r.avg_lots, 1)} / {f(r.avg_stocks, 1)} | {pct(r.capital_usage_long)} | {f(r.annual_turnover, 2)} | {pct(r.cost_drag)} | "
                  f"{pct(bench_cagr(r.book, '2020_2025', 'SP500_TR'))} | {pct(bench_cagr(r.book, '2020_2025', 'same_pool_EW'))} |")
     L += ['', '基准完整期间（2020-01 至 2025-12，仅作背景，不与上表截断路径比较）：', '', '| 基准 | CAGR | Sharpe | 最大回撤 | 波动率 | Beta |', '|---|---|---|---|---|---|']
