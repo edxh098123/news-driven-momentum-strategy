@@ -217,7 +217,7 @@ def stage_a(card, out, notes):
                       acceptance_coverage_mapped_filings=pct(filings.acceptance_present.mean()),
                       acceptance_coverage_all_item_rows=pct((items.secadate.notna() & items.secatime.notna()).mean()),
                       shifted_by_conservative_bound=int(filings.day0_shifted_by_conservative_bound.sum()),
-                      bound_le_tau_share=pct(filings.bound_le_tau[filings.day0.notna()].mean()), **{k: v for k, v in f_audit.items()})
+                      bound_le_tau_share=pct(filings.bound_le_tau[filings.day0.notna()].mean()), build_audit=f_audit)
     yr = parsed.assign(year=parsed.fdate.dt.year).groupby('year').agg(rows=('accession', 'size'), parse_ok=('item_parse_ok', 'mean'),
                                                                        accession=('accession', 'nunique'))
     yr.to_csv(out / 'items8k_parse_by_year.csv')
@@ -365,9 +365,13 @@ def main():
         (out / 'protected_after.json').write_text(json.dumps(after, indent=1))
         (out / 'protected_integrity.json').write_text(json.dumps(integrity, indent=1))
         if results is not None:
-            (out / 'gate_results.json').write_text(json.dumps(results, indent=1, default=str, ensure_ascii=False))
-            (out / 'run_counts.json').write_text(json.dumps({**counts, **notes}, indent=1, default=str))
-            write_report(out, card, results, {**counts, **notes}, integrity, git)
+            try:
+                (out / 'gate_results.json').write_text(json.dumps(results, indent=1, default=str, ensure_ascii=False))
+                (out / 'run_counts.json').write_text(json.dumps({**counts, **notes}, indent=1, default=str))
+                write_report(out, card, results, {**counts, **notes}, integrity, git)
+            except Exception:
+                status = 'failed_reporting'
+                (out / 'error.txt').write_text(traceback.format_exc())
         metrics = {} if results is None else dict(
             rdq_agreement=results['G1_ibes_rdq_within_1_session']['value'], sue_coverage=results['G3_sue_eps_computable']['value'],
             corporate_events=counts['corporate_events'], macro_passed=results['G4_macro_calendar']['passed'])

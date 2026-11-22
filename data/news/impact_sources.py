@@ -10,6 +10,20 @@ from .adapters import SourceSpec, WRDSAdapter
 QUARTERLY_FPI = ('6', '7', '8', '9')
 
 
+def plain(frame):
+    """Nullable WRDS dtypes -> plain NumPy/object columns (NA -> NaN/None); values unchanged."""
+    x = frame.copy()
+    for c in x.columns:
+        d = x[c].dtype
+        if isinstance(d, pd.StringDtype):
+            x[c] = x[c].astype(object).where(x[c].notna(), None)
+        elif isinstance(d, pd.Float64Dtype):
+            x[c] = x[c].astype('float64')
+        elif isinstance(d, pd.Int64Dtype):
+            x[c] = x[c].astype('float64') if x[c].isna().any() else x[c].astype('int64')
+    return x
+
+
 class CatalogReader:
     """Thin wrapper: one validated adapter per table plus a schema audit log."""
 
@@ -34,7 +48,7 @@ class CatalogReader:
         return adapter.table_sql, adapter._validate_columns(columns)
 
     def query(self, sql, params):
-        return self.access.query(sql, params)
+        return plain(self.access.query(sql, params))
 
 
 def _chunks(values, size=2000):
@@ -80,6 +94,8 @@ def ccm_links(reader, permnos):
                      dict(p=[int(p) for p in permnos]))
     x['linkdt'] = pd.to_datetime(x.linkdt)
     x['linkenddt'] = pd.to_datetime(x.linkenddt).fillna(pd.Timestamp('2262-01-01'))
+    x = x.dropna(subset=['lpermno', 'gvkey'])
+    x['lpermno'] = x.lpermno.astype('int64')
     return x.rename(columns={'lpermno': 'permno'})
 
 
@@ -119,6 +135,8 @@ def ibes_guidance(reader, tickers, start, end):
     x = pd.concat(parts, ignore_index=True)
     for c in ('anndats', 'actdats', 'mod_date'):
         x[c] = pd.to_datetime(x[c])
+    for c in ('prd_yr', 'prd_mon', 'val_1', 'val_2', 'mean_at_date', 'usfirm'):
+        x[c] = pd.to_numeric(x[c], errors='coerce')
     return x
 
 
@@ -134,6 +152,7 @@ def crsp_price_factors(reader, permnos, start, end):
                                   dict(s=str(s), e=str(e), p=[int(p) for p in permnos])))
     x = pd.concat(parts, ignore_index=True)
     x['dlycaldt'] = pd.to_datetime(x.dlycaldt)
+    x['permno'] = x.permno.astype('int64')
     if x.duplicated(['permno', 'dlycaldt']).any():
         raise ValueError('Duplicate CRSP PERMNO/date in price-factor read')
     return x

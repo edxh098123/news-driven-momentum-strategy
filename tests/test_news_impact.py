@@ -150,6 +150,17 @@ class ConsensusTests(unittest.TestCase):
         self.assertAlmostEqual(r.sue_eps_pit, r.sue_eps)
         self.assertEqual(rows['currency_mismatch_rows'], 1)
 
+    def test_nullable_wrds_dtypes(self):
+        from data.news.impact_sources import plain
+        est = self.est.astype({'analys': 'Float64', 'estimator': 'Float64', 'value': 'Float64', 'pdf': 'string',
+                               'report_curr': 'string', 'ticker': 'string', 'usfirm': 'Int64'})
+        fac = self.factors.astype({'permno': 'Int64', 'dlyprc': 'Float64', 'dlycumfacpr': 'Float64', 'dlycumfacshr': 'Float64'})
+        out, _ = ev.consensus_sue(self.c1, plain(est), plain(fac), CLOCK)
+        self.assertAlmostEqual(out.iloc[0].sue_eps, (1.10 - 1.00) / 50.0)
+        p = plain(pd.DataFrame(dict(a=pd.array([1, None], dtype='Int64'), b=pd.array(['x', None], dtype='string'))))
+        self.assertTrue(np.isnan(p.a.iloc[1]))
+        self.assertIsNone(p.b.iloc[1])
+
     def test_late_actual_activation_masks_pit_value(self):
         c1 = self.c1.copy()
         c1['actual_available_at'] = ev.next_open_after_day(T('2023-05-10'), CLOCK)

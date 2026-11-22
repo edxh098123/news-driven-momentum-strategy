@@ -156,8 +156,10 @@ def rdq_agreement(c1, ccm, fundq, clock, window_days=15):
 
 def _asof(frame, factors, date_column, prefix):
     """Last CRSP factor on or before a date for the same PERMNO."""
-    left = frame[['_row', 'permno', date_column]].dropna().sort_values(date_column)
-    right = factors[['permno', 'dlycaldt', 'dlycumfacpr', 'dlycumfacshr']].sort_values('dlycaldt')
+    left = frame[['_row', 'permno', date_column]].dropna().astype({'permno': 'int64', date_column: 'datetime64[ns]'})
+    left = left.sort_values(date_column)
+    right = factors[['permno', 'dlycaldt', 'dlycumfacpr', 'dlycumfacshr']].astype(
+        {'permno': 'int64', 'dlycaldt': 'datetime64[ns]', 'dlycumfacpr': 'float64', 'dlycumfacshr': 'float64'}).sort_values('dlycaldt')
     joined = pd.merge_asof(left, right, left_on=date_column, right_on='dlycaldt', by='permno', direction='backward')
     joined = joined.set_index('_row')
     return joined[['dlycumfacpr', 'dlycumfacshr']].add_prefix(prefix)
