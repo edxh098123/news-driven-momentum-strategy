@@ -1,0 +1,179 @@
+{
+ "exp_id": "NI-C-003",
+ "spec_version": "v1.3",
+ "results_seen_before_design": true,
+ "horizon_primary": 21,
+ "validity_stop": false,
+ "promotion": {
+  "C-GX": {
+   "criteria": {
+    "1_h21_ic_ci_excludes_zero": false,
+    "2_subperiods_same_sign": true,
+    "3_increment_vs_c_s0_ci_above_zero": false,
+    "4_real_minus_pseudo_ci_above_zero": false
+   },
+   "all_1_to_4": false,
+   "primary_ic": {
+    "n_months": 71,
+    "mean": 0.01573733786337225,
+    "ci_low": -0.008255651041394543,
+    "ci_high": 0.04324541203975687,
+    "p_value": 0.192,
+    "se": 0.01323600190237368
+   },
+   "primary_ic_sign": 1.0,
+   "subperiods": {
+    "2020_2021": 0.00016230040795727393,
+    "2022_2025_previously_observed": 0.023690548478903305
+   },
+   "increment_vs_c_s0": {
+    "id": "INC_C-GX_vs_C-S0_h21",
+    "family": "promotion",
+    "model": "C-GX",
+    "baseline": "C-S0",
+    "horizon": 21,
+    "n_months": 71,
+    "mean": -0.007195782365272292,
+    "ci_low": -0.027069765487023605,
+    "ci_high": 0.008939209340505433,
+    "p_value": 0.39,
+    "se": 0.009331549279494611,
+    "common_events": 33272.0,
+    "p_bh": 0.622,
+    "p_by": 1.0
+   },
+   "real_minus_pseudo": {
+    "id": "REAL_MINUS_PSEUDO_C-GX_h21",
+    "family": "promotion",
+    "model": "C-GX",
+    "baseline": null,
+    "horizon": 21,
+    "n_months": 71,
+    "mean": -0.0061700254530433355,
+    "ci_low": -0.036628201912817154,
+    "ci_high": 0.022746581424191066,
+    "p_value": 0.622,
+    "se": 0.014773893803092587,
+    "common_events": NaN,
+    "p_bh": 0.622,
+    "p_by": 1.0
+   },
+   "pseudo": {
+    "n_months": 71,
+    "mean": 0.021907363316415587,
+    "ci_low": -0.008635124745914447,
+    "ci_high": 0.05502351724668037,
+    "p_value": 0.162,
+    "se": 0.016566138209230793
+   },
+   "shuffle": {
+    "reps": 200,
+    "mean": -0.002747873256373274,
+    "low": -0.013089004355645532,
+    "high": 0.00826188722741515
+   }
+  },
+  "C-GXP": {
+   "criteria": {
+    "1_h21_ic_ci_excludes_zero": false,
+    "2_subperiods_same_sign": false,
+    "3_increment_vs_c_s0_ci_above_zero": false,
+    "4_real_minus_pseudo_ci_above_zero": false
+   },
+   "all_1_to_4": false,
+   "primary_ic": {
+    "n_months": 71,
+    "mean": 0.009250686982431193,
+    "ci_low": -0.018402561358854905,
+    "ci_high": 0.03835810290161884,
+    "p_value": 0.444,
+    "se": 0.01439924355875893
+   },
+   "primary_ic_sign": 1.0,
+   "subperiods": {
+    "2020_2021": -0.0070578224855430164,
+    "2022_2025_previously_observed": 0.017578436497992494
+   },
+   "increment_vs_c_s0": {
+    "id": "INC_C-GXP_vs_C-S0_h21",
+    "family": "promotion",
+    "model": "C-GXP",
+    "baseline": "C-S0",
+    "horizon": 21,
+    "n_months": 71,
+    "mean": -0.01368243324621335,
+    "ci_low": -0.03313519127217945,
+    "ci_high": 0.0032583264300356687,
+    "p_value": 0.1,
+    "se": 0.009343572817256994,
+    "common_events": 33272.0,
+    "p_bh": 0.4,
+    "p_by": 0.8333333333333333
+   },
+   "real_minus_pseudo": {
+    "id": "REAL_MINUS_PSEUDO_C-GXP_h21",
+    "family": "promotion",
+    "model": "C-GXP",
+    "baseline": null,
+    "horizon": 21,
+    "n_months": 71,
+    "mean": -0.008502494873521447,
+    "ci_low": -0.03536876704640132,
+    "ci_high": 0.01990487697608714,
+    "p_value": 0.546,
+    "se": 0.013839198555036888,
+    "common_events": NaN,
+    "p_bh": 0.622,
+    "p_by": 1.0
+   },
+   "pseudo": {
+    "n_months": 71,
+    "mean": 0.017753181855952642,
+    "ci_low": -0.01747732722734086,
+    "ci_high": 0.05551384608416255,
+    "p_value": 0.31,
+    "se": 0.019210420505197945
+   },
+   "shuffle": {
+    "reps": 200,
+    "mean": -0.002725991448844197,
+    "low": -0.01409148555977836,
+    "high": 0.008206839756613382
+   }
+  }
+ },
+ "eligible_models": [],
+ "passed": false,
+ "v6_commitment": "not passed: archive this research line and write the final research note; no v1.4 on 2020-2025",
+ "c_r1_pead_replication": {
+  "h5": {
+   "n_months": 72,
+   "mean": 0.004991385818775316,
+   "ci_low": -0.023268124277537845,
+   "ci_high": 0.031204513046876395,
+   "p_value": 0.778,
+   "se": 0.014152454529786402
+  },
+  "h21": {
+   "n_months": 71,
+   "mean": -0.026602645834996896,
+   "ci_low": -0.05997486184289381,
+   "ci_high": -0.00039388769617460905,
+   "p_value": 0.048,
+   "se": 0.01552759528660413
+  },
+  "h63": {
+   "n_months": 69,
+   "mean": -0.011060604623808066,
+   "ci_low": -0.0455039869681642,
+   "ci_high": 0.02496104585816054,
+   "p_value": 0.612,
+   "se": 0.018673444933710943
+  }
+ },
+ "primary_family_significant_bh": [],
+ "primary_family_significant_by": [],
+ "power_note": "72 monthly observations; with a monthly IC standard deviation near 0.10 the standard error of the mean is about 0.012. Non-significance is not evidence of no effect; significance also requires subperiod consistency.",
+ "trials_in_run": 24,
+ "cumulative_trials": 45
+}
