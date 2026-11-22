@@ -233,3 +233,27 @@ def write_calendar(calendar, path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     calendar.to_csv(path, index=False)
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+FRED_CSV = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}'
+
+
+def build_treasury_yields(path, start='2013-01-01', fetch=fetch_url):
+    """FRED DGS2/DGS10 (H.15 constant-maturity, percent) as a static input with provenance."""
+    frames, pages = [], []
+    for series in ('DGS2', 'DGS10'):
+        url = FRED_CSV.format(series=series)
+        status, body = fetch(url)
+        pages.append(dict(url=url, status=status, sha256=hashlib.sha256(body.encode()).hexdigest()))
+        if status != 200:
+            raise RuntimeError(f'FRED {series} unavailable: HTTP {status}')
+        f = pd.read_csv(io.StringIO(body))
+        f.columns = ['date', series.lower()]
+        f['date'] = pd.to_datetime(f.date)
+        f[series.lower()] = pd.to_numeric(f[series.lower()], errors='coerce')
+        frames.append(f.set_index('date'))
+    out = pd.concat(frames, axis=1).reset_index()
+    out = out[out.date >= pd.Timestamp(start)]
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(path, index=False, date_format='%Y-%m-%d')
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest(), pages

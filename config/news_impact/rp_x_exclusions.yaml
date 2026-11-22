@@ -1,0 +1,956 @@
+purpose: Spec v1.2 section 3.5 X-vector exclusions, fixed by RavenPack category NAME before any Stage B run; never adjusted on results.
+source: Distinct event_subtype (RavenPack category when unique within the native story/entity/event-index group) in result/news_event_diagnostics/run_20261116_event_study/event_master.parquet;
+  1,222 names inspected on 2026-11-21.
+rule: A record enters X only if relevance >= 90 AND its (PERMNO, rp_story_id) story has no record whose category is in excluded_categories. Records
+  with no category are kept when their story has no excluded category. Missing ESS is never treated as neutral.
+no_sec_filing_category: 'The RavenPack taxonomy has no SEC-filing category; 8-K items are represented by the RavenPack categories of their subject
+  matter. Items 2.02 (earnings), 2.06 (impairments: no RavenPack category), 4.02 (non-reliance: no category), 7.01 and 8.01 (generic disclosures)
+  have no item-specific category.'
+patterns:
+  price_reports:
+  - ^stock-(gain|loss|price)($|-)
+  - ^technical-
+  - ^relative-strength-index
+  earnings_and_guidance:
+  - (^|-)earnings($|-)
+  - ^earnings-per-share
+  - ^revenues?($|-)
+  - (^|-)guidance($|-)
+  - ^same-store-sales
+  - ^operating-margin
+  - ^ebitda
+  - ^conference-call
+  item_1.01_1.02_material_agreements:
+  - ^(partnership|joint-venture)($|-)
+  item_1.03_bankruptcy:
+  - ^bankruptcy($|-)
+  item_2.01_acquisition_disposition:
+  - ^(acquisition|merger|asset-sale|spin-off|stake)($|-)
+  item_2.05_exit_costs:
+  - ^(layoffs|facility-close)($|-)
+  item_3.01_delisting:
+  - ^trading-delisting($|-)
+  item_4.01_auditor_change:
+  - ^auditor-
+  item_5.02_officers_directors:
+  - ^(executive|board-member)-(appointment|resignation|retirement|firing|death)($|-)
+resolved_by_group:
+  price_reports:
+  - relative-strength-index-overbought
+  - relative-strength-index-oversold
+  - stock-gain
+  - stock-gain-opinion
+  - stock-gain-rater
+  - stock-loss
+  - stock-loss-opinion
+  - stock-price
+  - stock-price-opinion
+  - stock-price-rater
+  - technical-price-level-resistance-bearish
+  - technical-view
+  - technical-view-bearish
+  - technical-view-bullish
+  - technical-view-overbought
+  - technical-view-oversold
+  earnings_and_guidance:
+  - bop-guidance-rater
+  - capex-guidance
+  - capex-guidance-down
+  - capex-guidance-opinion
+  - capex-guidance-unchanged
+  - capex-guidance-up
+  - conference-call
+  - conference-call-opinion
+  - consumer-spending-guidance-up-rater
+  - cpi-guidance-down-rater
+  - cpi-guidance-rater
+  - cpi-guidance-up-rater
+  - currency-guidance-rater
+  - current-account-guidance-deficit-down-rater
+  - current-account-guidance-deficit-rater
+  - current-account-guidance-deficit-up-rater
+  - current-account-guidance-rater
+  - current-account-guidance-surplus-down-rater
+  - current-account-guidance-surplus-rater
+  - current-account-guidance-surplus-up-rater
+  - defense-budget-guidance-down-rater
+  - demand-guidance
+  - demand-guidance-decrease
+  - demand-guidance-decrease-rater
+  - demand-guidance-increase
+  - demand-guidance-increase-rater
+  - demand-guidance-rater
+  - demand-guidance-unchanged
+  - dividend-guidance
+  - dividend-guidance-down
+  - dividend-guidance-unchanged
+  - dividend-guidance-up
+  - earnings
+  - earnings-above-expectations
+  - earnings-above-expectations-opinion
+  - earnings-above-expectations-rater
+  - earnings-below-expectations
+  - earnings-below-expectations-opinion
+  - earnings-delayed
+  - earnings-delayed-rater
+  - earnings-down
+  - earnings-down-opinion
+  - earnings-early-release
+  - earnings-estimate
+  - earnings-estimate-downgrade
+  - earnings-estimate-downgrade-rater
+  - earnings-estimate-rater
+  - earnings-estimate-upgrade
+  - earnings-estimate-upgrade-rater
+  - earnings-guidance
+  - earnings-guidance-above-expectations
+  - earnings-guidance-above-expectations-opinion
+  - earnings-guidance-below-expectations
+  - earnings-guidance-below-expectations-opinion
+  - earnings-guidance-down
+  - earnings-guidance-down-opinion
+  - earnings-guidance-meet-expectations
+  - earnings-guidance-opinion
+  - earnings-guidance-suspended
+  - earnings-guidance-unchanged
+  - earnings-guidance-up
+  - earnings-guidance-up-opinion
+  - earnings-meet-expectations
+  - earnings-meet-expectations-rater
+  - earnings-misstatement
+  - earnings-negative
+  - earnings-opinion
+  - earnings-per-share
+  - earnings-per-share-above-expectations
+  - earnings-per-share-above-expectations-rater
+  - earnings-per-share-below-expectations
+  - earnings-per-share-below-expectations-rater
+  - earnings-per-share-down
+  - earnings-per-share-estimate
+  - earnings-per-share-estimate-downgrade
+  - earnings-per-share-estimate-downgrade-rater
+  - earnings-per-share-estimate-rater
+  - earnings-per-share-estimate-upgrade
+  - earnings-per-share-estimate-upgrade-rater
+  - earnings-per-share-guidance
+  - earnings-per-share-guidance-above-expectations
+  - earnings-per-share-guidance-below-expectations
+  - earnings-per-share-guidance-below-expectations-rater
+  - earnings-per-share-guidance-down
+  - earnings-per-share-guidance-meet-expectations
+  - earnings-per-share-guidance-opinion
+  - earnings-per-share-guidance-unchanged
+  - earnings-per-share-guidance-up
+  - earnings-per-share-meet-expectations
+  - earnings-per-share-negative
+  - earnings-per-share-opinion
+  - earnings-per-share-positive
+  - earnings-per-share-unchanged
+  - earnings-per-share-up
+  - earnings-positive
+  - earnings-probe
+  - earnings-rater
+  - earnings-revision
+  - earnings-revision-down
+  - earnings-revision-up
+  - earnings-unchanged
+  - earnings-up
+  - earnings-up-opinion
+  - ebit-guidance
+  - ebit-guidance-down
+  - ebit-guidance-unchanged
+  - ebit-guidance-up
+  - ebita-guidance
+  - ebita-guidance-opinion
+  - ebita-guidance-up
+  - ebitda
+  - ebitda-above-expectations
+  - ebitda-below-expectations
+  - ebitda-down
+  - ebitda-estimate
+  - ebitda-estimate-downgrade-rater
+  - ebitda-estimate-rater
+  - ebitda-estimate-upgrade-rater
+  - ebitda-guidance
+  - ebitda-guidance-above-expectations
+  - ebitda-guidance-down
+  - ebitda-guidance-meet-expectations
+  - ebitda-guidance-unchanged
+  - ebitda-guidance-up
+  - ebitda-meet-expectations
+  - ebitda-negative
+  - ebitda-positive
+  - ebitda-unchanged
+  - ebitda-up
+  - economic-growth-guidance-down-rater
+  - economic-growth-guidance-rater
+  - economic-growth-guidance-unchanged-rater
+  - economic-growth-guidance-up-rater
+  - embargo-guidance-issuer
+  - embargo-guidance-target
+  - employment-guidance-rater
+  - employment-guidance-up-rater
+  - expenses-guidance
+  - expenses-guidance-down
+  - expenses-guidance-unchanged
+  - expenses-guidance-up
+  - exports-guidance-down-exporter
+  - exports-guidance-down-rater
+  - exports-guidance-exporter
+  - exports-guidance-rater
+  - exports-guidance-unchanged-rater
+  - exports-guidance-up-exporter
+  - gdp-guidance-down-rater
+  - gdp-guidance-rater
+  - gdp-guidance-unchanged-rater
+  - gdp-guidance-up-rater
+  - government-budget-guidance-deficit-down-rater
+  - government-budget-guidance-deficit-rater
+  - government-budget-guidance-deficit-up-rater
+  - home-sales-existing-guidance-down-rater
+  - home-sales-existing-guidance-up-rater
+  - house-prices-guidance-down-rater
+  - house-prices-guidance-rater
+  - house-prices-guidance-unchanged-rater
+  - house-prices-guidance-up-rater
+  - imports-guidance-down-importer
+  - imports-guidance-down-rater
+  - imports-guidance-importer
+  - imports-guidance-up-importer
+  - industrial-production-guidance-down-rater
+  - industrial-production-guidance-up-rater
+  - inflation-guidance-down-rater
+  - inflation-guidance-rater
+  - inflation-guidance-unchanged-rater
+  - inflation-guidance-up-rater
+  - interest-rate-guidance-down-rater
+  - interest-rate-guidance-rater
+  - interest-rate-guidance-unchanged-rater
+  - interest-rate-guidance-up-rater
+  - inventories-guidance-down-rater
+  - inventories-guidance-up-rater
+  - manufacturing-index-guidance-down-rater
+  - manufacturing-pmi-guidance-rater
+  - market-guidance
+  - market-guidance-down
+  - market-guidance-unchanged
+  - market-guidance-up
+  - non-farm-payrolls-guidance-up-rater
+  - operating-earnings
+  - operating-earnings-above-expectations
+  - operating-earnings-below-expectations
+  - operating-earnings-down
+  - operating-earnings-estimate
+  - operating-earnings-estimate-downgrade
+  - operating-earnings-estimate-downgrade-rater
+  - operating-earnings-estimate-upgrade
+  - operating-earnings-guidance
+  - operating-earnings-guidance-above-expectations
+  - operating-earnings-guidance-down
+  - operating-earnings-guidance-unchanged
+  - operating-earnings-guidance-up
+  - operating-earnings-negative
+  - operating-earnings-opinion
+  - operating-earnings-positive
+  - operating-earnings-unchanged
+  - operating-earnings-up
+  - operating-margin
+  - operating-margin-above-expectations
+  - operating-margin-below-expectations
+  - operating-margin-down
+  - operating-margin-guidance
+  - operating-margin-guidance-down
+  - operating-margin-guidance-unchanged
+  - operating-margin-guidance-up
+  - operating-margin-unchanged
+  - operating-margin-up
+  - pretax-earnings
+  - pretax-earnings-above-expectations
+  - pretax-earnings-down
+  - pretax-earnings-estimate
+  - pretax-earnings-guidance
+  - pretax-earnings-guidance-down
+  - pretax-earnings-guidance-up
+  - pretax-earnings-negative
+  - pretax-earnings-positive
+  - pretax-earnings-up
+  - real-gdp-guidance-down-rater
+  - real-gdp-guidance-rater
+  - real-gdp-guidance-unchanged-rater
+  - real-gdp-guidance-up-rater
+  - recession-guidance-rater
+  - retail-sales-guidance-unchanged-rater
+  - retail-sales-guidance-up-rater
+  - revenue-above-expectations
+  - revenue-above-expectations-rater
+  - revenue-below-expectations
+  - revenue-below-expectations-rater
+  - revenue-down
+  - revenue-down-opinion
+  - revenue-estimate
+  - revenue-estimate-downgrade
+  - revenue-estimate-downgrade-rater
+  - revenue-estimate-rater
+  - revenue-estimate-upgrade-rater
+  - revenue-guidance
+  - revenue-guidance-above-expectations
+  - revenue-guidance-above-expectations-rater
+  - revenue-guidance-below-expectations
+  - revenue-guidance-below-expectations-rater
+  - revenue-guidance-down
+  - revenue-guidance-down-opinion
+  - revenue-guidance-meet-expectations
+  - revenue-guidance-opinion
+  - revenue-guidance-unchanged
+  - revenue-guidance-up
+  - revenue-meet-expectations
+  - revenue-unchanged
+  - revenue-up
+  - revenue-up-opinion
+  - revenue-up-rater
+  - revenue-volume
+  - revenue-volume-down
+  - revenue-volume-down-opinion
+  - revenue-volume-opinion
+  - revenue-volume-unchanged
+  - revenue-volume-up
+  - revenue-volume-up-opinion
+  - revenues
+  - revenues-opinion
+  - same-store-sales
+  - same-store-sales-above-expectations
+  - same-store-sales-below-expectations
+  - same-store-sales-below-expectations-rater
+  - same-store-sales-down
+  - same-store-sales-guidance
+  - same-store-sales-guidance-down
+  - same-store-sales-guidance-unchanged
+  - same-store-sales-guidance-up
+  - same-store-sales-guidance-up-rater
+  - same-store-sales-meet-expectations
+  - same-store-sales-unchanged
+  - same-store-sales-up
+  - sanctions-guidance-rater
+  - sanctions-guidance-target
+  - savings-guidance
+  - services-pmi-guidance-rater
+  - sovereign-debt-guidance-down-rater
+  - sovereign-debt-guidance-rater
+  - sovereign-debt-guidance-up-rater
+  - sovereign-debt-purchases-guidance-decrease-rater
+  - stagnation-guidance-rater
+  - supply-guidance
+  - supply-guidance-decrease
+  - supply-guidance-decrease-opinion
+  - supply-guidance-decrease-rater
+  - supply-guidance-increase
+  - supply-guidance-increase-opinion
+  - supply-guidance-increase-rater
+  - supply-guidance-rater
+  - supply-guidance-unchanged
+  - tax-break-guidance
+  - trade-balance-guidance-rater
+  - trade-balance-guidance-surplus-up-rater
+  - unemployment-guidance-down-rater
+  - unemployment-guidance-rater
+  - unemployment-guidance-up-rater
+  item_1.01_1.02_material_agreements:
+  - joint-venture
+  - joint-venture-opinion
+  - joint-venture-terminated
+  - joint-venture-terminated-opinion
+  - partnership
+  - partnership-opinion
+  - partnership-rater
+  - partnership-terminated
+  - partnership-terminated-opinion
+  item_1.03_bankruptcy:
+  - bankruptcy
+  - bankruptcy-exit
+  - bankruptcy-exit-opinion
+  - bankruptcy-fears
+  - bankruptcy-fears-opinion
+  - bankruptcy-fears-rater
+  - bankruptcy-opinion
+  - bankruptcy-rater
+  - bankruptcy-unit
+  item_2.01_acquisition_disposition:
+  - acquisition-acquiree
+  - acquisition-acquirer
+  - acquisition-approved-acquiree
+  - acquisition-approved-acquirer
+  - acquisition-bid-decrease-acquiree
+  - acquisition-bid-decrease-acquirer
+  - acquisition-bid-increase-acquiree
+  - acquisition-bid-increase-acquirer
+  - acquisition-bid-rejected-acquiree
+  - acquisition-bid-rejected-acquirer
+  - acquisition-bid-rejected-opinion-acquiree
+  - acquisition-bid-rejected-opinion-acquirer
+  - acquisition-blocked-acquiree
+  - acquisition-blocked-acquirer
+  - acquisition-completed-acquiree
+  - acquisition-completed-acquirer
+  - acquisition-completed-opinion-acquiree
+  - acquisition-completed-opinion-acquirer
+  - acquisition-delayed-acquiree
+  - acquisition-delayed-acquirer
+  - acquisition-failed-acquiree
+  - acquisition-failed-acquirer
+  - acquisition-interest-acquiree
+  - acquisition-interest-acquirer
+  - acquisition-interest-opinion-acquiree
+  - acquisition-interest-opinion-acquirer
+  - acquisition-interest-rater
+  - acquisition-merger-termination-fee
+  - acquisition-merger-termination-fee-opinion
+  - acquisition-opinion-acquiree
+  - acquisition-opinion-acquirer
+  - acquisition-opposition-acquiree
+  - acquisition-opposition-acquirer
+  - acquisition-opposition-opinion-acquirer
+  - acquisition-rater
+  - acquisition-regulatory-approval-acquiree
+  - acquisition-regulatory-approval-acquirer
+  - acquisition-regulatory-approval-denied-acquiree
+  - acquisition-regulatory-approval-denied-acquirer
+  - acquisition-regulatory-approval-denied-opinion-acquiree
+  - acquisition-regulatory-approval-denied-opinion-acquirer
+  - acquisition-regulatory-approval-opinion-acquiree
+  - acquisition-regulatory-approval-opinion-acquirer
+  - acquisition-regulatory-scrutiny-acquiree
+  - acquisition-regulatory-scrutiny-acquirer
+  - acquisition-regulatory-scrutiny-opinion-acquiree
+  - acquisition-rumor-acquiree
+  - acquisition-rumor-acquirer
+  - acquisition-rumor-denied-acquiree
+  - acquisition-rumor-denied-acquirer
+  - acquisition-rumor-denied-opinion-acquiree
+  - acquisition-rumor-denied-opinion-acquirer
+  - acquisition-rumor-rater
+  - asset-sale
+  - asset-sale-opinion
+  - merger
+  - merger-approved
+  - merger-approved-opinion
+  - merger-blocked
+  - merger-completed
+  - merger-completed-opinion
+  - merger-delayed
+  - merger-failed
+  - merger-failed-opinion
+  - merger-interest
+  - merger-interest-opinion
+  - merger-opinion
+  - merger-opposition
+  - merger-rater
+  - merger-regulatory-approval
+  - merger-regulatory-approval-denied
+  - merger-regulatory-scrutiny
+  - merger-regulatory-scrutiny-opinion
+  - merger-rumor
+  - merger-rumor-denied
+  - merger-rumor-opinion
+  - spin-off
+  - spin-off-opinion
+  - spin-off-rater
+  - spin-off-suspended
+  - stake-acquiree
+  - stake-acquirer
+  - stake-interest-acquiree
+  - stake-interest-acquirer
+  - stake-interest-opinion-acquiree
+  - stake-interest-opinion-acquirer
+  - stake-opinion-acquiree
+  - stake-opinion-acquirer
+  item_2.05_exit_costs:
+  - facility-close
+  - facility-close-opinion
+  - layoffs
+  - layoffs-opinion
+  - layoffs-rater
+  item_3.01_delisting:
+  - trading-delisting
+  - trading-delisting-issuer
+  - trading-delisting-opinion
+  - trading-delisting-review
+  - trading-delisting-review-issuer
+  item_4.01_auditor_change:
+  - auditor-appointment
+  - auditor-resignation
+  item_5.02_officers_directors:
+  - board-member-appointment
+  - board-member-appointment-opinion
+  - board-member-death
+  - board-member-firing
+  - board-member-resignation
+  - board-member-retirement
+  - board-member-retirement-opinion
+  - executive-appointment
+  - executive-appointment-opinion
+  - executive-appointment-rater
+  - executive-death
+  - executive-death-opinion
+  - executive-firing
+  - executive-firing-opinion
+  - executive-resignation
+  - executive-resignation-opinion
+  - executive-resignation-rater
+  - executive-retirement
+  - executive-retirement-opinion
+excluded_categories:
+- acquisition-acquiree
+- acquisition-acquirer
+- acquisition-approved-acquiree
+- acquisition-approved-acquirer
+- acquisition-bid-decrease-acquiree
+- acquisition-bid-decrease-acquirer
+- acquisition-bid-increase-acquiree
+- acquisition-bid-increase-acquirer
+- acquisition-bid-rejected-acquiree
+- acquisition-bid-rejected-acquirer
+- acquisition-bid-rejected-opinion-acquiree
+- acquisition-bid-rejected-opinion-acquirer
+- acquisition-blocked-acquiree
+- acquisition-blocked-acquirer
+- acquisition-completed-acquiree
+- acquisition-completed-acquirer
+- acquisition-completed-opinion-acquiree
+- acquisition-completed-opinion-acquirer
+- acquisition-delayed-acquiree
+- acquisition-delayed-acquirer
+- acquisition-failed-acquiree
+- acquisition-failed-acquirer
+- acquisition-interest-acquiree
+- acquisition-interest-acquirer
+- acquisition-interest-opinion-acquiree
+- acquisition-interest-opinion-acquirer
+- acquisition-interest-rater
+- acquisition-merger-termination-fee
+- acquisition-merger-termination-fee-opinion
+- acquisition-opinion-acquiree
+- acquisition-opinion-acquirer
+- acquisition-opposition-acquiree
+- acquisition-opposition-acquirer
+- acquisition-opposition-opinion-acquirer
+- acquisition-rater
+- acquisition-regulatory-approval-acquiree
+- acquisition-regulatory-approval-acquirer
+- acquisition-regulatory-approval-denied-acquiree
+- acquisition-regulatory-approval-denied-acquirer
+- acquisition-regulatory-approval-denied-opinion-acquiree
+- acquisition-regulatory-approval-denied-opinion-acquirer
+- acquisition-regulatory-approval-opinion-acquiree
+- acquisition-regulatory-approval-opinion-acquirer
+- acquisition-regulatory-scrutiny-acquiree
+- acquisition-regulatory-scrutiny-acquirer
+- acquisition-regulatory-scrutiny-opinion-acquiree
+- acquisition-rumor-acquiree
+- acquisition-rumor-acquirer
+- acquisition-rumor-denied-acquiree
+- acquisition-rumor-denied-acquirer
+- acquisition-rumor-denied-opinion-acquiree
+- acquisition-rumor-denied-opinion-acquirer
+- acquisition-rumor-rater
+- asset-sale
+- asset-sale-opinion
+- auditor-appointment
+- auditor-resignation
+- bankruptcy
+- bankruptcy-exit
+- bankruptcy-exit-opinion
+- bankruptcy-fears
+- bankruptcy-fears-opinion
+- bankruptcy-fears-rater
+- bankruptcy-opinion
+- bankruptcy-rater
+- bankruptcy-unit
+- board-member-appointment
+- board-member-appointment-opinion
+- board-member-death
+- board-member-firing
+- board-member-resignation
+- board-member-retirement
+- board-member-retirement-opinion
+- bop-guidance-rater
+- capex-guidance
+- capex-guidance-down
+- capex-guidance-opinion
+- capex-guidance-unchanged
+- capex-guidance-up
+- conference-call
+- conference-call-opinion
+- consumer-spending-guidance-up-rater
+- cpi-guidance-down-rater
+- cpi-guidance-rater
+- cpi-guidance-up-rater
+- currency-guidance-rater
+- current-account-guidance-deficit-down-rater
+- current-account-guidance-deficit-rater
+- current-account-guidance-deficit-up-rater
+- current-account-guidance-rater
+- current-account-guidance-surplus-down-rater
+- current-account-guidance-surplus-rater
+- current-account-guidance-surplus-up-rater
+- defense-budget-guidance-down-rater
+- demand-guidance
+- demand-guidance-decrease
+- demand-guidance-decrease-rater
+- demand-guidance-increase
+- demand-guidance-increase-rater
+- demand-guidance-rater
+- demand-guidance-unchanged
+- dividend-guidance
+- dividend-guidance-down
+- dividend-guidance-unchanged
+- dividend-guidance-up
+- earnings
+- earnings-above-expectations
+- earnings-above-expectations-opinion
+- earnings-above-expectations-rater
+- earnings-below-expectations
+- earnings-below-expectations-opinion
+- earnings-delayed
+- earnings-delayed-rater
+- earnings-down
+- earnings-down-opinion
+- earnings-early-release
+- earnings-estimate
+- earnings-estimate-downgrade
+- earnings-estimate-downgrade-rater
+- earnings-estimate-rater
+- earnings-estimate-upgrade
+- earnings-estimate-upgrade-rater
+- earnings-guidance
+- earnings-guidance-above-expectations
+- earnings-guidance-above-expectations-opinion
+- earnings-guidance-below-expectations
+- earnings-guidance-below-expectations-opinion
+- earnings-guidance-down
+- earnings-guidance-down-opinion
+- earnings-guidance-meet-expectations
+- earnings-guidance-opinion
+- earnings-guidance-suspended
+- earnings-guidance-unchanged
+- earnings-guidance-up
+- earnings-guidance-up-opinion
+- earnings-meet-expectations
+- earnings-meet-expectations-rater
+- earnings-misstatement
+- earnings-negative
+- earnings-opinion
+- earnings-per-share
+- earnings-per-share-above-expectations
+- earnings-per-share-above-expectations-rater
+- earnings-per-share-below-expectations
+- earnings-per-share-below-expectations-rater
+- earnings-per-share-down
+- earnings-per-share-estimate
+- earnings-per-share-estimate-downgrade
+- earnings-per-share-estimate-downgrade-rater
+- earnings-per-share-estimate-rater
+- earnings-per-share-estimate-upgrade
+- earnings-per-share-estimate-upgrade-rater
+- earnings-per-share-guidance
+- earnings-per-share-guidance-above-expectations
+- earnings-per-share-guidance-below-expectations
+- earnings-per-share-guidance-below-expectations-rater
+- earnings-per-share-guidance-down
+- earnings-per-share-guidance-meet-expectations
+- earnings-per-share-guidance-opinion
+- earnings-per-share-guidance-unchanged
+- earnings-per-share-guidance-up
+- earnings-per-share-meet-expectations
+- earnings-per-share-negative
+- earnings-per-share-opinion
+- earnings-per-share-positive
+- earnings-per-share-unchanged
+- earnings-per-share-up
+- earnings-positive
+- earnings-probe
+- earnings-rater
+- earnings-revision
+- earnings-revision-down
+- earnings-revision-up
+- earnings-unchanged
+- earnings-up
+- earnings-up-opinion
+- ebit-guidance
+- ebit-guidance-down
+- ebit-guidance-unchanged
+- ebit-guidance-up
+- ebita-guidance
+- ebita-guidance-opinion
+- ebita-guidance-up
+- ebitda
+- ebitda-above-expectations
+- ebitda-below-expectations
+- ebitda-down
+- ebitda-estimate
+- ebitda-estimate-downgrade-rater
+- ebitda-estimate-rater
+- ebitda-estimate-upgrade-rater
+- ebitda-guidance
+- ebitda-guidance-above-expectations
+- ebitda-guidance-down
+- ebitda-guidance-meet-expectations
+- ebitda-guidance-unchanged
+- ebitda-guidance-up
+- ebitda-meet-expectations
+- ebitda-negative
+- ebitda-positive
+- ebitda-unchanged
+- ebitda-up
+- economic-growth-guidance-down-rater
+- economic-growth-guidance-rater
+- economic-growth-guidance-unchanged-rater
+- economic-growth-guidance-up-rater
+- embargo-guidance-issuer
+- embargo-guidance-target
+- employment-guidance-rater
+- employment-guidance-up-rater
+- executive-appointment
+- executive-appointment-opinion
+- executive-appointment-rater
+- executive-death
+- executive-death-opinion
+- executive-firing
+- executive-firing-opinion
+- executive-resignation
+- executive-resignation-opinion
+- executive-resignation-rater
+- executive-retirement
+- executive-retirement-opinion
+- expenses-guidance
+- expenses-guidance-down
+- expenses-guidance-unchanged
+- expenses-guidance-up
+- exports-guidance-down-exporter
+- exports-guidance-down-rater
+- exports-guidance-exporter
+- exports-guidance-rater
+- exports-guidance-unchanged-rater
+- exports-guidance-up-exporter
+- facility-close
+- facility-close-opinion
+- gdp-guidance-down-rater
+- gdp-guidance-rater
+- gdp-guidance-unchanged-rater
+- gdp-guidance-up-rater
+- government-budget-guidance-deficit-down-rater
+- government-budget-guidance-deficit-rater
+- government-budget-guidance-deficit-up-rater
+- home-sales-existing-guidance-down-rater
+- home-sales-existing-guidance-up-rater
+- house-prices-guidance-down-rater
+- house-prices-guidance-rater
+- house-prices-guidance-unchanged-rater
+- house-prices-guidance-up-rater
+- imports-guidance-down-importer
+- imports-guidance-down-rater
+- imports-guidance-importer
+- imports-guidance-up-importer
+- industrial-production-guidance-down-rater
+- industrial-production-guidance-up-rater
+- inflation-guidance-down-rater
+- inflation-guidance-rater
+- inflation-guidance-unchanged-rater
+- inflation-guidance-up-rater
+- interest-rate-guidance-down-rater
+- interest-rate-guidance-rater
+- interest-rate-guidance-unchanged-rater
+- interest-rate-guidance-up-rater
+- inventories-guidance-down-rater
+- inventories-guidance-up-rater
+- joint-venture
+- joint-venture-opinion
+- joint-venture-terminated
+- joint-venture-terminated-opinion
+- layoffs
+- layoffs-opinion
+- layoffs-rater
+- manufacturing-index-guidance-down-rater
+- manufacturing-pmi-guidance-rater
+- market-guidance
+- market-guidance-down
+- market-guidance-unchanged
+- market-guidance-up
+- merger
+- merger-approved
+- merger-approved-opinion
+- merger-blocked
+- merger-completed
+- merger-completed-opinion
+- merger-delayed
+- merger-failed
+- merger-failed-opinion
+- merger-interest
+- merger-interest-opinion
+- merger-opinion
+- merger-opposition
+- merger-rater
+- merger-regulatory-approval
+- merger-regulatory-approval-denied
+- merger-regulatory-scrutiny
+- merger-regulatory-scrutiny-opinion
+- merger-rumor
+- merger-rumor-denied
+- merger-rumor-opinion
+- non-farm-payrolls-guidance-up-rater
+- operating-earnings
+- operating-earnings-above-expectations
+- operating-earnings-below-expectations
+- operating-earnings-down
+- operating-earnings-estimate
+- operating-earnings-estimate-downgrade
+- operating-earnings-estimate-downgrade-rater
+- operating-earnings-estimate-upgrade
+- operating-earnings-guidance
+- operating-earnings-guidance-above-expectations
+- operating-earnings-guidance-down
+- operating-earnings-guidance-unchanged
+- operating-earnings-guidance-up
+- operating-earnings-negative
+- operating-earnings-opinion
+- operating-earnings-positive
+- operating-earnings-unchanged
+- operating-earnings-up
+- operating-margin
+- operating-margin-above-expectations
+- operating-margin-below-expectations
+- operating-margin-down
+- operating-margin-guidance
+- operating-margin-guidance-down
+- operating-margin-guidance-unchanged
+- operating-margin-guidance-up
+- operating-margin-unchanged
+- operating-margin-up
+- partnership
+- partnership-opinion
+- partnership-rater
+- partnership-terminated
+- partnership-terminated-opinion
+- pretax-earnings
+- pretax-earnings-above-expectations
+- pretax-earnings-down
+- pretax-earnings-estimate
+- pretax-earnings-guidance
+- pretax-earnings-guidance-down
+- pretax-earnings-guidance-up
+- pretax-earnings-negative
+- pretax-earnings-positive
+- pretax-earnings-up
+- real-gdp-guidance-down-rater
+- real-gdp-guidance-rater
+- real-gdp-guidance-unchanged-rater
+- real-gdp-guidance-up-rater
+- recession-guidance-rater
+- relative-strength-index-overbought
+- relative-strength-index-oversold
+- retail-sales-guidance-unchanged-rater
+- retail-sales-guidance-up-rater
+- revenue-above-expectations
+- revenue-above-expectations-rater
+- revenue-below-expectations
+- revenue-below-expectations-rater
+- revenue-down
+- revenue-down-opinion
+- revenue-estimate
+- revenue-estimate-downgrade
+- revenue-estimate-downgrade-rater
+- revenue-estimate-rater
+- revenue-estimate-upgrade-rater
+- revenue-guidance
+- revenue-guidance-above-expectations
+- revenue-guidance-above-expectations-rater
+- revenue-guidance-below-expectations
+- revenue-guidance-below-expectations-rater
+- revenue-guidance-down
+- revenue-guidance-down-opinion
+- revenue-guidance-meet-expectations
+- revenue-guidance-opinion
+- revenue-guidance-unchanged
+- revenue-guidance-up
+- revenue-meet-expectations
+- revenue-unchanged
+- revenue-up
+- revenue-up-opinion
+- revenue-up-rater
+- revenue-volume
+- revenue-volume-down
+- revenue-volume-down-opinion
+- revenue-volume-opinion
+- revenue-volume-unchanged
+- revenue-volume-up
+- revenue-volume-up-opinion
+- revenues
+- revenues-opinion
+- same-store-sales
+- same-store-sales-above-expectations
+- same-store-sales-below-expectations
+- same-store-sales-below-expectations-rater
+- same-store-sales-down
+- same-store-sales-guidance
+- same-store-sales-guidance-down
+- same-store-sales-guidance-unchanged
+- same-store-sales-guidance-up
+- same-store-sales-guidance-up-rater
+- same-store-sales-meet-expectations
+- same-store-sales-unchanged
+- same-store-sales-up
+- sanctions-guidance-rater
+- sanctions-guidance-target
+- savings-guidance
+- services-pmi-guidance-rater
+- sovereign-debt-guidance-down-rater
+- sovereign-debt-guidance-rater
+- sovereign-debt-guidance-up-rater
+- sovereign-debt-purchases-guidance-decrease-rater
+- spin-off
+- spin-off-opinion
+- spin-off-rater
+- spin-off-suspended
+- stagnation-guidance-rater
+- stake-acquiree
+- stake-acquirer
+- stake-interest-acquiree
+- stake-interest-acquirer
+- stake-interest-opinion-acquiree
+- stake-interest-opinion-acquirer
+- stake-opinion-acquiree
+- stake-opinion-acquirer
+- stock-gain
+- stock-gain-opinion
+- stock-gain-rater
+- stock-loss
+- stock-loss-opinion
+- stock-price
+- stock-price-opinion
+- stock-price-rater
+- supply-guidance
+- supply-guidance-decrease
+- supply-guidance-decrease-opinion
+- supply-guidance-decrease-rater
+- supply-guidance-increase
+- supply-guidance-increase-opinion
+- supply-guidance-increase-rater
+- supply-guidance-rater
+- supply-guidance-unchanged
+- tax-break-guidance
+- technical-price-level-resistance-bearish
+- technical-view
+- technical-view-bearish
+- technical-view-bullish
+- technical-view-overbought
+- technical-view-oversold
+- trade-balance-guidance-rater
+- trade-balance-guidance-surplus-up-rater
+- trading-delisting
+- trading-delisting-issuer
+- trading-delisting-opinion
+- trading-delisting-review
+- trading-delisting-review-issuer
+- unemployment-guidance-down-rater
+- unemployment-guidance-rater
+- unemployment-guidance-up-rater
+excluded_count: 454

@@ -1,0 +1,17 @@
+{
+  "built_at": "2026-11-22T02:42:20.815808+00:00",
+  "csv_sha256": "2cb7ccda799c2e35ce2d9215975858081e71a73efaab176d180d788afead8169",
+  "pages": [
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+      "status": 200,
+      "sha256": "a9ca99df4f60e4d129396323f9c84e7a356478dcb3dc9568e0789cfaf6ba0819"
+    },
+    {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10",
+      "status": 200,
+      "sha256": "078cf9534a352af6007ae9e93cd7beb94b2616d57bc469e8e895ba19a322ccce"
+    }
+  ],
+  "note": "FRED current-vintage DGS2/DGS10 (H.15 constant-maturity Treasury yields, percent). Used for spec v1.2 R4 shocks. WRDS frb.rates_daily ends 2025-02-13; the Stage B run cross-checks the overlap."
+}

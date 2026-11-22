@@ -1,0 +1,106 @@
+# News Impact Learning v1.2 — Stage B experiment card (written and committed before the run).
+exp_id: NI-B-001
+parent: NI-A-002
+stage: B
+spec:
+  path: research/NEWS_IMPACT_ML_SPEC.md
+  version: v1.2
+  sha256: d81f2e7bef9a8e73f077e6e572ef94515fcd2051e61dd6e060aa08d372db8cb6
+scope: >-
+  Pre-B audits, then features and labels per spec sections 3-4 and revisions R1-R8. No feature-label
+  association of any kind (R7), no model training, no portfolio. Stop after the report.
+trials_in_run: 0
+
+inputs:
+  stage_a_exp_id: NI-A-002     # parquet outputs verified against the registry artifact manifest before use
+
+sample:
+  events_start: '2015-01-01'
+  events_end: '2025-12-31'
+  estimate_fpedats_start: '2014-07-01'
+  fundq_datadate_start: '2014-06-01'
+  crsp_end: '2025-12-31'       # last CRSP dsf_v2 date on WRDS (checked 2026-11-21); later label windows are right-censored
+
+calendar:
+  clock_start: '2013-11-01'    # price/news history for 2015 warm-up windows (252-session estimation, 273-session news baseline)
+  clock_end: '2026-06-30'      # session arithmetic only; no data after crsp_end
+
+pre_b_audit:
+  member_link_failure_max_share: 0.02   # stop if member_link_failed / member events > 2%, for I/B/E/S or 8-K
+  ambiguous_rule: >-
+    member_ambiguous_link (the registered link resolves to more than one PIT member PERMNO, e.g. dual-class firms
+    whose both classes are S&P 500 members) is reported separately with its own share and flagged for a user
+    decision when above 2%; it is not counted as a failed link. Registered after a scratch code smoke check on
+    2023Q1 showed 31 of 1,501 member 8-K events (2.07%) in this class (News Corp, Alphabet, Fox) and 0 failed links.
+  classes: >-
+    mapped; member_link_failed (a candidate PERMNO from any official route was an S&P member on the event date
+    but the registered historical link failed); member_ambiguous_link; nonmember_at_event; nonmember_ambiguous_link;
+    no_candidate_permno. Candidate routes: I/B/E/S ibcrsphist (any interval) and the I/B/E/S historical CUSIP vs dated
+    CRSP stock names; SEC wciklink_gvkey (any interval) -> CCM LC/LU (any interval).
+
+events:
+  r1_adjacent_202_window_sessions: 5
+  r1_tie_break: nearest C1 by |offset|; equal distance -> the C1 that precedes the filing
+  r2_rule: >-
+    Decided only when the C1 cluster has no same-day Item 2.02: nearest absorbed 2.02-only cluster at |offset| = 1 ->
+    day0 = earlier session (timing then from the SEC acceptance); |offset| >= 2 -> day0_conflict (kept, excluded from
+    training and evaluation via model_eligible = false). SUE tau availability re-checked at the revised tau.
+  profile_groups: C1 (earnings with I/B/E/S) / other (earnings_202_only and 8k_other) / macro
+  macro_rows: each verified v1 macro event x every PIT S&P 500 member on day0
+
+x_vector:
+  archive_glob: result/news_event_diagnostics/run_20261116_event_study/event_master.parquet/ravenpack*.parquet
+  exclusions: config/news_impact/rp_x_exclusions.yaml
+  exclusions_sha256: 4259209691768f274d8cf4198a94b0ba8725606dc9439af72c795d23e2f3aa1a
+  relevance_min: 90
+  rp_coverage_end_utc: '2026-01-01T00:00:00Z'   # end bound of the archived RavenPack extraction
+  session_rule: a record belongs to the first XNYS session whose close is strictly after its vendor receipt time
+  windows: {pre: [-21, -1], reaction: [0, 1], baseline_daily_mean: [-273, -22]}
+  membership_rule: every session from -273 to +1 must be a PIT S&P 500 member session (the archive only covers members), else NaN
+  x_days_since_max: 273
+
+macro:
+  yields_file: data/metadata/fred_treasury_yields.csv
+  yields_sha256: 2cb7ccda799c2e35ce2d9215975858081e71a73efaab176d180d788afead8169
+  yields_source: FRED DGS2/DGS10 (WRDS frb.rates_daily ends 2025-02-13; overlap cross-checked in the run)
+  r4_shock: yield(day0 close) - yield(close of the last XNYS session before the release date); as-of within 3 calendar days
+  nfp_surprise_data: kept missing (no verifiable consensus source)
+  recent_shock_window_sessions: 5   # corporate rows: sum of FOMC / NFP shocks with day0 in (tau-5, tau], plus indicators
+
+revenue:
+  sources: ibes.act_xepsus / ibes.det_xepsus measure SAL (unadjusted SAL is not published; revenue totals are not split-affected)
+  definition: (SAL actual - consensus) [USD millions] x 1e6 / CRSP market cap at session day0-5 [USD]
+  consensus: same rules as EPS except no primary/diluted or share-factor step
+  unit_check_median_ratio: [0.95, 1.05]   # median SAL actual / Compustat revtq over >= 1000 matched quarters, else sue_rev all missing
+
+rules:
+  consensus_max_age_days: 90
+  market_model: OLS alpha + beta on S&P 500 TR over sessions [-252, -21]; missing if fewer than 120 observed sessions
+  observed_session: single-session CRSP return not invalid, not in an MP/P-series interval and not post-terminal cash (EventReturnContext, Method A)
+  ar_windows: any unobserved session in a window -> NaN (no filling, no splitting of multi-period returns)
+  momentum: compounded single-session returns over [-21,-1], [-63,-1], [-126,-1], [-252,-22]; all sessions observed
+  liquidity: >
+    abn_vol01 = log(mean share volume [0,1] / median [-60,-11], >= 30 obs); amihud21 = mean |r|/dollar volume x 1e6 over
+    [-21,-1] (>= 15 obs); dollar_volume_median60 over [-60,-1] (>= 40 obs); abn_turnover21 = log(mean dollar-volume/cap
+    [-21,-1] / median [-252,-22]) (>= 15 / 120 obs)
+  profile: >
+    past events of the same stock and group with idx_f + 21 + 5 <= idx_e + 1; prof_abs_sar = mean |sar01|; prof_cont21 =
+    mean sign(sar01) x CAR_mm(+2,+21)/sigma_idio; prof_rev_freq = share with sign(sar01) x CAR < 0; shrinkage
+    (n x stock + 8 x group)/(n + 8); group = lagged SIC2 x daily lagged-cap tercile among PIT members x profile group
+  macro_exposure: OLS slope of day0 market-model residual on the shock over past events with idx_f + 5 <= idx_e + 1, at least 12; shrunk with k = 8 toward the pooled group slope; fewer than 12 -> group slope
+  sue_lag1_n_consec_beat: strictly earlier C1 announcements of the same stock (current event excluded)
+  days_to_next_expected_earnings: earliest C1 anndats in (tau-364d, tau] whose actual is available by tau, plus 364 days, in sessions after tau
+  labels: >
+    y_h = sum of market-model residuals over sessions exec+1 .. exec+h (exec = day0+2) / (sigma_idio x sqrt(h)),
+    h in {5, 21, 63}; complete only if the execution session is tradable and every session is observed; sensitivity
+    y_h_industry (existing PIT SIC2 leave-one-out peers) and y_h_mkt_adj (stock minus S&P TR), same scale;
+    cont_h = sign(sar01) x y_h analysis only; earnings_in_label_window_h analysis only.
+  maturity: training at T uses only exec + 63 sessions + 5 embargo <= T (method.news_impact_features.training_mask)
+
+assumptions:
+  - 'The market model includes an intercept (standard OLS market model); beta and sigma are ex ante.'
+  - 'An 8-K item list is represented in X exclusions by RavenPack subject categories, because RavenPack has no SEC-filing category.'
+  - 'RavenPack records without a category are kept in X when their story contains no excluded category.'
+  - 'Non-earnings events carry no SUE fields; guide_rev is missing for all rows because C3 is excluded (R3).'
+  - 'The C1 versus other profile split follows spec 3.3 literally: earnings_202_only events are in the other group.'
+  - 'Label distributions are reported unconditionally only; no label statistic is grouped by any feature or event attribute (R7).'

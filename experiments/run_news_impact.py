@@ -320,7 +320,7 @@ def write_report(out, card, results, counts, integrity, git):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage', choices=['A'])
+    parser.add_argument('--stage', choices=['A', 'B'])
     parser.add_argument('--card')
     parser.add_argument('--build-macro-calendar', action='store_true')
     args = parser.parse_args()
@@ -328,13 +328,13 @@ def main():
     if args.build_macro_calendar:
         build_macro_calendar()
         return
-    if args.stage != 'A' or not args.card:
-        parser.error('Only --stage A with --card is implemented (stages B-D await gate confirmation).')
+    if args.stage not in ('A', 'B') or not args.card:
+        parser.error('Use --stage A or --stage B with --card (stages C-D await confirmation).')
     card_path = ROOT / args.card
     card = yaml.safe_load(card_path.read_text())
     if gov.sha256_file(ROOT / card['spec']['path']) != card['spec']['sha256']:
         raise SystemExit('Spec file hash differs from the experiment card; register a new spec version first.')
-    if tuple(card['rules']['items_fixed']) != ev.ITEMS_FIXED:
+    if args.stage == 'A' and tuple(card['rules']['items_fixed']) != ev.ITEMS_FIXED:
         raise SystemExit('Card 8-K item list differs from the fixed list in method/news_impact_events.py.')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out = ROOT / 'result/news_impact' / f"{card['exp_id']}_{stamp}"
@@ -345,13 +345,17 @@ def main():
     before = gov.protected_hashes(ROOT)
     (out / 'protected_before.json').write_text(json.dumps(before, indent=1))
     entry = dict(exp_id=card['exp_id'], parent=card.get('parent'), timestamp=stamp, git_commit=git['commit'],
-                 git_dirty=git['dirty'], config_sha256=gov.sha256_file(card_path), stage='A', variants=[],
+                 git_dirty=git['dirty'], config_sha256=gov.sha256_file(card_path), stage=args.stage, variants=[],
                  sample=card['sample'], trials_in_run=0, cumulative_trials=gov.cumulative_trials(REGISTRY),
                  results_seen_before_design=False, output=str(out.relative_to(ROOT)))
     notes, status = {}, 'failed'
     results = counts = None
     try:
-        results, counts = stage_a(card, out, notes)
+        if args.stage == 'A':
+            results, counts = stage_a(card, out, notes)
+        else:
+            from experiments.news_impact_stage_b import stage_b
+            results, counts = stage_b(card, out, notes)
         status = 'completed'
     except KeyboardInterrupt:
         status = 'interrupted'
@@ -364,7 +368,15 @@ def main():
         integrity = gov.compare_hashes(before, after)
         (out / 'protected_after.json').write_text(json.dumps(after, indent=1))
         (out / 'protected_integrity.json').write_text(json.dumps(integrity, indent=1))
-        if results is not None:
+        if results is not None and args.stage == 'B':
+            try:
+                from experiments.news_impact_stage_b import write_report_b
+                (out / 'run_notes.json').write_text(json.dumps(notes, indent=1, default=str, ensure_ascii=False))
+                write_report_b(out, card, results, notes, integrity, git)
+            except Exception:
+                status = 'failed_reporting'
+                (out / 'error.txt').write_text(traceback.format_exc())
+        elif results is not None:
             try:
                 (out / 'gate_results.json').write_text(json.dumps(results, indent=1, default=str, ensure_ascii=False))
                 (out / 'run_counts.json').write_text(json.dumps({**counts, **notes}, indent=1, default=str))
@@ -372,15 +384,23 @@ def main():
             except Exception:
                 status = 'failed_reporting'
                 (out / 'error.txt').write_text(traceback.format_exc())
-        metrics = {} if results is None else dict(
-            rdq_agreement=results['G1_ibes_rdq_within_1_session']['value'], sue_coverage=results['G3_sue_eps_computable']['value'],
-            corporate_events=counts['corporate_events'], macro_passed=results['G4_macro_calendar']['passed'])
-        decision = ('stage_A_gates_passed_stop_for_review' if results and results['all_gates_passed'] else
-                    'stage_A_gate_failed_stop' if results else f'run_{status}')
+        if args.stage == 'B':
+            metrics = {} if results is None else dict(stopped=results.get('stopped'), counts=counts,
+                                                       pre_b_audit=notes.get('pre_b_audit'),
+                                                       availability_violations=notes.get('availability_violations'))
+            decision = ('stage_B_stopped_pre_b_mapping_audit' if results and results.get('stopped') else
+                        'stage_B_complete_stop_for_review' if results else f'run_{status}')
+        else:
+            metrics = {} if results is None else dict(
+                rdq_agreement=results['G1_ibes_rdq_within_1_session']['value'], sue_coverage=results['G3_sue_eps_computable']['value'],
+                corporate_events=counts['corporate_events'], macro_passed=results['G4_macro_calendar']['passed'])
+            decision = ('stage_A_gates_passed_stop_for_review' if results and results['all_gates_passed'] else
+                        'stage_A_gate_failed_stop' if results else f'run_{status}')
         gov.append_registry(REGISTRY, {**entry, 'status': status, 'metrics': metrics, 'decision': decision,
                                        'protected_unchanged': integrity['unchanged']})
-    print(json.dumps(dict(output=str(out), all_gates_passed=results['all_gates_passed']), indent=1))
-
+    summary = dict(output=str(out), stopped=results.get('stopped')) if args.stage == 'B' else dict(
+        output=str(out), all_gates_passed=results['all_gates_passed'])
+    print(json.dumps(summary, indent=1, default=str))
 
 if __name__ == '__main__':
     main()
