@@ -1,0 +1,517 @@
+{
+  "built_at": "2026-11-22T01:14:22.444380+00:00",
+  "csv_sha256": "ea3c1502d4d70f775a770556a70586252cd71fe53b820fa782fef115c5370991",
+  "rows": 228,
+  "fomc_pages": [
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "status": 200,
+      "sha256": "4b07c1108a78def666a2a5a3c250c914c3fbb556bd1c8d575bffb93eed964220"
+    },
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2015.htm",
+      "status": 200,
+      "sha256": "2a4c5e0fb2a375727d8e843377aaf4ae01749171895481cddac9c45720cbecba"
+    },
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2016.htm",
+      "status": 200,
+      "sha256": "606f710c87aaaa4d11e77f391d6356343d4a4a9cea68bb6c4cedfc267883ab11"
+    },
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2017.htm",
+      "status": 200,
+      "sha256": "e611143fa5d932be488428236d3528e793bd39e7c2fdd7be57eab8c5de489257"
+    },
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2018.htm",
+      "status": 200,
+      "sha256": "783d68c39837734cd5f759a75de3d7e6f05d16b6c444b3c3db88decdeed64368"
+    },
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2019.htm",
+      "status": 200,
+      "sha256": "428bd9e21400cb2724e5fcf86e03339a4d0ab32bdd6cc2c5d915733b5249dc03"
+    },
+    {
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomchistorical2020.htm",
+      "status": 200,
+      "sha256": "12f3668ca5b813a39ac104f40292dfb472dc8b6bfdd2a4f1ebf2b7e45e5d7052"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm",
+      "status": 200,
+      "sha256": "66e6c59852f073317a8d97062e3ad8a958379b079979caeab2364e8810638275"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm",
+      "status": 200,
+      "sha256": "a4920e41cc63fa75d11dbe8512165f3776ca2351501e060c9b594bceac58051c"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm",
+      "status": 200,
+      "sha256": "09d55376e920ffc6266b75c0e00f4445f86334ec0cd780c1804b4e44421260ee"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm",
+      "status": 200,
+      "sha256": "0320c125139fc25cdab871aaf14b1f1ae6d51704b65ca4c3b050629fab817a5d"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm",
+      "status": 200,
+      "sha256": "ccb496538741de587ec781248ec48122a1f7f6618dbeba09665af4b11e3c71ba"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250822a.htm",
+      "status": 200,
+      "sha256": "72abed012271e6dc2947b5e33868f0f3a62456a697788bb0c1588b928ed72f77"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm",
+      "status": 200,
+      "sha256": "54bf3b770db2bfbf5f28494b47676f4c38e60890580784c61d46567999636882"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm",
+      "status": 200,
+      "sha256": "c123e7e2f3b9475fa8c4005c8a72a28fe39f6d071b77eb998997a723d55e1994"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a.htm",
+      "status": 200,
+      "sha256": "23fe895720e48f0e02910628641268d9764dd44f23a5d78c8004a3d810063f22"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240131a.htm",
+      "status": 200,
+      "sha256": "40c0bdea5631b611a6481618a6a427868bd77732b729557c6a00bfae033bfc00"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240320a.htm",
+      "status": 200,
+      "sha256": "e0a1d314923586a7e01b0a200678aa6454678a48417d861f0998f5e681efe904"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm",
+      "status": 200,
+      "sha256": "9ccfd5ae106c6a7a08628bf6489b4ad7e86a97de8c0543ffe40e54fb81a7e167"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm",
+      "status": 200,
+      "sha256": "de8cd0cdd97b0c0128f241fcae31c566cbee59be29221a6e5ddd4c21d38fd1db"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm",
+      "status": 200,
+      "sha256": "73570b9379424d7ea23e620ca3598049f4776eebcfaf5fa097d6edb3099225a1"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+      "status": 200,
+      "sha256": "9fa7b498157584dbef2d39a42d8a9e7c9c2f13db60620815afd97e0c860748b5"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+      "status": 200,
+      "sha256": "97cc36b159b836fe6ac9445d6f8bef9f5b5e3de0e3134d5ad9ecba3e1ad7af6d"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm",
+      "status": 200,
+      "sha256": "1e76dda82ac3addceaeae9f77534d38d0124617917daf6f407b5078215356377"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230201a.htm",
+      "status": 200,
+      "sha256": "f6b279f1a7ede1bdfab7562bf3f7b8c2f8c5b40dc1af891964da916dd7466d73"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230322a.htm",
+      "status": 200,
+      "sha256": "dfba55ab6211a35362d9415f04425da641326a1da11a544b34e12eafcf7fd9b1"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230503a.htm",
+      "status": 200,
+      "sha256": "d99e45b99ff9951447e69031ab5856b4563526ea57adad25c0d88f540bfe6ba1"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230614a.htm",
+      "status": 200,
+      "sha256": "f2de36bd59c49421891eb4b8fcf78c9daa5a9aed2f16a6294e5b6529880536f5"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230726a.htm",
+      "status": 200,
+      "sha256": "77d57e9d21503e17db829f2fdc95b4ed5c391a022eff7af4c92336dbb3f6adf3"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230920a.htm",
+      "status": 200,
+      "sha256": "4cb17b56a0a9e84cff66d18bdd6cd7316a491de5ac7cd9127e2c95a6fa63cb5f"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20231101a.htm",
+      "status": 200,
+      "sha256": "aa08957e2d114cec259f0184b10dfd4b0f12066f1570741ac7cf369c4a47c215"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20231213a.htm",
+      "status": 200,
+      "sha256": "3736fa2b636faa8db230f030b5304428cc4b3de81fc39e381e0fb728aa869db4"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220126a.htm",
+      "status": 200,
+      "sha256": "276cec674c7db31ac7072b593527e79476316e1b4040d00b3eea21bb2e0839a5"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
+      "status": 200,
+      "sha256": "5051498b0f08414889fa7e84c55d5523d8735b29fecc632a1d5026246343ee7e"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220504a.htm",
+      "status": 200,
+      "sha256": "a3538f4d53a7f621c123cdaed818a11726baff1754413f550f4c98c8d0574e9a"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220615a.htm",
+      "status": 200,
+      "sha256": "5b4c71c96e1d155e1a5e954aef07e88e755894b3a769d32e38f0a27a9c61f597"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220727a.htm",
+      "status": 200,
+      "sha256": "eb7541ed88608614a03388d6b94396fd9e226d7674720bec288c8e8c39f8709d"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220921a.htm",
+      "status": 200,
+      "sha256": "bc0add5f7b11f727036cdf31dd6e94964a89b444cf022e95f7736e7f3c4b6c2e"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20221102a.htm",
+      "status": 200,
+      "sha256": "f6c6cdc04c392965da73e61e1511d9d37e31c8e265cc7dc4ed8d23ffb62e1182"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20221214a.htm",
+      "status": 200,
+      "sha256": "c44a542cd899322c48a27913bc3cb7953816c296f8c4456bed86a813a0819974"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210127a.htm",
+      "status": 200,
+      "sha256": "f21ed8ed0557dd37e0dd7ec130b8c7ecc2376a1d2f3ecf35fd15c65c7e6b14ac"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210317a.htm",
+      "status": 200,
+      "sha256": "1a0e0c8efa53b954facdebe3ec8d85c36eac014fb241e37252a8db30e68f97ee"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210428a.htm",
+      "status": 200,
+      "sha256": "7b9a4c345c2fd5521477592203e8598572e03f58bd1fb2d454792f06a7e8d36d"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210616a.htm",
+      "status": 200,
+      "sha256": "5e3ea54907646dc3a2eca911261c3aa76d76c27a40c59b89ac132b86acac56d2"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210728a.htm",
+      "status": 200,
+      "sha256": "62dab3a1e0ba37b0953d016936123741c19634ab27cfd65d5b97ecc81970f29a"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm",
+      "status": 200,
+      "sha256": "11768f448327a7c5bffba518c3c02ca93a50b209b48f097a65b10f43ca6824fb"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm",
+      "status": 200,
+      "sha256": "0695258f57c1b2d34944a60cb4031b8a8911926ac7079b1bed4992fe7ad28361"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm",
+      "status": 200,
+      "sha256": "6e9f853941930ff04d817a0f79aab5229bf708fded6f19527bc179577bba412c"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20150128a.htm",
+      "status": 200,
+      "sha256": "4c735b6df8e527e76bfebfca274d4c3a26f0e8c2d6ff05d2e6e47b1e8a448c67"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20150318a.htm",
+      "status": 200,
+      "sha256": "4d6f6751bc7ed26432a2b0f593be9e7d8e2ff7392a94bf593a4b0c698c45ae97"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20150429a.htm",
+      "status": 200,
+      "sha256": "a8dc5c3d1f641aec7210c038ebdf8a52e5695ae35f0a6bc1b3efd49528d71747"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20150617a.htm",
+      "status": 200,
+      "sha256": "092a71d095a8416558a428e5e594cfe7fce90fb7e133237ec4419a3111594bab"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20150729a.htm",
+      "status": 200,
+      "sha256": "22a3098e05affa56ec423da62b03dcfb443b88ebddbd02684423d353c20b0e15"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20150917a.htm",
+      "status": 200,
+      "sha256": "1fb1ba468304b0b04b095748bbfc4aaae27fba37c8018da0ffd8675457074ac0"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20151028a.htm",
+      "status": 200,
+      "sha256": "9349d01f3ea8051c625173d244a3c5b641a78a88bd6ada14ea33209032fe79bf"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20151216a.htm",
+      "status": 200,
+      "sha256": "edf03cad207c6c1281c3fdf8f4867241edddf586585fcf7549e3ba8c457a7bef"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160127a.htm",
+      "status": 200,
+      "sha256": "9e3de530993883a7a4995038f72d9053088c291d477ee8ae45f630dcb73d3766"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160316a.htm",
+      "status": 200,
+      "sha256": "488163366ac410f01cd78fca43d6838d04a8d832de540763baba10e0c92dfd4b"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160427a.htm",
+      "status": 200,
+      "sha256": "427aebcdf395d9d630ab747e4d038bcdc16ffeaed5bdd7e000b8f7feade4ee3f"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160615a.htm",
+      "status": 200,
+      "sha256": "9ac708edf074d2a7bee45a6f783b591bd6740ee07ccabab4dba5b3e8860badbf"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160727a.htm",
+      "status": 200,
+      "sha256": "d9c35646b7e82982c80b11dbd763b544fcab30744ee192395659d1d02193cf7c"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20160921a.htm",
+      "status": 200,
+      "sha256": "3a6753ea267a8ebb72afeaba0fafe904afc8377fb805a2af9d62f3bf1e40a0ed"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20161102a.htm",
+      "status": 200,
+      "sha256": "43db0d0af2cef6c775687dd26cdaa860fd72ef9caab1b515ae5ca2cc23c69ff2"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20161214a.htm",
+      "status": 200,
+      "sha256": "4278c862e26b4b6181d6c24603009423f8cc800a62dab149f1c089127c3ea9b2"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170201a.htm",
+      "status": 200,
+      "sha256": "165404906390616e42fa65b7b1d0017e66409bd7e647aea53a8555bd63e2a452"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170315a.htm",
+      "status": 200,
+      "sha256": "6ffd9b22f868372dbdb0d8e78f5306d17404019c5c1c259bc618530ecffa1fa4"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170503a.htm",
+      "status": 200,
+      "sha256": "62b488e4245bf4130e5a51982f471a46bd00f9254e480abaa8522cf3c521629a"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170614a.htm",
+      "status": 200,
+      "sha256": "eb3fa28ff2decffe226555b514a24e15e04ed697e78bd482ed8d2b7ccf6d4a7f"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170726a.htm",
+      "status": 200,
+      "sha256": "e85d3bfb5246dc89784af978282e08a478b56b85bbd808437b2cf50add3ded61"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20170920a.htm",
+      "status": 200,
+      "sha256": "5e5c578a69509e5f117126e71f5cd5e899defe51c604ef37716044751e80a27f"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20171101a.htm",
+      "status": 200,
+      "sha256": "4fd46b7093cb4c7fc54c3b5ba70588670cd428b094e88c3ea9326ebdfc720130"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20171213a.htm",
+      "status": 200,
+      "sha256": "7282ecc4ea32686fa749282cdedff228da0a60dee80e8c3af332c56ff2c3ddc1"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180131a.htm",
+      "status": 200,
+      "sha256": "883d0f5d0a106877f8cbdde194dc610e2d03a1eac0830fe9279e0e71fcab3ce8"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180321a.htm",
+      "status": 200,
+      "sha256": "38aa7e1275b0087abb7a64f370e5f986380d2869fcd51d93ce5427ae31a8d53f"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180502a.htm",
+      "status": 200,
+      "sha256": "09edab3d2786a5cd9d7aa28aa048dc1418084b10dd96440ab24406f9cb824aa0"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180613a.htm",
+      "status": 200,
+      "sha256": "6bd7d79e963637d7393eaaa892cade60bbbccda12d25fa4252db72e28a0cf232"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180801a.htm",
+      "status": 200,
+      "sha256": "a137d8607ff843dc70b5218ce9ac22859090d41d016038de3a40a2c071d65868"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20180926a.htm",
+      "status": 200,
+      "sha256": "88a25af64d2e5ad2dad2c730c47614b0e373198065869bb80d9b8ccca0dbd57d"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20181108a.htm",
+      "status": 200,
+      "sha256": "83643245f58993454bbe2fb4d36c7a64c01281134a5b5f4441295a965d5acf0a"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20181219a.htm",
+      "status": 200,
+      "sha256": "074afd9f032afbe7d07fa41660fc82f5f8903d34a65cb07e79e321743b8da933"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190130a.htm",
+      "status": 200,
+      "sha256": "c570b6171abbc79c56b54a6b1d4b751d73084062ef6a06ad1aab86e47879b3c5"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190320a.htm",
+      "status": 200,
+      "sha256": "88a4d5b9262a544f436913c487d360483d4a6d6d176304d839a866ce9b8a1475"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190501a.htm",
+      "status": 200,
+      "sha256": "dad7142fd27a9de240f9e47eff7b1069090e499082a124daa7beadcbc5a4be4a"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190619a.htm",
+      "status": 200,
+      "sha256": "26c62cf72341446fe2c2c537c0f777922d5e05d24b273ecef2167def84ca8bfc"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190731a.htm",
+      "status": 200,
+      "sha256": "ada9903c0aa95dea4d1daef34958cd7118970b96c238be842e74e3f5b4e644c7"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20190918a.htm",
+      "status": 200,
+      "sha256": "314b94f1867c6f7ec7fcd85f4d735a5ee9c8c4cf9fa0596a44749f245458e4c3"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191011a.htm",
+      "status": 200,
+      "sha256": "a1aba64eedeb5d125d5960d7d2174a3a23cbd85700939a50645e4e0be30650f1"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191030a.htm",
+      "status": 200,
+      "sha256": "62972a59abf5dc31b5be080b4b66cdbbfb799b574c5b34aacc2030ec44c549b6"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20191211a.htm",
+      "status": 200,
+      "sha256": "7ba735bb402492a083e5d111a00ae86575540dc39169c8e8a73ca79ef3ac05bc"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200129a.htm",
+      "status": 200,
+      "sha256": "e9edf078929e28694db22f30f4e8216ec944b2d84c30f58a34690aab606b9183"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm",
+      "status": 200,
+      "sha256": "532542c2f7fc6fe68c684b8719036f25b434023369af7228cc925383d38a6f18"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+      "status": 200,
+      "sha256": "9553603d50d0246e5ec35ce5f4731a154a80101755a338cceaff1e9d9047158a"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm",
+      "status": 200,
+      "sha256": "e5664fde839d86de8d36e1b5ebad631a23ca088304e6bb9587c9c00b3cd63e00"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200331a.htm",
+      "status": 200,
+      "sha256": "a3f3abc0fc6c5f5ab97e1403aa0ab84a43d8a00e7cab52cbc1b2471e30a504b7"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200429a.htm",
+      "status": 200,
+      "sha256": "dce766ef356ac244bdc523349e6e244c0bbccde3c6f031f4613afe6a2d5672e5"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200610a.htm",
+      "status": 200,
+      "sha256": "682b7174fb861281c35d183dc9ab05c677840d67cd44a4e4afd0d74d02130764"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200729a.htm",
+      "status": 200,
+      "sha256": "b52af07b13fee04ebf80e4922cf0366bff0851d82f70ef84d089431736ed25f9"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200827a.htm",
+      "status": 200,
+      "sha256": "42d176300e977199a8eacc965274bd8c6a243380e7aa18bb5efb0bd35750db24"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200916a.htm",
+      "status": 200,
+      "sha256": "b9b3ca9c15563565b5dd4a85ff68bfd308eabe9d4d72e75997935fa8bb9f08b0"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20201105a.htm",
+      "status": 200,
+      "sha256": "32beb77b29108106eb2a1ad2d4496228cb2d1046713b9d8be8fbd0dfaf70e6ab"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20201216a.htm",
+      "status": 200,
+      "sha256": "19c5d7c0fdc876b46fca031778c4dc669a549f06b7b4576e62a71b880b778222"
+    }
+  ],
+  "bls_links_file": "data/metadata/bls_empsit_archive_links.csv",
+  "bls_links_sha256": "1e3065735e61e52983d972319917d767bf87b69a2f9fbecddb0a8f8c0cf983e4",
+  "bls_note": "BLS archive page refused automated HTTP requests (403); its links were transcribed with a web-reader tool and every release date is independently verified against ALFRED PAYEMS vintages.",
+  "fomc_time_note": "Release time is the time printed on the statement page; pages printing only \"For immediate release\" use the spec default 14:00 ET and are labeled as such.",
+  "seconds": 250.1
+}

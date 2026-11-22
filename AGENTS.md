@@ -148,3 +148,11 @@ Event-study recovery: `data/news/event_source_repair.py` retries failed CIQ meta
 Event-study cash boundary: a verified economic terminal value does not verify executable liquidation or cash receipt. `data/news/event_date_repair.py::annotate_terminal_cash_assumptions` labels modeled continuation; primary event statistics and curves mask post-terminal cash-assumption windows, while `terminal_cash_continuation_sensitivity.csv` retains modeled wealth and known losses separately. This is isolated event-label inference and does not change the frozen benchmark or any existing Method A portfolio ledger.
 
 Interrupted event-study recovery may use `--analysis-only --interrupted-log <log>` only after paired-ID and commit-following quarterly trace counts agree; lost counters stay unknown, not zero. Clustered statistics may partition existing version/split cells to bound memory, but must preserve their estimator and global FDR family; the equivalence test is mandatory. Resource limits are computational settings, not strategy parameters.
+
+## News Impact Learning v1.1 (event-driven ML research)
+
+- Pre-registered specification: `research/NEWS_IMPACT_ML_SPEC.md` (v1.1). Do not edit it after results exist; register a new version and log the reason in `experiments/registry.jsonl`.
+- Entry: `python experiments/run_news_impact.py --stage A --card config/news_impact/<exp_id>.yaml`; experiment cards live in `config/news_impact/` and are committed before each run. The registry is append-only: one line per run, including failed or interrupted runs.
+- Modules: `data/news/impact_sources.py` (catalog-validated WRDS reads), `data/news/macro_calendar.py` (official FOMC/BLS calendar, ALFRED-verified), `method/news_impact_events.py` (timing, day0/tau/execution, C1/C2/C3, clusters, consensus/SUE), `method/news_impact_governance.py` (protected hashes, registry). Tests: `tests/test_news_impact.py`.
+- Static calendar: `data/metadata/macro_calendar.csv` plus provenance JSON and `bls_empsit_archive_links.csv`; rebuild only with `--build-macro-calendar`.
+- Outputs: `result/news_impact/<exp_id>_<UTC stamp>/`. Each stage stops at its gate and waits for user confirmation. Stage A authorizes no labels, features, models or portfolios. Protected files listed in the governance module are hashed before and after every run and must stay unchanged.

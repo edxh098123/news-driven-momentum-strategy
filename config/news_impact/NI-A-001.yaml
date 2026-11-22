@@ -1,0 +1,91 @@
+# News Impact Learning v1.1 — Stage A experiment card (written and committed before the run).
+exp_id: NI-A-001
+parent: null
+stage: A
+spec:
+  path: research/NEWS_IMPACT_ML_SPEC.md
+  version: v1.1
+  sha256: be554a95d20a6b9a8dd6bd691c42a5f97bc0388e94f98b61e43740a26f6d3215
+scope: >-
+  Data and event tables only (spec section 9 Stage A). No return labels, features, models,
+  parameter search or portfolios. Stop after the gate report and wait for confirmation.
+trials_in_run: 0
+
+sample:
+  events_start: '2015-01-01'          # warm-up 2015, train 2016-2019, OOS 2020-2025
+  events_end: '2025-12-31'
+  estimate_fpedats_start: '2014-07-01' # forecasts for quarters announced in early 2015
+  fundq_datadate_start: '2014-06-01'
+  crsp_factor_start: '2014-07-01'
+  employment_first_reference_month: '2014-12'  # first release inside 2015 (2015-01-09)
+  employment_last_reference_month: '2025-11'   # last release inside 2025 (2025-12-16)
+
+calendar:
+  clock_start: '2014-01-01'
+  clock_end: '2026-03-31'   # session arithmetic beyond late-December events only
+
+sources:   # each verified against information_schema at run time (schema_audit.csv)
+  universe: crsp_a_indexes.dsp500list_v2 (point-in-time S&P 500 membership)
+  links: data.news.mapping.target_universe_links (IBES ibcrsphist; SEC wciklink_gvkey + CCM LC/LU)
+  c1_actuals: ibes.actu_epsus (measure EPS, pdicity QTR)
+  c1_estimates: ibes.detu_epsus (measure EPS, fpi 6-9; currency field report_curr)
+  rdq: comp.fundq (INDL/STD/D/C) via crsp_a_ccm.ccmxpf_lnkhist (LC/LU, linkprim P/C)
+  c2_items: wrdssec_all.items8k + wrdssec_all.items8k_list
+  c3_audit: ibes.det_guidance
+  price_factors: crsp.dsf_v2 (dlyprc, dlycumfacpr, dlycumfacshr), in memory only
+  macro: data/metadata/macro_calendar.csv (Fed calendar + statement pages; BLS archive links verified by ALFRED PAYEMS vintages)
+
+rules:
+  unknown_announcement_time: null or exactly 00:00:00 anntims
+  timezone_assumption: IBES actual and guidance anntims interpreted as US/Eastern; checked against SEC 8-K Item 2.02 acceptance times
+  rdq_match_window_days: 15        # |fundq.datadate - ibes.pends| for the same gvkey
+  rdq_agreement_definition: XNYS session distance between anndats and rdq (non-session dates rolled forward) <= 1
+  consensus_max_age_days: 90
+  consensus_min_estimates: 1
+  consensus_definition: >-
+    For each (analyst, estimator) the latest forecast with fpedats = pends whose announce date AND
+    activation date are strictly before the actual's anndats and whose age <= 90 days; non-comparable
+    estimates are excluded (report_curr != actual currency; CRSP dlycumfacshr differs between estimate
+    date and anndats; pdf != event majority pdf; pdf tie -> missing). Consensus = median.
+  sue_definition: >-
+    data.news.features.numerical_surprise(actual, consensus) / |CRSP dlyprc at session day0-5|; missing if
+    actual currency != USD, price missing, or dlycumfacpr differs between the price date and anndats.
+  actual_share_basis_assumption: I/B/E/S actual table has no pdf field; actual assumed on the majority estimate basis (I/B/E/S convention)
+  sue_pit_availability: existing I/B/E/S activation-date policy (next XNYS open after actdats) must be <= tau close (day0+1)
+  items_fixed: ['1.01', '1.02', '1.03', '2.01', '2.02', '2.05', '2.06', '3.01', '4.01', '4.02', '5.02', '7.01', '8.01']
+  item_parse_success: nitem matches d.dd and appears in items8k_list
+  c2_forms: 8-K only define events; 8-K/A counted in the audit only
+  c2_day0: >-
+    acceptance-clock session via MarketClock (pre-market/intraday -> same session, at/after close -> next);
+    then day0 = max(that session, session before the existing sec_availability conservative bound), so the
+    conservative bound is always <= tau. Filings without acceptance date/time are excluded from events.
+  cluster: >-
+    one corporate event per (PERMNO, day0). event_kind = earnings if it contains C1, an 8-K Item 2.02 or C3;
+    otherwise 8k_other with the union of fixed-list items. No cross-day merge.
+  c3_reliability:  # pre-registered; C3 enters v1 only if all three hold
+    modal_anntims_max_share: 0.50
+    activation_lag_le1_min_share: 0.90
+    unmodified_min_share: 0.90     # share with mod_date <= actdats + 1 day
+  macro_v1: scheduled, not cancelled, verified rows only; unscheduled / notation votes counted separately
+  macro_day0: release timestamp aligned by MarketClock (Good Friday employment releases move to the next session)
+
+gates:
+  rdq_agreement_min: 0.90
+  sue_coverage_min: 0.70     # denominator: mapped C1 events with day0 in 2015-2025; numerator: sue computed AND available by tau
+  fomc: every scheduled non-cancelled meeting has exactly one statement whose page date equals the link date
+  employment: every reference month 2014-12..2025-11 present (BLS-declared non-publication allowed) and each release ALFRED-verified
+
+reuse:
+  event_diagnostics_run: result/news_event_diagnostics/run_20261116_event_study
+
+assumptions:
+  - 'C2 day0 uses the SEC acceptance clock, capped below by the existing conservative SEC bound so that bound <= tau (rule c2_day0).'
+  - 'One corporate event per PERMNO and day0; non-2.02 items filed on an earnings day are attributes of the earnings event, not separate events.'
+  - 'I/B/E/S anntims are treated as US/Eastern; the SEC Item 2.02 acceptance cross-check is reported as evidence.'
+  - 'The I/B/E/S actual has no primary/diluted flag; it is assumed to follow the majority estimate basis.'
+  - 'Non-comparable estimates are dropped from the consensus rather than voiding the event; an event with no comparable estimate is missing.'
+  - 'sue_eps counts toward the gate only if the I/B/E/S actual is available by tau under the existing activation-date policy.'
+  - 'Other major macro releases (CPI, GDP) are not in the v1 calendar; overlap flags cover only FOMC and Employment Situation.'
+  - 'FOMC statement pages that print only "For immediate release" receive the spec default 14:00 ET, labeled in release_time_evidence.'
+  - 'The BLS archive page refused automated HTTP requests (403); its links were transcribed with a web-reader tool and every date is verified against ALFRED vintages.'
+  - 'Daily data cannot separate the FOMC statement from the press conference.'
