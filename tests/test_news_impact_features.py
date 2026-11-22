@@ -14,12 +14,12 @@ def idx_of(dates):
     return S.searchsorted(pd.to_datetime(dates))
 
 
-def make_panel(T=900, N=6, seed=0, start='2016-01-04'):
+def make_panel(T=900, N=6, seed=0, start='2016-01-04', alpha=0.0002):
     rng = np.random.default_rng(seed)
     i0 = S.searchsorted(T_(start))
     cal = S[i0:i0 + T]
     m = rng.normal(3e-4, 0.01, T)
-    r = 0.0002 + 1.1 * m[:, None] + rng.normal(0, 0.015, (T, N))
+    r = alpha + 1.1 * m[:, None] + rng.normal(0, 0.015, (T, N))
     vol = rng.uniform(1e6, 2e6, (T, N))
     cap = np.full((T, N), 1e10) * (1 + np.arange(N))[None, :]
     p = nf.DailyPanel(calendar=cal, permnos=np.arange(1, N + 1) * 10, r=r, valid=np.ones((T, N), bool), m=m,
@@ -155,7 +155,7 @@ class MaturityTests(unittest.TestCase):
 
 
 class PITPerturbationTests(unittest.TestCase):
-    def build(self, p, news, i0):
+    def build(self, p, news, i0, subtract_alpha=True):
         rng = np.random.default_rng(7)
         corp = []
         for k, (perm, rel) in enumerate([(10, 300), (10, 360), (20, 330), (10, 600), (30, 610), (40, 640)]):
@@ -168,11 +168,17 @@ class PITPerturbationTests(unittest.TestCase):
         shocks = pd.DataFrame(dict(event_id=['m1', 'm2'], event_code=['M1', 'M2'], policy_shock_2y=[0.1, np.nan],
                                    policy_shock_10y=[0.05, np.nan], nfp_shock_mkt=[np.nan, -0.04], nfp_surprise_data=np.nan))
         c1_hist = corp[['permno', 'anndats', 'actual_available_at', 'idx']]
-        return nf.assemble_panels(corp, macro, c1_hist, p, news, shocks, S, CLOCK.closes)
+        return nf.assemble_panels(corp, macro, c1_hist, p, news, shocks, S, CLOCK.closes, subtract_alpha=subtract_alpha)
 
     def test_features_ignore_post_tau_data(self):
+        self._perturb(subtract_alpha=True)
+
+    def test_features_ignore_post_tau_data_v13_residual(self):
+        self._perturb(subtract_alpha=False)
+
+    def _perturb(self, subtract_alpha):
         p, news, i0 = make_panel()
-        fp, lab, _ = self.build(p, news, i0)
+        fp, lab, _ = self.build(p, news, i0, subtract_alpha)
         target = fp.index[fp.event_id.eq('e3')][0]
         tau_row = fp.loc[target, 'idx'] - i0 + 1    # panel row of tau
         rng = np.random.default_rng(99)
@@ -186,7 +192,7 @@ class PITPerturbationTests(unittest.TestCase):
         for arr in ('n', 'n_ess', 's_ess', 'ss_ess'):
             getattr(nq, arr)[tau_row + 1:] = rng.integers(0, 50, getattr(nq, arr)[tau_row + 1:].shape)
         nf.NewsPanel.__post_init__(nq)
-        fq, lq, _ = self.build(q, nq, i0)
+        fq, lq, _ = self.build(q, nq, i0, subtract_alpha)
         cols = [c for c in fp.columns if c not in ('day0', 'tau_date', 'tau_close_utc', 'exec_date', 'actual_available_at', 'anndats')]
         a, b = fp.loc[target, cols], fq.loc[target, cols]
         for c in cols:
@@ -231,6 +237,65 @@ class PITPerturbationTests(unittest.TestCase):
         a, b, s = fp.loc[row, ['mm_alpha', 'beta', 'sigma_idio']]
         ar = sum(p.r[idx + k, c] - a - b * p.m[idx + k] for k in range(3, 8))
         self.assertAlmostEqual(lab.loc[row, 'y5'], ar / (s * np.sqrt(5)), places=10)
+
+
+
+class AlphaFreeResidualTests(unittest.TestCase):
+    """v1.3 V1/V2: labels and residual features use r - beta*m; no alpha term enters anywhere."""
+
+    def setUp(self):
+        self.p, self.news, self.i0 = make_panel(alpha=0.004)     # large intercept so an alpha term would be visible
+        self.t = PITPerturbationTests()
+        self.v13 = self.t.build(self.p, self.news, self.i0, subtract_alpha=False)
+        self.v12 = self.t.build(self.p, self.news, self.i0, subtract_alpha=True)
+
+    def test_labels_and_features_contain_no_alpha(self):
+        fp, lab, _ = self.v13
+        p, i0 = self.p, self.i0
+        self.assertTrue((fp.mm_alpha.dropna() > 0.002).all())          # the intercept is estimated and large
+        for r in fp[fp.sigma_idio.notna()].itertuples():
+            idx, c = r.idx - i0, p.lookup[r.permno]
+            res = lambda k: p.r[idx + k, c] - r.beta * p.m[idx + k]
+            self.assertAlmostEqual(r.ar01, res(0) + res(1), places=12)
+            self.assertAlmostEqual(r.ar_day0, res(0), places=12)
+            self.assertAlmostEqual(r.sar01, (res(0) + res(1)) / (r.sigma_idio * np.sqrt(2)), places=10)
+            self.assertAlmostEqual(r.runup, sum(res(k) for k in range(-10, 0)) / r.sigma_idio, places=10)
+            if r.event_code in ('M1', 'M2'):
+                self.assertAlmostEqual(r.macro_resp, res(0), places=12)
+            row = lab[lab.event_id.eq(r.event_id)].iloc[0]
+            for h in (5, 21):
+                if row[f'y{h}_status'] == 'complete':
+                    self.assertAlmostEqual(row[f'y{h}'], sum(res(k) for k in range(3, 3 + h)) / (r.sigma_idio * np.sqrt(h)), places=10)
+
+    def test_difference_to_v12_is_exactly_the_alpha_term(self):
+        (f3, l3, _), (f2, l2, _) = self.v13, self.v12
+        ok = l3.y5_status.eq('complete') & f3.sigma_idio.notna()
+        for h in (5, 21):
+            okh = l3[f'y{h}_status'].eq('complete') & f3.sigma_idio.notna()
+            np.testing.assert_allclose((l3[f'y{h}'] - l2[f'y{h}'])[okh], (f3.mm_alpha * h / (f3.sigma_idio * np.sqrt(h)))[okh], rtol=1e-9)
+        np.testing.assert_allclose((f3.ar01 - f2.ar01)[ok], 2 * f3.mm_alpha[ok], rtol=1e-9)
+        for col in ('y5_mkt_adj', 'y21_industry', 'y21_status'):
+            self.assertTrue(l3[col].equals(l2[col]), col)                 # sensitivity labels never contained alpha
+        for col in ('mom_12_1', 'sigma_idio', 'beta', 'x_cnt_abn_pre', 'prof_n'):
+            self.assertTrue(f3[col].equals(f2[col]), col)                 # non-residual features unchanged
+
+    def test_recompute_block_matches_full_assembly(self):
+        (f3, l3, _), (f2, l2, _) = self.v13, self.v12
+        c1 = f2[f2.event_kind.eq('earnings')]
+        c1_map = {k: np.sort(v.to_numpy() - self.i0) for k, v in c1.groupby('permno').idx}
+        for alpha_flag, (ft, lt) in ((True, (f2, l2)), (False, (f3, l3))):
+            fr, lr = nf.recompute_residual_block(f2, l2, self.p, self.i0, c1_map, subtract_alpha=alpha_flag)
+            for col in nf.RESIDUAL_FEATURES + nf.RESIDUAL_FEATURES_INVARIANT:
+                a, b = fr[col], ft[col].reset_index(drop=True)
+                if col == 'agree_state':
+                    self.assertEqual(a.fillna('NA').tolist(), b.fillna('NA').tolist())
+                else:
+                    np.testing.assert_allclose(a.astype(float), b.astype(float), rtol=0, atol=1e-12, err_msg=col)
+            for col in lr.columns.drop('event_id'):
+                if lr[col].dtype == object or lr[col].dtype == bool:
+                    self.assertEqual(lr[col].tolist(), lt[col].tolist(), col)
+                else:
+                    np.testing.assert_allclose(lr[col].astype(float), lt[col].astype(float), rtol=0, atol=1e-12, err_msg=col)
 
 
 if __name__ == '__main__':

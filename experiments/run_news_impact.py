@@ -348,12 +348,15 @@ def main():
                  git_dirty=git['dirty'], config_sha256=gov.sha256_file(card_path), stage=args.stage, variants=[],
                  sample=card.get('sample'), trials_in_run=int(card.get('trials_in_run', 0)),
                  cumulative_trials=gov.cumulative_trials(REGISTRY) + int(card.get('trials_in_run', 0)),
-                 results_seen_before_design=False, output=str(out.relative_to(ROOT)))
+                 results_seen_before_design=bool(card.get('results_seen_before_design', False)), output=str(out.relative_to(ROOT)))
     notes, status = {}, 'failed'
     results = counts = None
     try:
         if args.stage == 'A':
             results, counts = stage_a(card, out, notes)
+        elif args.stage == 'B' and card.get('mode') == 'residual_recompute':
+            from experiments.news_impact_stage_b import stage_b_recompute
+            results, counts = stage_b_recompute(card, out, notes)
         elif args.stage == 'B':
             from experiments.news_impact_stage_b import stage_b
             results, counts = stage_b(card, out, notes)
@@ -382,9 +385,9 @@ def main():
                 (out / 'error.txt').write_text(traceback.format_exc())
         elif results is not None and args.stage == 'B':
             try:
-                from experiments.news_impact_stage_b import write_report_b
+                from experiments.news_impact_stage_b import write_report_b, write_report_b2
                 (out / 'run_notes.json').write_text(json.dumps(notes, indent=1, default=str, ensure_ascii=False))
-                write_report_b(out, card, results, notes, integrity, git)
+                (write_report_b2 if card.get('mode') == 'residual_recompute' else write_report_b)(out, card, results, notes, integrity, git)
             except Exception:
                 status = 'failed_reporting'
                 (out / 'error.txt').write_text(traceback.format_exc())
@@ -405,6 +408,15 @@ def main():
                 maturity_violations=notes.get('maturity_violations'))
             decision = (('stage_C_complete_criteria_1_4_met_' + '_'.join(obj['eligible_models'])) if obj and obj['eligible_models'] else
                         'stage_C_complete_criteria_not_met_stop' if obj else f'run_{status}')
+        elif args.stage == 'B' and card.get('mode') == 'residual_recompute':
+            metrics = {} if results is None else dict(
+                stopped=results.get('stopped'), counts=counts, availability_violations=notes.get('availability_violations'),
+                reproduction_all_ok=all(v['ok'] for v in notes.get('reproduction_check', {}).values()) if notes.get('reproduction_check') else None,
+                invariant_all_ok=all(v['ok'] for v in notes.get('invariant_check', {}).values()) if notes.get('invariant_check') else None,
+                copied_identical=notes.get('copied_identical'),
+                rows_changed={k: v['rows_different'] for k, v in notes.get('changed_values', {}).items()})
+            decision = ('stage_B2_stopped_' + ('reproduction' if notes.get('reproduction_check') and not notes.get('invariant_check') else 'invariant')
+                        if results and results.get('stopped') else 'stage_B2_complete_stop_for_review' if results else f'run_{status}')
         elif args.stage == 'B':
             metrics = {} if results is None else dict(stopped=results.get('stopped'), counts=counts,
                                                        pre_b_audit=notes.get('pre_b_audit'),

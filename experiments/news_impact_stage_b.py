@@ -74,13 +74,19 @@ def read_market_inputs(card, access, reader):
     return dict(allm=allm, prices=prices, dl=dl, market=market, liq=liq)
 
 
-def build_panels(card, mkt, sessions, closes, excl):
-    """DailyPanel from the existing EventReturnContext and NewsPanel from the RavenPack archive."""
+def build_daily_panel(card, mkt, sessions):
+    """DailyPanel from the existing EventReturnContext (Method A returns, read only)."""
     calendar = sessions[sessions <= pd.Timestamp(card['sample']['crsp_end'])]
     ctx = EventReturnContext(mkt['prices'], mkt['dl'], mkt['allm'], calendar, mkt['market'])
     panel = nf.panel_from_context(ctx, mkt['liq'], mkt['allm'])
     rows = len(ctx.audit)
     del ctx
+    return panel, rows
+
+
+def build_panels(card, mkt, sessions, closes, excl):
+    """DailyPanel from the existing EventReturnContext and NewsPanel from the RavenPack archive."""
+    panel, rows = build_daily_panel(card, mkt, sessions)
     news, ninfo = nf.load_news(str(ROOT / card['x_vector']['archive_glob']), excl['excluded_categories'], panel, closes,
                                card['x_vector']['rp_coverage_end_utc'])
     return panel, news, ninfo, rows
@@ -320,4 +326,181 @@ def write_report_b(out, card, result, notes, integrity, git):
               '逐年缺失率见 `feature_missing_by_year.csv`；分布见 `feature_distribution.csv`；无条件标签分布见 `label_distribution_unconditional.csv`。', '']
     L += ['## 5. 受保护文件', '', f"运行前后核对 {integrity['files_checked']} 个文件；{'全部未变' if integrity['unchanged'] else '存在变化：' + json.dumps(integrity)}。", '',
           '## 6. 输出文件', ''] + [f'- `{p.name}`' for p in sorted(out.iterdir()) if p.is_file()]
+    (out / 'stage_b_report.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
+
+
+# ======================================================================= Stage B' (spec v1.3 V1/V2)
+def _compare(a, b, tol):
+    """Max abs difference and missingness agreement of two aligned columns (numeric or categorical)."""
+    a, b = pd.Series(a).reset_index(drop=True), pd.Series(b).reset_index(drop=True)
+    num = pd.api.types.is_numeric_dtype(a) and pd.api.types.is_numeric_dtype(b)
+    if not num:
+        x, y = a.astype(object).where(a.notna(), None), b.astype(object).where(b.notna(), None)
+        diff = int((x.astype(str) != y.astype(str)).sum())
+        return dict(kind='categorical', rows_different=diff, ok=diff == 0)
+    x, y = a.astype(float).to_numpy(), b.astype(float).to_numpy()
+    na_x, na_y = ~np.isfinite(x), ~np.isfinite(y)
+    both = ~na_x & ~na_y
+    mx = float(np.max(np.abs(x[both] - y[both]))) if both.any() else 0.0
+    return dict(kind='numeric', rows_with_value=int(both.sum()), missing_mismatch=int((na_x != na_y).sum()), max_abs_diff=mx,
+                ok=bool((na_x == na_y).all() and mx <= tol))
+
+
+def stage_b_recompute(card, out, notes):
+    """NI-B-002: recompute only the residual-dependent labels/features without alpha; copy the rest of the parent panel."""
+    import shutil
+    t0 = time.monotonic()
+    tol = float(card['reproduction_tolerance'])
+    run_p, p_hashes = verify_stage_a(card['inputs']['stage_b_exp_id'])
+    notes['parent_inputs'] = dict(run=str(run_p.relative_to(ROOT)), sha256=p_hashes)
+    dcard = yaml.safe_load((ROOT / card['inputs']['data_card']).read_text())
+    clock = MarketClock(dcard['calendar']['clock_start'], dcard['calendar']['clock_end'])
+    sessions = clock.sessions
+    fp = pd.read_parquet(run_p / 'feature_panel.parquet')
+    lab = pd.read_parquet(run_p / 'label_panel.parquet')
+    settings = json.loads((ROOT / 'config/settings.json').read_text())
+    access = DataAccess(settings['wrds_user'])
+    reader = src.CatalogReader(access)
+    try:
+        mkt = read_market_inputs(dcard, access, reader)
+        pd.DataFrame(access.query_stats).to_csv(out / 'query_timings.csv', index=False)
+    finally:
+        access.close()
+    panel, _ = build_daily_panel(dcard, mkt, sessions)
+    del mkt
+    off = int(sessions.searchsorted(panel.calendar[0]))
+    if not (fp.prow.to_numpy() == fp.idx.to_numpy() - off).all():
+        raise SystemExit('Rebuilt panel calendar does not match the parent panel rows')
+    earn = fp[fp.event_kind.eq('earnings')]
+    c1_map = {k: np.sort(v.to_numpy() - off) for k, v in earn.groupby('permno').idx}
+    c = panel.cols(fp.permno)
+
+    # 1. Reproduction of the parent (alpha subtracted) before anything new is computed.
+    mm = nf.market_model(panel, fp.prow.to_numpy().astype(int), c)
+    rep = {col: _compare(mm[col], fp[col], tol) for col in ('mm_alpha', 'beta', 'sigma_idio')}
+    f_old, l_old = nf.recompute_residual_block(fp, lab, panel, off, c1_map, subtract_alpha=True)
+    for col in nf.RESIDUAL_FEATURES + nf.RESIDUAL_FEATURES_INVARIANT:
+        rep[col] = _compare(f_old[col], fp[col], tol)
+    for col in l_old.columns.drop('event_id'):
+        rep['label:' + col] = _compare(l_old[col], lab[col], tol)
+    notes['reproduction_check'] = rep
+    failed = [k for k, v in rep.items() if not v['ok']]
+    if failed:
+        notes['stopped'] = f'parent panel not reproduced: {failed}'
+        (out / 'recompute_audit.json').write_text(json.dumps(dict(reproduction_check=rep, stopped=notes['stopped']), indent=1, default=str))
+        return dict(stopped=True), {}
+
+    # 2. V1/V2 recomputation without alpha.
+    f_new, l_new = nf.recompute_residual_block(fp, lab, panel, off, c1_map, subtract_alpha=False)
+    inv = {col: _compare(f_new[col], fp[col], tol) for col in nf.RESIDUAL_FEATURES_INVARIANT}
+    inv.update({'label:' + col: _compare(l_new[col], lab[col], tol) for col in card['recompute']['labels_check_equal_to_parent']})
+    notes['invariant_check'] = inv
+    bad = [k for k, v in inv.items() if not v['ok']]
+    if bad:
+        notes['stopped'] = f'columns expected to be unchanged differ: {bad}'
+        (out / 'recompute_audit.json').write_text(json.dumps(dict(reproduction_check=rep, invariant_check=inv,
+                                                                   stopped=notes['stopped']), indent=1, default=str))
+        return dict(stopped=True), {}
+    if list(card['recompute']['features']) != nf.RESIDUAL_FEATURES or list(card['recompute']['labels']) != nf.RESIDUAL_LABELS:
+        raise SystemExit('Card recompute scope differs from method/news_impact_features.py')
+    fp2, lab2 = fp.copy(), lab.copy()
+    changed = {}
+    for col in nf.RESIDUAL_FEATURES:
+        fp2[col] = f_new[col].to_numpy() if col != 'agree_state' else f_new[col].astype(object).to_numpy()
+        d = _compare(f_new[col], fp[col], 0.0)
+        changed[col] = dict(rows_with_value_new=int(pd.Series(f_new[col]).notna().sum()),
+                            rows_different=d.get('rows_different', None) if d['kind'] == 'categorical' else int(
+                                (pd.Series(f_new[col]).astype(float).fillna(np.inf) != fp[col].astype(float).fillna(np.inf)).sum()))
+    for col in nf.RESIDUAL_LABELS:
+        lab2[col] = l_new[col].to_numpy()
+        changed['label:' + col] = dict(rows_with_value_new=int(np.isfinite(l_new[col]).sum()),
+                                       rows_different=int((l_new[col].fillna(np.inf) != lab[col].fillna(np.inf)).sum()))
+    notes['changed_values'] = changed
+    copied = [c_ for c_ in fp.columns if c_ not in nf.RESIDUAL_FEATURES]
+    notes['copied_feature_columns'] = len(copied)
+    notes['copied_identical'] = bool(all(fp2[c_].equals(fp[c_]) for c_ in copied) and
+                                     all(lab2[c_].equals(lab[c_]) for c_ in lab.columns if c_ not in nf.RESIDUAL_LABELS))
+    fp2.to_parquet(out / 'feature_panel.parquet', index=False)
+    lab2.to_parquet(out / 'label_panel.parquet', index=False)
+    shutil.copyfile(run_p / 'macro_shocks.csv', out / 'macro_shocks.csv')
+    if gov.sha256_file(out / 'macro_shocks.csv') != gov.sha256_file(run_p / 'macro_shocks.csv'):
+        raise SystemExit('macro_shocks.csv copy differs')
+
+    # 3. Audits of the new columns only (no feature-label association, R7).
+    nf.availability_audit(fp2, clock.closes).to_csv(out / 'feature_availability_audit.csv', index=False)
+    av = pd.read_csv(out / 'feature_availability_audit.csv')
+    notes['availability_violations'] = int(av.violations.sum())
+    fp2['year'] = fp2.day0.dt.year
+    miss = []
+    for col in nf.RESIDUAL_FEATURES:
+        g = fp2.groupby(['class', 'year'])[col].apply(lambda s_: s_.isna().mean()).rename('missing_rate').reset_index()
+        g['feature'] = col
+        miss.append(g)
+    pd.concat(miss).pivot_table(index=['class', 'feature'], columns='year', values='missing_rate').to_csv(out / 'feature_missing_by_year.csv')
+    dist = []
+    for col in nf.RESIDUAL_FEATURES:
+        for cl, g in fp2.groupby('class'):
+            if col == 'agree_state':
+                vc = g[col].value_counts(dropna=False)
+                dist.append(dict(feature=col, **{'class': cl}, count=int(g[col].notna().sum()), levels=json.dumps({str(k): int(v) for k, v in vc.items()})))
+                continue
+            x = pd.to_numeric(g[col], errors='coerce').dropna()
+            q = x.quantile([.01, .05, .25, .5, .75, .95, .99]).to_dict() if len(x) else {}
+            dist.append(dict(feature=col, **{'class': cl}, count=int(len(x)), mean=x.mean() if len(x) else None,
+                             std=x.std() if len(x) else None, **{f'p{int(k * 100)}': v for k, v in q.items()}))
+    pd.DataFrame(dist).to_csv(out / 'feature_distribution.csv', index=False)
+    lab2['year'] = pd.to_datetime(lab2.day0).dt.year
+    cov = []
+    for h in nf.HORIZONS:
+        c_ = lab2.groupby(['class', f'y{h}_status']).size().rename('events').reset_index().rename(columns={f'y{h}_status': 'status'})
+        c_['horizon'] = h
+        cov.append(c_)
+    pd.concat(cov).pivot_table(index=['horizon', 'class'], columns='status', values='events', fill_value=0).to_csv(out / 'label_coverage_summary.csv')
+    ld = []
+    for h in nf.HORIZONS:
+        for col, frame in ((f'y{h}', lab2), (f'y{h}_industry', lab2), (f'y{h}_mkt_adj', lab2), (f'y{h}_v12_parent', lab)):
+            x = (frame[col] if not col.endswith('_v12_parent') else lab[f'y{h}']).dropna()
+            ld.append(dict(label=col, count=len(x), mean=x.mean(), std=x.std(), **{f'p{q}': x.quantile(q / 100) for q in (1, 5, 50, 95, 99)}))
+    pd.DataFrame(ld).to_csv(out / 'label_distribution_unconditional.csv', index=False)
+    audit = dict(scope=dict(features=nf.RESIDUAL_FEATURES, invariant_features=nf.RESIDUAL_FEATURES_INVARIANT, labels=nf.RESIDUAL_LABELS,
+                            copied_feature_columns=len(copied)), reproduction_check=rep, invariant_check=inv, changed_values=changed,
+                 copied_identical=notes['copied_identical'], panel=dict(sessions=int(panel.T), permnos=int(len(panel.permnos))))
+    (out / 'recompute_audit.json').write_text(json.dumps(audit, indent=1, default=str))
+    notes['counts'] = dict(feature_rows=len(fp2), label_rows=len(lab2), seconds=round(time.monotonic() - t0, 1))
+    return dict(stopped=False), notes['counts']
+
+
+def write_report_b2(out, card, result, notes, integrity, git):
+    L = [f"# News Impact v1.3 — 阶段 B' 报告（{card['exp_id']}）", '',
+         f"规格 `{card['spec']['path']}` v1.3（SHA-256 `{card['spec']['sha256'][:16]}…`）；Git commit `{git['commit'][:12]}`，工作区{'不干净（diff 已保存）' if git['dirty'] else '干净'}。"
+         f"父运行 {card['inputs']['stage_b_exp_id']}（`{notes.get('parent_inputs', {}).get('run')}`），产出哈希与登记表一致。",
+         '本阶段只按 V1/V2 重算标签与残差类特征，其余列从父运行原样复制；未计算任何特征与标签之间的关联（R7），未训练模型，未构建组合。'
+         '探索性运行，`results_seen_before_design=true`。', '']
+    rep = notes.get('reproduction_check', {})
+    L += ['## 1. 复现检查（减 α，必须与 NI-B-001 一致）', '', '| 列 | 有值行 | 缺失不一致 | 最大绝对差 | 通过 |', '|---|---|---|---|---|']
+    for k, v in rep.items():
+        L.append(f"| {k} | {v.get('rows_with_value', '')} | {v.get('missing_mismatch', v.get('rows_different', ''))} | {v.get('max_abs_diff', '')} | {'是' if v['ok'] else '否'} |")
+    if result.get('stopped'):
+        L += ['', f"**停止**：{notes.get('stopped')}"]
+    else:
+        inv = notes['invariant_check']
+        L += ['', f"复现检查：{len(rep)} 列全部通过（容差 {card['reproduction_tolerance']}）。", '',
+              '## 2. 不应改变的列（不减 α 重算后与父运行比较）', '',
+              '| 列 | 缺失不一致 | 最大绝对差 | 通过 |', '|---|---|---|---|']
+        for k, v in inv.items():
+            L.append(f"| {k} | {v.get('missing_mismatch', v.get('rows_different', ''))} | {v.get('max_abs_diff', '')} | {'是' if v['ok'] else '否'} |")
+        L += ['', '## 3. 重算范围与变化行数', '', '| 列 | 新值有值行 | 与父运行不同的行 |', '|---|---|---|']
+        for k, v in notes['changed_values'].items():
+            L.append(f"| {k} | {v['rows_with_value_new']} | {v['rows_different']} |")
+        L += ['', f"其余 {notes['copied_feature_columns']} 个特征面板列与全部其他标签列逐值复制，核对{'一致' if notes['copied_identical'] else '不一致'}。"
+              f"`macro_shocks.csv` 原样复制（SHA-256 相同）。", '',
+              f"特征 available_at 审计违规行数：{notes.get('availability_violations')}（`feature_availability_audit.csv`）。", '',
+              '## 4. 新列的缺失率（全期均值，按类别）', '']
+        miss = pd.read_csv(out / 'feature_missing_by_year.csv').set_index(['class', 'feature'])
+        L += [_md_table(miss.mean(axis=1).rename('mean_missing_rate_across_years').to_frame()), '',
+              '## 5. 标签覆盖与无条件分布', '', _md_table(pd.read_csv(out / 'label_coverage_summary.csv').set_index(['horizon', 'class']), floatfmt='{:.0f}'), '',
+              _md_table(pd.read_csv(out / 'label_distribution_unconditional.csv'), index=False), '',
+              '`y{h}_v12_parent` 为 NI-B-001 的减 α 标签，仅供对照分布；不作为任何分组依据。']
+    L += ['', '## 6. 受保护文件', '', f"运行前后核对 {integrity['files_checked']} 个文件；{'全部未变' if integrity['unchanged'] else '存在变化：' + json.dumps(integrity)}。", '',
+          '## 7. 输出文件', ''] + [f'- `{q.name}`' for q in sorted(out.iterdir()) if q.is_file()]
     (out / 'stage_b_report.md').write_text('\n'.join(L) + '\n', encoding='utf-8')

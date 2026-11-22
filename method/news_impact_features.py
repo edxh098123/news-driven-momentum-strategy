@@ -238,6 +238,26 @@ def window_ar(p, idx, c, a, b, alpha, beta):
     return np.where(ok & (bad == 0) & np.isfinite(alpha) & np.isfinite(beta), val, np.nan), ok
 
 
+def alpha_for_residual(alpha, subtract_alpha=True):
+    """v1.2 residual r - alpha - beta*m (subtract_alpha=True) or v1.3 V1/V2 residual r - beta*m (False).
+
+    The v1.3 residual keeps the same missingness: it exists only where the market model was estimable.
+    """
+    alpha = np.asarray(alpha, dtype=float)
+    return alpha if subtract_alpha else np.where(np.isfinite(alpha), 0.0, np.nan)
+
+
+def residual_features(p, idx, c, alpha, beta, sigma):
+    """All features built on the market-model residual (spec 3.2 / 3.3 inputs), for the alpha actually subtracted."""
+    ar01, _ = window_ar(p, idx, c, 0, 1, alpha, beta)
+    ar0, _ = window_ar(p, idx, c, 0, 0, alpha, beta)
+    run, _ = window_ar(p, idx, c, -10, -1, alpha, beta)
+    cont, _ = window_ar(p, idx, c, PROFILE_CONT[0], PROFILE_CONT[1], alpha, beta)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        return pd.DataFrame(dict(ar01=ar01, sar01=ar01 / (sigma * np.sqrt(2)), ar_day0=ar0, runup=run / sigma,
+                                 _cont21=cont / sigma))   # _cont21: profile input only, never a feature of its own event
+
+
 def window_hpr(p, idx, c, a, b):
     lo, hi = idx + a, idx + b
     bad, ok = p.wsum(p.P_sinv, lo, hi, c)
@@ -578,7 +598,7 @@ def training_mask(exec_idx, train_end_idx, horizon=TRAIN_HORIZON, embargo=EMBARG
 
 
 # ======================================================================= assembly
-def event_features(ev, p, news, size_q, macro_tbl):
+def event_features(ev, p, news, size_q, macro_tbl, subtract_alpha=True):
     """Features for any event rows with columns permno, idx, profile_group, class (plus optional fields)."""
     idx = ev.prow.to_numpy().astype(int)      # panel row of day0
     c = p.cols(ev.permno)
@@ -586,18 +606,10 @@ def event_features(ev, p, news, size_q, macro_tbl):
     mm = market_model(p, idx, c)
     mm.index = ev.index
     f = f.join(mm)
-    a, b = mm.mm_alpha.to_numpy(), mm.beta.to_numpy()
-    sig = mm.sigma_idio.to_numpy()
-    ar01, _ = window_ar(p, idx, c, 0, 1, a, b)
-    ar0, _ = window_ar(p, idx, c, 0, 0, a, b)
-    run, _ = window_ar(p, idx, c, -10, -1, a, b)
-    cont, _ = window_ar(p, idx, c, PROFILE_CONT[0], PROFILE_CONT[1], a, b)
-    with np.errstate(divide='ignore', invalid='ignore'):
-        f['ar01'] = ar01
-        f['sar01'] = ar01 / (sig * np.sqrt(2))
-        f['ar_day0'] = ar0
-        f['runup'] = run / sig
-        f['_cont21'] = cont / sig      # profile input only (matured use); never a feature of its own event
+    a = alpha_for_residual(mm.mm_alpha.to_numpy(), subtract_alpha)
+    rf = residual_features(p, idx, c, a, mm.beta.to_numpy(), mm.sigma_idio.to_numpy())
+    for col in ('ar01', 'sar01', 'ar_day0', 'runup', '_cont21'):
+        f[col] = rf[col].to_numpy()
     f['mkt_day_ret'] = np.where(idx < p.T, p.m[np.clip(idx, 0, p.T - 1)], np.nan)
     for name, (lo, hi) in (('mom_1m', (-21, -1)), ('mom_3m', (-63, -1)), ('mom_6m', (-126, -1)), ('mom_12_1', (-252, -22))):
         f[name] = window_hpr(p, idx, c, lo, hi)
@@ -673,7 +685,32 @@ def _days_since_previous(keys, idx):
     return out
 
 
-def assemble_panels(corp, macro, c1_hist, p, news, shocks, sessions, closes, revenue=None):
+def macro_exposure_columns(fp):
+    """In place: matured, shrunk macro exposures and the exposure-based surprise for macro x stock rows."""
+    mrow = fp['class'].eq('macro')
+    mr = fp.loc[mrow, ['permno', 'idx', 'event_code', 'sic2', 'size_tercile', 'macro_resp']].copy()
+    mr['shock'] = np.where(mr.event_code.eq('M1'), fp.loc[mrow, 'policy_shock_2y'], fp.loc[mrow, 'nfp_shock_mkt'])
+    if len(mr):
+        betas = macro_betas(mr)
+        fp.loc[mrow, 'macro_beta'] = betas.macro_beta.to_numpy()
+        fp.loc[mrow, 'macro_beta_n'] = betas.macro_beta_n.to_numpy()
+        fp.loc[mrow, 'macro_beta_group_n'] = betas.macro_beta_group_n.to_numpy()
+        fp['beta_policy'] = np.where(fp.event_code.eq('M1'), fp.macro_beta, np.nan)
+        fp['beta_nfp'] = np.where(fp.event_code.eq('M2'), fp.macro_beta, np.nan)
+        fp['macro_resp_surprise'] = np.where(mrow, fp.macro_resp - fp.macro_beta * mr.reindex(fp.index).shock, np.nan)
+    return fp
+
+
+def agree_state_column(fp):
+    """sign(SUE) x sign(SAR) state for C1 earnings rows with both signs nonzero (spec 3.2)."""
+    is_c1 = fp.event_kind.eq('earnings').to_numpy()
+    s1, s3 = np.sign(fp.sue_eps_pit.to_numpy(float)), np.sign(fp.sar01.to_numpy(float))
+    ok = is_c1 & (s1 != 0) & (s3 != 0) & np.isfinite(s1) & np.isfinite(s3)
+    txt = np.where(s1 > 0, 'sue_pos', 'sue_neg').astype(object) + np.where(s3 > 0, '_sar_pos', '_sar_neg').astype(object)
+    return np.where(ok, txt, None)
+
+
+def assemble_panels(corp, macro, c1_hist, p, news, shocks, sessions, closes, revenue=None, subtract_alpha=True):
     """Build (feature_panel, label_panel, extras) from revised corporate events and macro events.
 
     corp: revised corporate events with idx and (for C1) sue_eps, actual_available_at, consensus_std,
@@ -716,7 +753,7 @@ def assemble_panels(corp, macro, c1_hist, p, news, shocks, sessions, closes, rev
     ev['exec_idx'] = ev.idx + 2
     ev['prow'] = ev.idx - off
     size_q = size_terciles(p)
-    f = event_features(ev, p, news, size_q, shocks)
+    f = event_features(ev, p, news, size_q, shocks, subtract_alpha=subtract_alpha)
     fp = pd.concat([ev.reset_index(drop=True), f.reset_index(drop=True)], axis=1)
     # Macro shocks, macro responses and same-day overlap flags.
     sh = shocks.set_index('event_id')
@@ -734,17 +771,7 @@ def assemble_panels(corp, macro, c1_hist, p, news, shocks, sessions, closes, rev
         fp[f'recent_{"policy_shock_2y" if code == "M1" else "nfp_shock_mkt"}'] = np.where(fp['class'].eq('corporate'), val, np.nan)
         fp[f'has_recent_{name}'] = np.where(fp['class'].eq('corporate'), has.astype(float), np.nan)
     # Macro exposures (only matured past macro events), shrunk toward group slopes.
-    mrow = fp['class'].eq('macro')
-    mr = fp.loc[mrow, ['permno', 'idx', 'event_code', 'sic2', 'size_tercile', 'macro_resp']].copy()
-    mr['shock'] = np.where(mr.event_code.eq('M1'), fp.loc[mrow, 'policy_shock_2y'], fp.loc[mrow, 'nfp_shock_mkt'])
-    if len(mr):
-        betas = macro_betas(mr)
-        fp.loc[mrow, 'macro_beta'] = betas.macro_beta.to_numpy()
-        fp.loc[mrow, 'macro_beta_n'] = betas.macro_beta_n.to_numpy()
-        fp.loc[mrow, 'macro_beta_group_n'] = betas.macro_beta_group_n.to_numpy()
-        fp['beta_policy'] = np.where(fp.event_code.eq('M1'), fp.macro_beta, np.nan)
-        fp['beta_nfp'] = np.where(fp.event_code.eq('M2'), fp.macro_beta, np.nan)
-        fp['macro_resp_surprise'] = np.where(mrow, fp.macro_resp - fp.macro_beta * mr.reindex(fp.index).shock, np.nan)
+    fp = macro_exposure_columns(fp)
     # Fundamentals (earnings events with C1 only).
     is_c1 = fp.event_kind.eq('earnings')
     if 'actual_available_at' in fp:
@@ -764,9 +791,7 @@ def assemble_panels(corp, macro, c1_hist, p, news, shocks, sessions, closes, rev
             fp['sue_rev'] = np.nan
         s1, s2 = np.sign(fp.sue_eps_pit), np.sign(fp.sue_rev)
         fp['surprise_agree'] = np.where((s1 != 0) & (s2 != 0) & s1.notna() & s2.notna(), (s1 == s2).astype(float), np.nan)
-        s3 = np.sign(fp.sar01)
-        fp['agree_state'] = np.where(is_c1 & (s1 != 0) & (s3 != 0) & s1.notna() & s3.notna(),
-                                     np.where(s1 > 0, 'sue_pos', 'sue_neg') + pd.Series(np.where(s3 > 0, '_sar_pos', '_sar_neg')), None)
+        fp['agree_state'] = agree_state_column(fp)
         fp['guide_rev'] = np.nan   # C3 excluded in v1.x (R3)
     for item in ITEMS_FIXED:
         fp['item_' + item.replace('.', '_')] = fp.get('items_fixed', pd.Series('', index=fp.index)).fillna('').str.split(';').map(
@@ -780,7 +805,8 @@ def assemble_panels(corp, macro, c1_hist, p, news, shocks, sessions, closes, rev
     fp['days_to_next_expected_earnings'] = days_to_next_expected_earnings(fp, c1_hist, sessions)
     pr = profiles(fp.rename(columns={'_cont21': 'cont21'}), size_q)
     fp = pd.concat([fp, pr], axis=1)
-    lab = labels(p, fp.prow.to_numpy(), p.cols(fp.permno), fp.mm_alpha.to_numpy(), fp.beta.to_numpy(), fp.sigma_idio.to_numpy(),
+    lab = labels(p, fp.prow.to_numpy(), p.cols(fp.permno), alpha_for_residual(fp.mm_alpha.to_numpy(), subtract_alpha),
+                 fp.beta.to_numpy(), fp.sigma_idio.to_numpy(),
                  {k: np.sort(v.to_numpy() - off) for k, v in c1_hist.groupby('permno').idx}, fp.permno.to_numpy())
     lab.insert(0, 'event_id', fp.event_id.to_numpy())
     for h in HORIZONS:
@@ -798,6 +824,43 @@ def assemble_panels(corp, macro, c1_hist, p, news, shocks, sessions, closes, rev
     lab['model_eligible'] = fp.model_eligible.to_numpy()
     fp = fp.drop(columns=['_cont21'])
     return fp, lab, dict(size_terciles=size_q)
+
+
+RESIDUAL_FEATURES = ['ar01', 'sar01', 'ar_day0', 'runup', 'agree_state', 'macro_resp', 'macro_beta', 'beta_policy', 'beta_nfp',
+                     'macro_resp_surprise', 'prof_abs_sar', 'prof_cont21', 'prof_rev_freq']
+RESIDUAL_FEATURES_INVARIANT = ['prof_n', 'prof_group_n', 'prof_last_source_idx', 'macro_beta_n', 'macro_beta_group_n']
+RESIDUAL_LABELS = [f'y{h}' for h in HORIZONS] + [f'cont{h}' for h in HORIZONS]
+
+
+def recompute_residual_block(fp, lab, p, off, c1_idx_by_permno, subtract_alpha):
+    """Recompute only the residual-dependent columns of a Stage B panel (v1.3 V1/V2); everything else is copied.
+
+    Uses the same functions as assemble_panels, so subtract_alpha=True must reproduce the stored v1.2 panel.
+    c1_idx_by_permno holds panel-row indices of C1 day0s. Returns (feature frame, label frame) aligned to fp rows.
+    """
+    f = fp.copy()
+    if not (lab.event_id.to_numpy() == f.event_id.to_numpy()).all():
+        raise ValueError('feature and label panels are not row-aligned')
+    idx, c = f.prow.to_numpy().astype(int), p.cols(f.permno)
+    a = alpha_for_residual(f.mm_alpha.to_numpy(), subtract_alpha)
+    rf = residual_features(p, idx, c, a, f.beta.to_numpy(), f.sigma_idio.to_numpy())
+    for col in ('ar01', 'sar01', 'ar_day0', 'runup'):
+        f[col] = rf[col].to_numpy()
+    f['macro_resp'] = np.where(f['class'].eq('macro'), f.ar_day0, np.nan)
+    f = macro_exposure_columns(f)
+    f['agree_state'] = agree_state_column(f)
+    pr = profiles(f.assign(cont21=rf._cont21.to_numpy()), size_terciles(p))
+    for col in pr.columns:
+        f[col] = pr[col].to_numpy()
+    new = labels(p, idx, c, a, f.beta.to_numpy(), f.sigma_idio.to_numpy(), c1_idx_by_permno, f.permno.to_numpy())
+    L = pd.DataFrame({'event_id': f.event_id.to_numpy()})
+    with np.errstate(invalid='ignore'):
+        for h in HORIZONS:
+            L[f'y{h}'] = new[f'y{h}'].to_numpy()
+            L[f'cont{h}'] = np.sign(f.sar01.to_numpy()) * L[f'y{h}'].to_numpy()
+            for col in (f'y{h}_mkt_adj', f'y{h}_industry', f'y{h}_status', f'earnings_in_label_window_{h}'):
+                L[col] = new[col].to_numpy()
+    return f[['event_id'] + RESIDUAL_FEATURES + RESIDUAL_FEATURES_INVARIANT].reset_index(drop=True), L
 
 
 # ======================================================================= adapters from existing infrastructure
