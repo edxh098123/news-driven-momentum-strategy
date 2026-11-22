@@ -1,0 +1,52 @@
+{
+ "C1": {
+  "events_2016_2025": 20080,
+  "by_timing": {
+   "BMO": 11744,
+   "AMC": 8190,
+   "intraday": 85,
+   "non_trading_day": 61
+  },
+  "analyzed_timing": 19934,
+  "excluded_day0_conflict": 23,
+  "no_entry_rule": 0,
+  "excluded_not_member_on_day0": 1,
+  "excluded_entry_beyond_crsp": 0,
+  "excluded_announcement_not_before_entry_open": 12,
+  "ibes_activation_after_entry_open": 12009,
+  "entry_rows": 19898,
+  "beta_missing": 1018,
+  "open_split_excluded": 1,
+  "split_flagged": 2,
+  "spy_split_unavailable": 0,
+  "D1_available": 18939,
+  "D2_available": 18879,
+  "C1_h1_available": 18879,
+  "C21_available": 18827,
+  "S6_right_censored": 33
+ },
+ "8K": {
+  "events_2016_2025": 37445,
+  "by_timing": {
+   "AMC": 23292,
+   "BMO": 9691,
+   "intraday": 4212,
+   "non_trading_day": 250
+  },
+  "sec_acceptance_timed": 37445,
+  "no_entry_rule": 0,
+  "excluded_not_member_on_day0": 20,
+  "excluded_entry_beyond_crsp": 0,
+  "excluded_announcement_not_before_entry_open": 0,
+  "entry_rows": 37425,
+  "beta_missing": 2223,
+  "open_split_excluded": 49,
+  "split_flagged": 71,
+  "spy_split_unavailable": 0,
+  "D1_available": null,
+  "D2_available": 35171,
+  "C1_h1_available": 35160,
+  "C21_available": 34810,
+  "S6_right_censored": 279
+ }
+}
