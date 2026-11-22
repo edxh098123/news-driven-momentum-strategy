@@ -30,7 +30,12 @@ prices:
   fields: {PRC: dlyprc, OPENPRC: dlyopen, high: dlyhigh, low: dlylow, RET: dlyret, CFACPR: dlycumfacpr, daily_factor: dlyfacprc, price_flag: dlyprcflg}
   intraday: dlyprc / dlyopen - 1
   overnight: (1 + dlyret) / (1 + intraday) - 1
-  exclude: [open missing or <= 0, close missing or <= 0, dlyprcflg != TR, open outside [low, high], dlyret not an observed single-session return (EventReturnContext valid)]
+  exclude:
+    - 'open missing or <= 0'
+    - 'close missing or <= 0'
+    - 'dlyprcflg != TR'
+    - 'open outside [low, high]'
+    - 'dlyret not an observed single-session return (EventReturnContext valid)'
   split_flag: dlyfacprc != 1 or dlycumfacpr differs from the previous session (flagged and counted, not excluded)
   market: {name: SPY, permno: 84398, close_to_close: dlyret, split: same rules as stocks}
 
@@ -53,7 +58,13 @@ pricing_ratio: '|S2| / (|S2| + |S3 + S4 + S5|), zero denominators excluded; quan
 cost_benchmark: {round_trip: 0.0020, by_dollar_volume_tercile: C(h) reported per tercile against the same 20bps}
 strata:
   grouping: within the calendar year of day0, cross-section of the analyzed events
-  list: [timing, size_tercile (log_size_lag), dollar_volume_tercile (dollar_volume_median60), abs_sue_quintile, abs_gap_quintile, subperiod 2016-2019 / 2020-2021 / 2022-2025]
+  list:
+    - 'timing (BMO / AMC)'
+    - 'size_tercile (log_size_lag)'
+    - 'dollar_volume_tercile (dollar_volume_median60)'
+    - 'abs_sue_quintile'
+    - 'abs_gap_quintile'
+    - 'subperiod 2016-2019 / 2020-2021 / 2022-2025'
 inference:
   cluster: entry session
   interval: mean +- 1.96 x cluster-robust SE
