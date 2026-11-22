@@ -320,7 +320,7 @@ def write_report(out, card, results, counts, integrity, git):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage', choices=['A', 'B'])
+    parser.add_argument('--stage', choices=['A', 'B', 'C'])
     parser.add_argument('--card')
     parser.add_argument('--build-macro-calendar', action='store_true')
     args = parser.parse_args()
@@ -328,8 +328,8 @@ def main():
     if args.build_macro_calendar:
         build_macro_calendar()
         return
-    if args.stage not in ('A', 'B') or not args.card:
-        parser.error('Use --stage A or --stage B with --card (stages C-D await confirmation).')
+    if args.stage not in ('A', 'B', 'C') or not args.card:
+        parser.error('Use --stage A, B or C with --card (Stage D awaits the promotion criteria or explicit approval).')
     card_path = ROOT / args.card
     card = yaml.safe_load(card_path.read_text())
     if gov.sha256_file(ROOT / card['spec']['path']) != card['spec']['sha256']:
@@ -346,16 +346,20 @@ def main():
     (out / 'protected_before.json').write_text(json.dumps(before, indent=1))
     entry = dict(exp_id=card['exp_id'], parent=card.get('parent'), timestamp=stamp, git_commit=git['commit'],
                  git_dirty=git['dirty'], config_sha256=gov.sha256_file(card_path), stage=args.stage, variants=[],
-                 sample=card['sample'], trials_in_run=0, cumulative_trials=gov.cumulative_trials(REGISTRY),
+                 sample=card.get('sample'), trials_in_run=int(card.get('trials_in_run', 0)),
+                 cumulative_trials=gov.cumulative_trials(REGISTRY) + int(card.get('trials_in_run', 0)),
                  results_seen_before_design=False, output=str(out.relative_to(ROOT)))
     notes, status = {}, 'failed'
     results = counts = None
     try:
         if args.stage == 'A':
             results, counts = stage_a(card, out, notes)
-        else:
+        elif args.stage == 'B':
             from experiments.news_impact_stage_b import stage_b
             results, counts = stage_b(card, out, notes)
+        else:
+            from experiments.news_impact_stage_c import stage_c
+            results, counts = stage_c(card, out, notes)
         status = 'completed'
     except KeyboardInterrupt:
         status = 'interrupted'
@@ -368,7 +372,15 @@ def main():
         integrity = gov.compare_hashes(before, after)
         (out / 'protected_after.json').write_text(json.dumps(after, indent=1))
         (out / 'protected_integrity.json').write_text(json.dumps(integrity, indent=1))
-        if results is not None and args.stage == 'B':
+        if results is not None and args.stage == 'C':
+            try:
+                from experiments.news_impact_stage_c import write_report_c
+                (out / 'run_notes.json').write_text(json.dumps(notes, indent=1, default=str, ensure_ascii=False))
+                write_report_c(out, card, results, notes, integrity, git)
+            except Exception:
+                status = 'failed_reporting'
+                (out / 'error.txt').write_text(traceback.format_exc())
+        elif results is not None and args.stage == 'B':
             try:
                 from experiments.news_impact_stage_b import write_report_b
                 (out / 'run_notes.json').write_text(json.dumps(notes, indent=1, default=str, ensure_ascii=False))
@@ -384,7 +396,16 @@ def main():
             except Exception:
                 status = 'failed_reporting'
                 (out / 'error.txt').write_text(traceback.format_exc())
-        if args.stage == 'B':
+        if args.stage == 'C':
+            obj = results['objective'] if results else None
+            metrics = {} if obj is None else dict(
+                primary_ic_h21={m: obj['promotion'][m]['primary_ic']['mean'] for m in obj['promotion']},
+                criteria_1_to_4={m: obj['promotion'][m]['criteria'] for m in obj['promotion']},
+                significant_bh=obj['primary_family_significant_bh'], significant_by=obj['primary_family_significant_by'],
+                maturity_violations=notes.get('maturity_violations'))
+            decision = (('stage_C_complete_criteria_1_4_met_' + '_'.join(obj['eligible_models'])) if obj and obj['eligible_models'] else
+                        'stage_C_complete_criteria_not_met_stop' if obj else f'run_{status}')
+        elif args.stage == 'B':
             metrics = {} if results is None else dict(stopped=results.get('stopped'), counts=counts,
                                                        pre_b_audit=notes.get('pre_b_audit'),
                                                        availability_violations=notes.get('availability_violations'))
@@ -398,8 +419,9 @@ def main():
                         'stage_A_gate_failed_stop' if results else f'run_{status}')
         gov.append_registry(REGISTRY, {**entry, 'status': status, 'metrics': metrics, 'decision': decision,
                                        'protected_unchanged': integrity['unchanged']})
-    summary = dict(output=str(out), stopped=results.get('stopped')) if args.stage == 'B' else dict(
-        output=str(out), all_gates_passed=results['all_gates_passed'])
+    summary = (dict(output=str(out), stopped=results.get('stopped')) if args.stage == 'B' else
+               dict(output=str(out), eligible=results['objective']['eligible_models']) if args.stage == 'C' else
+               dict(output=str(out), all_gates_passed=results['all_gates_passed']))
     print(json.dumps(summary, indent=1, default=str))
 
 if __name__ == '__main__':

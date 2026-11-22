@@ -1,0 +1,56 @@
+# News Impact Learning v1.2 — Stage C experiment card (written and committed before the run).
+exp_id: NI-C-001
+parent: NI-B-001
+stage: C
+spec:
+  path: research/NEWS_IMPACT_ML_SPEC.md
+  version: v1.2
+  sha256: d81f2e7bef9a8e73f077e6e572ef94515fcd2051e61dd6e060aa08d372db8cb6
+scope: >-
+  Walk-forward fits of the fixed model family (spec section 5) and the pre-registered evaluation (section 6 with R6).
+  No portfolio (Stage D). Stop after the report.
+trials_in_run: 21          # 7 models x 3 horizons; negative controls are controls, not trials
+
+inputs:
+  stage_b_exp_id: NI-B-001   # feature/label panels verified against the registry artifact manifest
+  stage_b_card: config/news_impact/NI-B-001.yaml   # data settings reused for the pseudo-event panel
+
+prespecified_tests: config/news_impact/NI-C-001_prespecified_tests.json
+prespecified_tests_sha256: 00baaaaa7c2b4d66ad865df3b08103eb65683f27808cb9e98215dd234d9f3f5e
+
+calendar:
+  clock_start: '2013-11-01'
+  clock_end: '2026-06-30'
+
+decisions_carried_from_stage_b_review:   # user replied "继续" to the six questions; the registered NI-B-001 defaults are kept
+  dual_class_8k: excluded (no security chosen arbitrarily); 2.2% of member 8-K events
+  market_model_intercept: kept (OLS alpha + beta); y_h_industry and y_h_mkt_adj remain sensitivity labels
+  sue_rev_scaling: SAL surprise / market cap at day0-5
+  macro_inference: monthly pooled IC over macro x stock rows; block bootstrap over months (dates are the independent unit)
+  earnings_202_only_profile_group: other (spec 3.3 literal)
+  lightgbm: installed lightgbm 4.7.0; requirements.txt updated
+
+walk_forward:
+  train_start: '2016-01-01'
+  oos_years: [2020, 2021, 2022, 2023, 2024, 2025]
+  retrain: expanding window at January 1 of each OOS year
+  maturity: exec_idx + 63 + 5 <= index of the first session of the OOS year, for every horizon (spec section 2)
+  samples: {C-R0: corporate, C-R1: earnings (SUE features exist only there), C-L: corporate, C-G: corporate, C-GX: corporate, C-GXP: corporate, M-L: macro x stock rows}
+  labels: y5, y21, y63 (market-model residual, Stage B); rows with incomplete labels are never trained or evaluated
+
+models:
+  feature_sets: method/news_impact_models.py (BASE, X, PROFILE, SUE, ML_STATE); x_macro_overlap and the recent FOMC/NFP shocks are corporate state features per spec section 5
+  linear: training-window 1/99 winsorization, standardization, mean imputation with missing indicators, one-hot sic2/agree_state (Ridge only)
+  ridge_alpha_grid: [0.1, 1, 10, 100, 1000, 10000]
+  ridge_cv: 4 expanding time-series folds inside the training window, validation embargoed (exec + 63 + 5 <= fold start); minimum MSE
+  lightgbm: {num_leaves: 15, learning_rate: 0.03, min_data_in_leaf: 200, feature_fraction: 0.8, bagging_fraction: 0.8, bagging_freq: 1, seed: 417, objective: regression, deterministic: true}
+  lightgbm_trees: early stopping (100 rounds, max 3000) on the last 20% of the training window's time span, fit rows embargoed before it; then refit on the full window with that tree count
+  lightgbm_categorical: sic2, agree_state (training-window codes; unseen levels missing)
+  m_l: OLS on is_M1, code-specific shock, code-specific exposure (beta_policy / beta_nfp), exposure x shock, plus pre-event state
+
+negative_controls:
+  pseudo_models: [C-R0, C-L, C-G, C-GX, C-GXP]
+  pseudo_rule: one session per real corporate event, same PERMNO and calendar quarter, no corporate event of the stock within +-5 sessions, not an FOMC/NFP day0, seed 417
+  shuffle_permutations: 200
+
+outputs: oos_predictions, models/ (per model x horizon x year), feature_importance, training_window_audit, statistical_tests (BH/BY), monthly_ic, strata_ic, evaluation_results, m_l_coefficients, objective_conclusions.json, stage_c_report.md

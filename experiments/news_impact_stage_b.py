@@ -53,6 +53,39 @@ def pct(x):
     return None if x is None or (isinstance(x, float) and np.isnan(x)) else round(float(x), 6)
 
 
+def read_market_inputs(card, access, reader):
+    """CRSP prices (Method A label fields), delistings, S&P 500 TR and liquidity; in memory only."""
+    data_start, data_end = card['calendar']['clock_start'], card['sample']['crsp_end']
+    allm = access.membership(data_start, card['sample']['events_end'])
+    allm['mbrstartdt'] = pd.to_datetime(allm.mbrstartdt)
+    allm['mbrenddt'] = pd.to_datetime(allm.mbrenddt)
+    permnos = [int(p) for p in sorted(allm.permno.astype(int).unique())]
+    parts = []
+    for y in range(pd.Timestamp(data_start).year, pd.Timestamp(data_end).year + 1):
+        lo = max(pd.Timestamp(data_start), pd.Timestamp(f'{y}-01-01'))
+        hi = min(pd.Timestamp(data_end), pd.Timestamp(f'{y}-12-31'))
+        parts.append(read_label_prices(access, lo, hi, permnos))
+    prices = pd.concat(parts, ignore_index=True)
+    dl = access.delistings(data_start, data_end, permnos)
+    b = access.benchmark(str((pd.Timestamp(data_start) - pd.Timedelta(days=10)).date()), data_end)
+    b['datadate'] = pd.to_datetime(b.datadate)
+    market = b.set_index('datadate').prccddiv.astype(float).pct_change(fill_method=None)
+    liq = src.crsp_liquidity(reader, permnos, data_start, data_end)
+    return dict(allm=allm, prices=prices, dl=dl, market=market, liq=liq)
+
+
+def build_panels(card, mkt, sessions, closes, excl):
+    """DailyPanel from the existing EventReturnContext and NewsPanel from the RavenPack archive."""
+    calendar = sessions[sessions <= pd.Timestamp(card['sample']['crsp_end'])]
+    ctx = EventReturnContext(mkt['prices'], mkt['dl'], mkt['allm'], calendar, mkt['market'])
+    panel = nf.panel_from_context(ctx, mkt['liq'], mkt['allm'])
+    rows = len(ctx.audit)
+    del ctx
+    news, ninfo = nf.load_news(str(ROOT / card['x_vector']['archive_glob']), excl['excluded_categories'], panel, closes,
+                               card['x_vector']['rp_coverage_end_utc'])
+    return panel, news, ninfo, rows
+
+
 def pre_b_audits(card, access, reader, out, master, filings):
     w = card['sample']
     start, end = w['events_start'], w['events_end']
@@ -106,22 +139,9 @@ def stage_b(card, out, notes):
             notes['stopped'] = 'member link failures exceed the registered threshold; Stage B not executed'
             return dict(stopped=True, audit=audit), {}
         data_start, data_end = card['calendar']['clock_start'], w['crsp_end']
-        allm = access.membership(data_start, end)
-        allm['mbrstartdt'] = pd.to_datetime(allm.mbrstartdt)
-        allm['mbrenddt'] = pd.to_datetime(allm.mbrenddt)
-        permnos = [int(p) for p in sorted(allm.permno.astype(int).unique())]
-        parts = []
-        for y in range(pd.Timestamp(data_start).year, pd.Timestamp(data_end).year + 1):
-            lo = max(pd.Timestamp(data_start), pd.Timestamp(f'{y}-01-01'))
-            hi = min(pd.Timestamp(data_end), pd.Timestamp(f'{y}-12-31'))
-            parts.append(read_label_prices(access, lo, hi, permnos))
-        prices = pd.concat(parts, ignore_index=True)
+        mkt = read_market_inputs(card, access, reader)
+        allm, prices, dl, market, liq = mkt['allm'], mkt['prices'], mkt['dl'], mkt['market'], mkt['liq']
         notes['crsp_max_date'] = str(prices.dlycaldt.max().date())
-        dl = access.delistings(data_start, data_end, permnos)
-        b = access.benchmark(str((pd.Timestamp(data_start) - pd.Timedelta(days=10)).date()), data_end)
-        b['datadate'] = pd.to_datetime(b.datadate)
-        market = b.set_index('datadate').prccddiv.astype(float).pct_change(fill_method=None)
-        liq = src.crsp_liquidity(reader, permnos, data_start, data_end)
         frb = src.frb_treasury_yields(reader, data_start, data_end)
         sal_act = src.ibes_revenue_actuals(reader, tickers, start, end)
         sal_est = src.ibes_revenue_estimates(reader, tickers, w['estimate_fpedats_start'], end)
@@ -134,15 +154,10 @@ def stage_b(card, out, notes):
         access.close()
         pd.DataFrame(reader.audit).drop_duplicates().to_csv(out / 'schema_audit.csv', index=False)
 
-    calendar = sessions[sessions <= pd.Timestamp(data_end)]
-    ctx = EventReturnContext(prices, dl, allm, calendar, market)
-    panel = nf.panel_from_context(ctx, liq, allm)
+    panel, news, ninfo, ctx_rows = build_panels(card, mkt, sessions, closes, excl)
+    del prices, mkt
     notes['panel'] = dict(sessions=int(panel.T), permnos=int(len(panel.permnos)), first=str(panel.calendar[0].date()),
-                          last=str(panel.calendar[-1].date()), observed_share=pct(panel.valid.mean()),
-                          context_audit_rows=len(ctx.audit))
-    del prices, ctx
-    news, ninfo = nf.load_news(str(ROOT / card['x_vector']['archive_glob']), excl['excluded_categories'], panel, closes,
-                               card['x_vector']['rp_coverage_end_utc'])
+                          last=str(panel.calendar[-1].date()), observed_share=pct(panel.valid.mean()), context_audit_rows=ctx_rows)
     notes['ravenpack'] = ninfo
 
     # Treasury yields: FRED static file, cross-checked with WRDS where both exist.

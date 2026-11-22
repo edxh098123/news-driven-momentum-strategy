@@ -201,6 +201,21 @@ class PITPerturbationTests(unittest.TestCase):
         self.assertGreater(fp.loc[target, 'prof_n'], 0)   # past events of the same stock were usable
         self.assertNotAlmostEqual(lab.loc[target, 'y21'], lq.loc[target, 'y21'])   # labels do use the future
 
+    def test_pseudo_rows_through_assembly(self):
+        p, news, i0 = make_panel()
+        pc = pd.DataFrame(dict(event_id=['pseudo_a', 'pseudo_b'], permno=[10, 20], idx=[i0 + 400, i0 + 450], event_kind='pseudo',
+                               profile_group='pseudo', day0_conflict=False, items_fixed='', timing=None, sue_eps=np.nan,
+                               actual_available_at=pd.NaT, consensus_std=np.nan, price_m5=np.nan, n_estimates=np.nan, anndats=pd.NaT))
+        macro = pd.DataFrame(dict(event_id=['m1'], event_code=['M1'], idx=[i0 + 500], day0=S[[i0 + 500]]))
+        shocks = pd.DataFrame(dict(event_id=['m1'], event_code=['M1'], policy_shock_2y=[0.1], policy_shock_10y=[0.05],
+                                   nfp_shock_mkt=[np.nan], nfp_surprise_data=np.nan))
+        hist = pd.DataFrame(dict(permno=[10], anndats=[S[i0 + 100]], actual_available_at=[CLOCK.closes[i0 + 100]], idx=[i0 + 100]))
+        fp, lab, _ = nf.assemble_panels(pc, macro, hist, p, news, shocks, S, CLOCK.closes)
+        corp = fp[fp['class'].eq('corporate')]
+        self.assertEqual(len(corp), 2)
+        self.assertTrue(corp.sue_eps_pit.isna().all() and corp.sar01.notna().all())
+        self.assertEqual(set(lab.loc[corp.index, 'y21_status']), {'complete'})
+
     def test_label_window_and_censoring(self):
         p, news, i0 = make_panel(T=650)
         fp, lab, _ = self.build(p, news, i0)
