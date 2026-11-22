@@ -320,7 +320,7 @@ def write_report(out, card, results, counts, integrity, git):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage', choices=['A', 'B', 'C'])
+    parser.add_argument('--stage', choices=['A', 'B', 'C', 'D'])
     parser.add_argument('--card')
     parser.add_argument('--build-macro-calendar', action='store_true')
     args = parser.parse_args()
@@ -328,12 +328,17 @@ def main():
     if args.build_macro_calendar:
         build_macro_calendar()
         return
-    if args.stage not in ('A', 'B', 'C') or not args.card:
-        parser.error('Use --stage A, B or C with --card (Stage D awaits the promotion criteria or explicit approval).')
+    if args.stage not in ('A', 'B', 'C', 'D') or not args.card:
+        parser.error('Use --stage A, B, C or D with --card (Stage D requires a registered explicit approval).')
     card_path = ROOT / args.card
     card = yaml.safe_load(card_path.read_text())
     if gov.sha256_file(ROOT / card['spec']['path']) != card['spec']['sha256']:
         raise SystemExit('Spec file hash differs from the experiment card; register a new spec version first.')
+    if args.stage == 'D':
+        if card.get('stage') != 'D' or not card.get('approval'):
+            raise SystemExit('Stage D card must carry an approval reference')
+        if not [e for e in gov.read_registry(REGISTRY) if e.get('record_type') == 'approval' and e.get('exp_id') == card['exp_id']]:
+            raise SystemExit('No registered approval for this Stage D card')
     if args.stage == 'A' and tuple(card['rules']['items_fixed']) != ev.ITEMS_FIXED:
         raise SystemExit('Card 8-K item list differs from the fixed list in method/news_impact_events.py.')
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
@@ -349,6 +354,10 @@ def main():
                  sample=card.get('sample'), trials_in_run=int(card.get('trials_in_run', 0)),
                  cumulative_trials=gov.cumulative_trials(REGISTRY) + int(card.get('trials_in_run', 0)),
                  results_seen_before_design=bool(card.get('results_seen_before_design', False)), output=str(out.relative_to(ROOT)))
+    if args.stage == 'D':
+        entry.update(portfolio_trials_in_run=int(card.get('portfolio_trials_in_run', 0)),
+                     cumulative_portfolio_trials=gov.cumulative_portfolio_trials(REGISTRY) + int(card.get('portfolio_trials_in_run', 0)),
+                     nature=card.get('nature'), approval=card.get('approval'))
     notes, status = {}, 'failed'
     results = counts = None
     try:
@@ -360,6 +369,9 @@ def main():
         elif args.stage == 'B':
             from experiments.news_impact_stage_b import stage_b
             results, counts = stage_b(card, out, notes)
+        elif args.stage == 'D':
+            from experiments.news_impact_stage_d import stage_d
+            results, counts = stage_d(card, out, notes)
         else:
             from experiments.news_impact_stage_c import stage_c
             results, counts = stage_c(card, out, notes)
@@ -375,7 +387,15 @@ def main():
         integrity = gov.compare_hashes(before, after)
         (out / 'protected_after.json').write_text(json.dumps(after, indent=1))
         (out / 'protected_integrity.json').write_text(json.dumps(integrity, indent=1))
-        if results is not None and args.stage == 'C':
+        if results is not None and args.stage == 'D':
+            try:
+                from experiments.news_impact_stage_d import write_report_d
+                (out / 'run_notes.json').write_text(json.dumps(notes, indent=1, default=str, ensure_ascii=False))
+                write_report_d(out, card, results, notes, integrity, git)
+            except Exception:
+                status = 'failed_reporting'
+                (out / 'error.txt').write_text(traceback.format_exc())
+        elif results is not None and args.stage == 'C':
             try:
                 from experiments.news_impact_stage_c import write_report_c
                 (out / 'run_notes.json').write_text(json.dumps(notes, indent=1, default=str, ensure_ascii=False))
@@ -399,7 +419,16 @@ def main():
             except Exception:
                 status = 'failed_reporting'
                 (out / 'error.txt').write_text(traceback.format_exc())
-        if args.stage == 'C':
+        if args.stage == 'D':
+            met = results.get('metrics') if results else None
+            metrics = {} if met is None else dict(
+                long_only_base_2020_2025={r.book: dict(cagr=r.cagr, sharpe=r.sharpe, max_drawdown=r.max_drawdown, status=r.status)
+                                          for r in met[met.period.eq('2020_2025') & met.book.str.endswith('|long_only|base')].itertuples()},
+                benchmarks={r.book: dict(cagr=r.cagr, sharpe=r.sharpe) for r in met[met.period.eq('2020_2025') & met.status.eq('benchmark')].itertuples()},
+                book_status=notes.get('book_status'), model_reload_ok=notes.get('model_reload_ok'))
+            decision = ('stage_D_stopped_' + str(notes.get('stopped')) if results and results.get('stopped') else
+                        'stage_D_exploratory_descriptive_complete_no_change_to_V5_V6' if results else f'run_{status}')
+        elif args.stage == 'C':
             obj = results['objective'] if results else None
             metrics = {} if obj is None else dict(
                 primary_ic_h21={m: obj['promotion'][m]['primary_ic']['mean'] for m in obj['promotion']},
@@ -437,7 +466,7 @@ def main():
                         'stage_A_gate_failed_stop' if results else f'run_{status}')
         gov.append_registry(REGISTRY, {**entry, 'status': status, 'metrics': metrics, 'decision': decision,
                                        'protected_unchanged': integrity['unchanged']})
-    summary = (dict(output=str(out), stopped=results.get('stopped')) if args.stage == 'B' else
+    summary = (dict(output=str(out), stopped=results.get('stopped')) if args.stage in ('B', 'D') else
                dict(output=str(out), eligible=results['objective']['eligible_models']) if args.stage == 'C' else
                dict(output=str(out), all_gates_passed=results['all_gates_passed']))
     print(json.dumps(summary, indent=1, default=str))

@@ -74,12 +74,14 @@ def read_market_inputs(card, access, reader):
     return dict(allm=allm, prices=prices, dl=dl, market=market, liq=liq)
 
 
-def build_daily_panel(card, mkt, sessions):
+def build_daily_panel(card, mkt, sessions, keep_context=False):
     """DailyPanel from the existing EventReturnContext (Method A returns, read only)."""
     calendar = sessions[sessions <= pd.Timestamp(card['sample']['crsp_end'])]
     ctx = EventReturnContext(mkt['prices'], mkt['dl'], mkt['allm'], calendar, mkt['market'])
     panel = nf.panel_from_context(ctx, mkt['liq'], mkt['allm'])
     rows = len(ctx.audit)
+    if keep_context:
+        return panel, rows, ctx
     del ctx
     return panel, rows
 
