@@ -125,6 +125,18 @@ class LiquidityTests(unittest.TestCase):
         self.assertAlmostEqual(m['cagr'], nav.iloc[-1] ** (365.25 / (idx[-1] - pd.Timestamp('2019-12-31')).days) - 1)
 
 
+class ExcessTests(unittest.TestCase):
+    def test_excess_uses_common_window(self):
+        idx = pd.bdate_range('2020-01-01', periods=100)
+        a = pd.Series(0.002, index=idx)
+        b = pd.Series(0.001, index=idx[:60])                  # baseline book cut off earlier
+        e = pf.excess_metrics(a, b, '2019-12-31', idx[-1])
+        self.assertEqual(e['common_sessions'], 60)
+        self.assertEqual(e['common_end'], str(idx[59].date()))
+        days = (idx[59] - pd.Timestamp('2019-12-31')).days
+        self.assertAlmostEqual(e['cagr_difference'], 1.002 ** (60 * 365.25 / days) - 1.001 ** (60 * 365.25 / days))
+
+
 class StageDIntegrationTests(unittest.TestCase):
     """Stage D driver end to end on synthetic panels and predictions (WRDS reads and saved models replaced)."""
 

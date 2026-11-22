@@ -223,11 +223,18 @@ def path_metrics(ret, market, start_date, end_date):
 
 
 def excess_metrics(a, b, start_date, end_date):
-    d = (a - b.reindex(a.index)).dropna()
-    ma, mb = path_metrics(a, b, start_date, end_date), path_metrics(b.reindex(a.index), b, start_date, end_date)
+    """Descriptive comparison on the sessions where both paths are valued (common window; ends at the earlier cutoff)."""
+    common = a.dropna().index.intersection(b.dropna().index)
+    common = common[common <= pd.Timestamp(end_date)]
+    if len(common) < 2:
+        return dict(ann_excess=np.nan, tracking_error=np.nan, excess_ratio=np.nan, cagr_difference=np.nan, common_end=None, common_sessions=int(len(common)))
+    a, b = a.reindex(common), b.reindex(common)
+    end = common.max()
+    d = a - b
+    ma, mb = path_metrics(a, b, start_date, end), path_metrics(b, b, start_date, end)
     te = d.std(ddof=1) * np.sqrt(252)
     return dict(ann_excess=float(d.mean() * 252), tracking_error=float(te), excess_ratio=float(d.mean() * 252 / te) if te > 0 else np.nan,
-                cagr_difference=float(ma.get('cagr', np.nan) - mb.get('cagr', np.nan)))
+                cagr_difference=float(ma.get('cagr', np.nan) - mb.get('cagr', np.nan)), common_end=str(end.date()), common_sessions=int(len(common)))
 
 
 def book_activity(daily):

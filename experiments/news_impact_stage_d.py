@@ -181,6 +181,45 @@ def stage_d(card, out, notes):
     return dict(stopped=False, metrics=met, excess=exc), notes['counts']
 
 
+def book_comparisons(daily, audits, bench_rows=None):
+    """Book-vs-C-S0 comparisons from the saved daily paths on their common valued window (descriptive)."""
+    rets = {}
+    for key, g in daily.groupby('book'):
+        nav = g.set_index('date').nav
+        rets[key] = nav / nav.shift(1).fillna(1.0) - 1
+    rows = []
+    for period, (s0, a, b) in PERIODS.items():
+        for key, r in rets.items():
+            model, hh, book, cost = key.split('|')
+            if model == 'C-S0':
+                continue
+            base_key = f'C-S0|{hh}|{book}|{cost}'
+            x, y = r[(r.index >= a) & (r.index <= b)], rets[base_key][(rets[base_key].index >= a) & (rets[base_key].index <= b)]
+            rows.append(dict(book=key, period=period, versus=base_key, **pf.excess_metrics(x, y, s0, b)))
+    return pd.DataFrame(rows)
+
+
+def regenerate_outputs(out, card):
+    """Rebuild the C-S0 comparisons (common window) and the report from the saved outputs; originals kept as *_original."""
+    out = Path(out)
+    daily = pd.read_parquet(out / 'book_daily.parquet')
+    audits = json.loads((out / 'book_audit.json').read_text())
+    exc = pd.read_csv(out / 'book_excess.csv')
+    if not (out / 'book_excess_original.csv').exists():
+        (out / 'book_excess.csv').rename(out / 'book_excess_original.csv')
+    if (out / 'stage_d_report.md').exists() and not (out / 'stage_d_report_original.md').exists():
+        (out / 'stage_d_report.md').rename(out / 'stage_d_report_original.md')
+    bench = exc[~exc.versus.str.startswith('C-S0')].copy()
+    def common_end(r):
+        a = audits[r.book]
+        end = PERIODS[r.period][2]
+        return str(min(pd.Timestamp(end), pd.Timestamp(a['cutoff']) - pd.Timedelta(days=1)).date()) if a.get('cutoff') else end
+    bench['common_end'] = [common_end(r) for r in bench.itertuples()]
+    new = pd.concat([bench, book_comparisons(daily, audits)], ignore_index=True)
+    new.to_csv(out / 'book_excess.csv', index=False)
+    return new
+
+
 def write_report_d(out, card, result, notes, integrity, git):
     f = lambda v, p=4: '' if v is None or (isinstance(v, float) and not np.isfinite(v)) else f'{v:.{p}f}'
     pct = lambda v: '' if v is None or (isinstance(v, float) and not np.isfinite(v)) else f'{100 * v:.2f}%'
@@ -199,51 +238,64 @@ def write_report_d(out, card, result, notes, integrity, git):
     chk = pd.read_csv(out / 'model_reload_check.csv')
     filt = pd.read_csv(out / 'order_filter_audit.csv')
     audits = json.loads((out / 'book_audit.json').read_text())
+    cover = {k: (str((pd.Timestamp(a['cutoff']) - pd.Timedelta(days=1)).date()) + ' 前最后交易日' if a.get('cutoff') else '2025-12-31') for k, a in audits.items()}
+    inc = {k: a for k, a in audits.items() if a['status'] != 'strict_complete'}
+    L += ['## 0. 严格路径状态（先读）', '',
+          f"{len(audits)} 本书中 {len(inc)} 本为 `strict_incomplete`。按实验卡预先登记的规则，持仓股票出现现有 Method A 策略判为未解析的收益区间时，严格路径在该日截止，只报告截止日之前的指标，不与完整期间指标比较，也不以假设收益补齐。", '',
+          '| 截止日 | 触发 PERMNO | 书数 |', '|---|---|---|']
+    import collections
+    cnt = collections.Counter((a['cutoff'], a.get('reason', '').split('PERMNO ')[-1].split(' ')[0]) for a in inc.values())
+    L += [f'| {c} | {p_} | {n} |' for (c, p_), n in sorted(cnt.items())]
+    L += ['', '下表“覆盖至”为该书严格路径的最后估值日；“同窗口”基准为同一窗口内的基准 CAGR。2022–2025 分段在所有截止早于 2022 年的书上无数据。', '']
     L += ['## 1. 输入核对', '', f"已保存模型重新加载后复现 OOS 预测：{len(chk)} 个模型-年全部一致（最大绝对差 {chk.max_abs_diff.max():.2e}）。选股阈值为各模型-年训练窗口内样本内预测的 20%/80% 分位（`selection_thresholds.csv`）。", '',
           '| 模型 | h | 方向 | OOS 预测 | 入选 | 价格<5 剔除 | 成交额剔除 | 下单 |', '|---|---|---|---|---|---|---|---|']
     L += [f'| {r.model} | {r.horizon} | {r.side} | {r.predictions} | {r.selected} | {r.selected_fail_price} | {r.selected_fail_dollar_volume} | {r.orders} |' for r in filt.itertuples()]
     full = met[met.period.eq('2020_2025')]
-    L += ['', '## 2. 主表：long-only，10bps 单边，OOS 2020-01 至 2025-12', '',
-          '| 书 | 状态 | 净 CAGR | Sharpe | 最大回撤 | 波动率 | Beta | 平均持仓（笔/股） | 平均资金使用率 | 年换手 | 成本拖累/年 |', '|---|---|---|---|---|---|---|---|---|---|---|']
-    for r in full[full.book.str.endswith('|long_only|base')].itertuples():
-        L.append(f"| {r.book.replace('|long_only|base', '')} | {r.status} | {pct(r.cagr)} | {f(r.sharpe, 2)} | {pct(r.max_drawdown)} | {pct(r.volatility)} | {f(r.beta, 2)} | "
-                 f"{f(r.avg_lots, 1)} / {f(r.avg_stocks, 1)} | {pct(r.capital_usage_long)} | {f(r.annual_turnover, 2)} | {pct(r.cost_drag)} |")
-    L += ['', '基准（同期）：', '', '| 基准 | CAGR | Sharpe | 最大回撤 | 波动率 | Beta |', '|---|---|---|---|---|---|']
+    def bench_cagr(book, period, name):
+        q = exc[exc.book.eq(book) & exc.period.eq(period) & exc.versus.eq(name)]
+        m = met[met.book.eq(book) & met.period.eq(period)]
+        return m.cagr.iloc[0] - q.cagr_difference.iloc[0] if len(q) and len(m) else np.nan
+    L += ['', '## 2. 主表：long-only，10bps 单边（自 2020-01-02 起，至各书“覆盖至”）', '',
+          '| 书 | 覆盖至 | 净 CAGR | Sharpe | 最大回撤 | 波动率 | Beta | 平均持仓（笔/股） | 平均资金使用率 | 年换手 | 成本拖累/年 | 同窗口 S&P500 TR CAGR | 同窗口等权 CAGR |',
+          '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for r in full[full.book.str.endswith('|long_only|base')].sort_values('book').itertuples():
+        L.append(f"| {r.book.replace('|long_only|base', '')} | {cover[r.book]} | {pct(r.cagr)} | {f(r.sharpe, 2)} | {pct(r.max_drawdown)} | {pct(r.volatility)} | {f(r.beta, 2)} | "
+                 f"{f(r.avg_lots, 1)} / {f(r.avg_stocks, 1)} | {pct(r.capital_usage_long)} | {f(r.annual_turnover, 2)} | {pct(r.cost_drag)} | "
+                 f"{pct(bench_cagr(r.book, '2020_2025', 'SP500_TR'))} | {pct(bench_cagr(r.book, '2020_2025', 'same_pool_EW'))} |")
+    L += ['', '基准完整期间（2020-01 至 2025-12，仅作背景，不与上表截断路径比较）：', '', '| 基准 | CAGR | Sharpe | 最大回撤 | 波动率 | Beta |', '|---|---|---|---|---|---|']
     for r in full[full.status.eq('benchmark')].itertuples():
         L.append(f'| {r.book} | {pct(r.cagr)} | {f(r.sharpe, 2)} | {pct(r.max_drawdown)} | {pct(r.volatility)} | {f(r.beta, 2)} |')
     L += ['', f"同股票池等权：PIT S&P 500 成员每日等权再平衡，无成本；剔除无单日可观测收益的成员-日 {pct(notes.get('equal_weight_excluded_member_day_share'))}。", '',
-          '## 3. 超额收益（long-only，10bps）', '', '| 书 | 对照 | 年化超额（算术） | 跟踪误差 | 比值 | CAGR 差 |', '|---|---|---|---|---|---|']
-    e = exc[exc.period.eq('2020_2025') & exc.book.str.endswith('|long_only|base')]
+          '## 3. 超额收益（long-only，10bps，同窗口）', '', '| 书 | 对照 | 共同窗口至 | 年化超额（算术） | 跟踪误差 | 比值 | CAGR 差 |', '|---|---|---|---|---|---|---|']
+    e = exc[exc.period.eq('2020_2025') & exc.book.str.endswith('|long_only|base')].sort_values(['book', 'versus'])
     for r in e.itertuples():
-        vs = r.versus.replace('|long_only|base', '')
-        L.append(f"| {r.book.replace('|long_only|base', '')} | {vs} | {pct(r.ann_excess)} | {pct(r.tracking_error)} | {f(r.excess_ratio, 2)} | {pct(r.cagr_difference)} |")
-    L += ['', 'C-GX、C-GXP 相对同持有期 C-S0 的差即“新闻信息的增量收益”（描述性，无推断）。', '',
+        L.append(f"| {r.book.replace('|long_only|base', '')} | {r.versus.replace('|long_only|base', '')} | {r.common_end} | {pct(r.ann_excess)} | {pct(r.tracking_error)} | {f(r.excess_ratio, 2)} | {pct(r.cagr_difference)} |")
+    L += ['', 'C-GX、C-GXP 相对同持有期 C-S0 的差即“新闻信息的增量收益”（描述性，无推断），只在两本书都有严格估值的共同窗口内计算。', '',
           '## 4. 分段结果（同一连续路径的切片，long-only，10bps）', '',
-          '| 书 | 2020–2021 CAGR | Sharpe | 最大回撤 | 2022–2025 CAGR | Sharpe | 最大回撤 | 相对 C-S0 年化超额 2020–21 / 2022–25 | 相对等权年化超额 2020–21 / 2022–25 |', '|---|---|---|---|---|---|---|---|---|']
-    names = sorted(full.book[full.book.str.endswith('|long_only|base')]) + ['SP500_TR', 'same_pool_EW']
-    for b in names:
+          '| 书 | 2020–2021 覆盖至 | CAGR | Sharpe | 最大回撤 | 2022–2025 CAGR | 相对 C-S0 年化超额 2020–21 | 相对等权年化超额 2020–21 |', '|---|---|---|---|---|---|---|---|']
+    for b in sorted(full.book[full.book.str.endswith('|long_only|base')]) + ['SP500_TR', 'same_pool_EW']:
         a1 = met[met.book.eq(b) & met.period.eq('2020_2021')].iloc[0]
         a2 = met[met.book.eq(b) & met.period.eq('2022_2025')].iloc[0]
         def exv(period, vs):
             q = exc[exc.book.eq(b) & exc.period.eq(period) & exc.versus.eq(vs)]
             return pct(q.ann_excess.iloc[0]) if len(q) else '—'
         s0 = b.replace(b.split('|')[0], 'C-S0') if '|' in b else ''
-        L.append(f"| {b.replace('|long_only|base', '')} | {pct(a1.cagr)} | {f(a1.sharpe, 2)} | {pct(a1.max_drawdown)} | {pct(a2.cagr)} | {f(a2.sharpe, 2)} | {pct(a2.max_drawdown)} | "
-                 f"{exv('2020_2021', s0) if s0 and not b.startswith('C-S0') else '—'} / {exv('2022_2025', s0) if s0 and not b.startswith('C-S0') else '—'} | "
-                 f"{exv('2020_2021', 'same_pool_EW') if '|' in b else '—'} / {exv('2022_2025', 'same_pool_EW') if '|' in b else '—'} |")
-    L += ['', '## 5. 成本敏感性（按流动性三分位 5/10/20bps 单边，与 10bps 对比）', '',
-          '| 书 | 方向 | 10bps CAGR | 分层 CAGR | 10bps Sharpe | 分层 Sharpe | 10bps 成本拖累 | 分层成本拖累 | 分层相对 C-S0 年化超额 |', '|---|---|---|---|---|---|---|---|---|']
+        c1 = min(cover.get(b, '2021-12-31'), '2021-12-31') if '|' in b else '2021-12-31'
+        L.append(f"| {b.replace('|long_only|base', '')} | {c1} | {pct(a1.cagr)} | {f(a1.sharpe, 2)} | {pct(a1.max_drawdown)} | {pct(a2.cagr) if np.isfinite(a2.cagr) else '无数据'} | "
+                 f"{exv('2020_2021', s0) if s0 and not b.startswith('C-S0') else '—'} | {exv('2020_2021', 'same_pool_EW') if '|' in b else '—'} |")
+    L += ['', '## 5. 成本敏感性（按流动性三分位 5/10/20bps 单边，与 10bps 对比，同一截断窗口）', '',
+          '| 书 | 方向 | 覆盖至 | 10bps CAGR | 分层 CAGR | 10bps Sharpe | 分层 Sharpe | 10bps 成本拖累 | 分层成本拖累 | 分层相对 C-S0 年化超额 |', '|---|---|---|---|---|---|---|---|---|---|']
     for b in sorted(full.book[full.book.str.endswith('|base') & ~full.status.eq('benchmark')]):
         t = b.replace('|base', '|tiered')
         x, y = full[full.book.eq(b)].iloc[0], full[full.book.eq(t)].iloc[0]
         q = exc[exc.book.eq(t) & exc.period.eq('2020_2025') & exc.versus.str.startswith('C-S0')]
         m, hh, side, _ = b.split('|')
-        L.append(f"| {m}|{hh} | {side} | {pct(x.cagr)} | {pct(y.cagr)} | {f(x.sharpe, 2)} | {f(y.sharpe, 2)} | {pct(x.cost_drag)} | {pct(y.cost_drag)} | {pct(q.ann_excess.iloc[0]) if len(q) else '—'} |")
+        L.append(f"| {m}|{hh} | {side} | {cover[b]} | {pct(x.cagr)} | {pct(y.cagr)} | {f(x.sharpe, 2)} | {f(y.sharpe, 2)} | {pct(x.cost_drag)} | {pct(y.cost_drag)} | {pct(q.ann_excess.iloc[0]) if len(q) else '—'} |")
     L += ['', '## 6. long-short 敏感性（10bps；空头假设可借、借券费 0、按收盘结算）', '',
-          '| 书 | 状态 | 净 CAGR | Sharpe | 最大回撤 | 波动率 | Beta | 多头/空头资金使用率 | 相对 C-S0 年化超额 |', '|---|---|---|---|---|---|---|---|---|']
-    for r in full[full.book.str.endswith('|long_short|base')].itertuples():
+          '| 书 | 覆盖至 | 净 CAGR | Sharpe | 最大回撤 | 波动率 | Beta | 多头/空头资金使用率 | 相对 C-S0 年化超额 |', '|---|---|---|---|---|---|---|---|---|']
+    for r in full[full.book.str.endswith('|long_short|base')].sort_values('book').itertuples():
         q = exc[exc.book.eq(r.book) & exc.period.eq('2020_2025') & exc.versus.str.startswith('C-S0')]
-        L.append(f"| {r.book.replace('|long_short|base', '')} | {r.status} | {pct(r.cagr)} | {f(r.sharpe, 2)} | {pct(r.max_drawdown)} | {pct(r.volatility)} | {f(r.beta, 2)} | "
+        L.append(f"| {r.book.replace('|long_short|base', '')} | {cover[r.book]} | {pct(r.cagr)} | {f(r.sharpe, 2)} | {pct(r.max_drawdown)} | {pct(r.volatility)} | {f(r.beta, 2)} | "
                  f"{pct(r.capital_usage_long)} / {pct(r.capital_usage_short)} | {pct(q.ann_excess.iloc[0]) if len(q) else '—'} |")
     keys = ('filled', 'unfilled_not_tradable', 'cut_by_stock_cap', 'cut_by_gross_cap', 'cut_by_cash', 'not_filled_no_room', 'delayed_exits',
             'stale_lot_sessions', 'locked_terminal_claims')
@@ -251,7 +303,7 @@ def write_report_d(out, card, result, notes, integrity, git):
     for k, a in audits.items():
         if k.endswith('|base'):
             L.append(f"| {k} | {a['status']}{' 截止 ' + str(a['cutoff']) if a.get('cutoff') else ''} | " + ' | '.join(str(a.get(x, '')) for x in keys) + ' |')
-    L += ['', '每个交易日核对 NAV 变化 = 已标记盈亏 − 成本（交易只在现金与持仓之间转移），全部通过；不一致会使运行停止。缺价日保持上次确认估值（pending），恢复日一次性计入核实的跨期收益；退市后的核实终值作为锁定的未结算权益保留，不作为可再投资现金。期末未平仓位按 2025-12-31 收盘标记，未扣出场成本。', '',
+    L += ['', '每个交易日核对 NAV 变化 = 已标记盈亏 − 成本（交易只在现金与持仓之间转移），截止日前全部通过；不一致会使运行停止。缺价日保持上次确认估值（pending），恢复日一次性计入核实的跨期收益；退市后的核实终值作为锁定的未结算权益保留，不作为可再投资现金。期末未平仓位按最后估值日收盘标记，未扣出场成本。', '',
           '## 8. 运行审计', '', '```json', json.dumps({k: notes.get(k) for k in ('period', 'model_reload_ok', 'counts')}, indent=1, default=str), '```', '',
           f"受保护文件：核对 {integrity['files_checked']} 个，{'全部未变' if integrity['unchanged'] else '存在变化'}。", '',
           '明细：`book_metrics.csv`（全部书 × 期间）、`book_excess.csv`、`book_daily.parquet`、`book_lots.parquet`、`book_audit.json`、`order_filter_audit.csv`、`liquidity_thresholds_by_month.csv`。']
