@@ -406,8 +406,14 @@ def main():
                 criteria_1_to_4={m: obj['promotion'][m]['criteria'] for m in obj['promotion']},
                 significant_bh=obj['primary_family_significant_bh'], significant_by=obj['primary_family_significant_by'],
                 maturity_violations=notes.get('maturity_violations'))
-            decision = (('stage_C_complete_criteria_1_4_met_' + '_'.join(obj['eligible_models'])) if obj and obj['eligible_models'] else
+            decision = ('stage_C_stopped_shuffle_validity_check' if obj and obj.get('validity_stop') else
+                        ('stage_C_complete_criteria_1_4_met_' + '_'.join(obj['eligible_models'])) if obj and obj['eligible_models'] else
                         'stage_C_complete_criteria_not_met_stop' if obj else f'run_{status}')
+            if obj and obj.get('spec_version') == 'v1.3':
+                metrics['v6_commitment'] = obj['v6_commitment']
+                metrics['c_r1_ic'] = {h: b['mean'] for h, b in obj['c_r1_pead_replication'].items()}
+            if obj and obj.get('validity_stop'):
+                metrics['shuffle_failed'] = obj['shuffle_failed']
         elif args.stage == 'B' and card.get('mode') == 'residual_recompute':
             metrics = {} if results is None else dict(
                 stopped=results.get('stopped'), counts=counts, availability_violations=notes.get('availability_violations'),

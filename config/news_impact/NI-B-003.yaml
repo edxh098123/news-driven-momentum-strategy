@@ -1,0 +1,57 @@
+# News Impact Learning v1.3 — Stage B' experiment card (rerun of NI-B-002; written and committed before the run).
+exp_id: NI-B-003
+parent: NI-B-002
+stage: B
+mode: residual_recompute
+change_from_parent: >-
+  Code-only repair of NI-B-002, which failed inside the reproduction step (before any alpha-free value was computed):
+  the NI-B-001 feature panel does not store size_tercile, the shrinkage group used by the profiles and macro exposures.
+  recompute_residual_block now rebuilds it from the same daily panel with the shared size_tercile_column function (the
+  reproduction check of prof_* and macro exposures verifies it). Scope, rules and checks are identical to NI-B-002.
+  Original purpose (NI-B-002): V1/V2 of spec v1.3. The v1.2 primary label and every feature built on the market-model residual subtracted the
+  ex-ante intercept alpha, a tau-known extrapolation term. Only those columns are recomputed with the residual
+  r - beta * r_m (no alpha); every other column is copied unchanged from NI-B-001.
+results_seen_before_design: true   # NI-C-002 OOS results (2020-2025) were seen before this design
+spec:
+  path: research/NEWS_IMPACT_ML_SPEC.md
+  version: v1.3
+  sha256: f8faf50061d57635adaae149a2bf9cf1c4b7ecf4fd7e2b14367cf665beb1cbdb
+scope: >-
+  Recompute the V1 labels and V2 features only; reuse the rest of NI-B-001. No feature-label association of any kind
+  (R7 still applies), no model, no portfolio. Stop after the report.
+trials_in_run: 0
+
+inputs:
+  stage_b_exp_id: NI-B-001                     # feature/label panels verified against the registry artifact manifest
+  data_card: config/news_impact/NI-B-001.yaml  # identical CRSP/market/calendar settings to rebuild the same daily panel (read only)
+
+residual:
+  definition: r - beta * r_m over the same sessions (no alpha); beta and sigma_idio unchanged from NI-B-001 (OLS with intercept over [-252, -21], >= 120 observed sessions)
+  label: y_h = sum over sessions exec+1 .. exec+h of (r - beta * r_m) / (sigma_idio * sqrt(h)); completeness, maturity and censoring rules unchanged
+
+recompute:
+  features: [ar01, sar01, ar_day0, runup, agree_state, macro_resp, macro_beta, beta_policy, beta_nfp, macro_resp_surprise,
+             prof_abs_sar, prof_cont21, prof_rev_freq]
+  features_reason_for_additions: >-
+    agree_state (sign of sar01), ar_day0 (source of macro_resp) and macro_beta (source of beta_policy / beta_nfp) are
+    direct derivatives of the listed residual features (V2 principle: all features depending on the residual).
+    prof_n, prof_group_n, prof_last_source_idx, macro_beta_n and macro_beta_group_n are recomputed with the profiles and
+    exposures but must equal NI-B-001 (they depend only on finiteness, which is unchanged); the run checks this.
+  labels: [y5, y21, y63, cont5, cont21, cont63]
+  labels_check_equal_to_parent: [y5_mkt_adj, y21_mkt_adj, y63_mkt_adj, y5_industry, y21_industry, y63_industry, y5_status,
+                                 y21_status, y63_status, earnings_in_label_window_5, earnings_in_label_window_21,
+                                 earnings_in_label_window_63]
+
+reproduction_check: >-
+  Before any recomputation, the rebuilt daily panel must reproduce NI-B-001: market-model mm_alpha, beta, sigma_idio and,
+  with alpha subtracted, ar01, sar01, runup, macro_resp, beta_policy, beta_nfp, macro_resp_surprise, prof_*, agree_state
+  and y_h, cont_h (max absolute difference <= 1e-9 on rows with values, identical missingness). Any mismatch stops the run.
+reproduction_tolerance: 1.0e-9
+
+outputs: >-
+  feature_panel.parquet and label_panel.parquet (NI-B-001 layout; recomputed columns replaced), macro_shocks.csv (copied
+  unchanged from NI-B-001 for the pseudo-event path), recompute_audit.json (scope, reproduction check, changed-value
+  counts per column), feature_availability_audit.csv, missing rates and unconditional distributions of the recomputed
+  columns, label coverage, stage_b_report.md
+
+tests_required: PIT perturbation test, label maturity test, and a new unit test that labels and residual features contain no alpha term

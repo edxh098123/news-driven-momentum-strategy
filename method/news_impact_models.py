@@ -1,4 +1,4 @@
-"""News Impact v1.2 Stage C: the pre-registered walk-forward model family (spec section 5).
+"""News Impact Stage C: the pre-registered walk-forward model family (spec section 5; v1.3 adds C-S0, V3).
 
 Every fitted quantity (winsor bounds, scaling, Ridge alpha, LightGBM tree count) comes from the
 training window only. Out-of-sample data are never used to choose a model or parameter.
@@ -37,6 +37,7 @@ ML_STATE = ['mom_1m', 'mom_3m', 'mom_6m', 'mom_12_1', 'sigma_idio', 'beta', 'log
             'abn_turnover21']
 
 MODELS = {
+    'C-S0': dict(sample='corporate', kind='lgbm', numeric=STATE, categorical=['sic2']),   # v1.3 V3: pre-event state only
     'C-R0': dict(sample='corporate', kind='ols', numeric=['sar01'], categorical=[]),
     'C-R1': dict(sample='earnings', kind='ols', numeric=SUE, categorical=[]),
     'C-L': dict(sample='corporate', kind='ridge', numeric=BASE, categorical=CATEGORICAL),
@@ -46,6 +47,8 @@ MODELS = {
     'M-L': dict(sample='macro', kind='ols', numeric=['is_M1', 'shock_M1', 'shock_M2', 'expo_M1', 'expo_M2', 'expo_x_shock_M1',
                                                        'expo_x_shock_M2'] + ML_STATE, categorical=[]),
 }
+
+V12_FAMILY = ('C-R0', 'C-R1', 'C-L', 'C-G', 'C-GX', 'C-GXP', 'M-L')    # NI-C-001/002 (cards without models.family)
 
 
 def prepare(fp):

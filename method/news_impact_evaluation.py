@@ -1,4 +1,4 @@
-"""News Impact v1.2 Stage C evaluation (spec section 6 with R6). All statistics are pre-registered."""
+"""News Impact Stage C evaluation (spec section 6 with R6; v1.3 V4 ISO-week demeaning). All statistics are pre-registered."""
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
@@ -18,8 +18,27 @@ def _spearman(a, b):
     return float(spearmanr(a[ok], b[ok]).statistic)
 
 
-def monthly_pooled_ic(df, pred='prediction', label='y', month='month', min_events=MIN_MONTH_EVENTS):
-    """R6 primary: all OOS events of a decision month ranked together."""
+def iso_week_demean(df, cols, day='tau_date'):
+    """v1.3 V4: subtract the ISO-week (of the decision date) mean from each column; rows must already be complete."""
+    iso = pd.to_datetime(df[day]).dt.isocalendar()
+    key = iso.year.astype(int) * 100 + iso.week.astype(int)
+    out = df.copy()
+    for c in cols:
+        out[c] = df[c].astype(float) - df[c].astype(float).groupby(key.to_numpy()).transform('mean').to_numpy()
+    return out
+
+
+def monthly_pooled_ic(df, pred='prediction', label='y', month='month', min_events=MIN_MONTH_EVENTS, demean=None, day='tau_date'):
+    """R6 primary: all OOS events of a decision month ranked together.
+
+    demean='iso_week' (v1.3 V4): restrict to rows with both values, demean prediction and label within the ISO
+    week of the decision date, then rank within the month.
+    """
+    if demean == 'iso_week':
+        ok = np.isfinite(df[pred].astype(float)) & np.isfinite(df[label].astype(float))
+        df = iso_week_demean(df[ok], [pred, label], day)
+    elif demean is not None:
+        raise ValueError(demean)
     rows = []
     for m, g in df.groupby(month, sort=True):
         ok = np.isfinite(g[pred]) & np.isfinite(g[label])
@@ -89,8 +108,9 @@ def calibration(df, pred='prediction', label='y', month='month', bins=10):
     return d.groupby('bin').agg(n=(label, 'size'), mean_prediction=(pred, 'mean'), mean_label=(label, 'mean')).reset_index()
 
 
-def shuffle_within_date(df, pred='prediction', day='tau_date', reps=200, seed=SEED, label='y', month='month'):
-    """Negative control 2: permute predictions within each decision date (= shuffling feature rows within date)."""
+def shuffle_within_date(df, pred='prediction', day='tau_date', reps=200, seed=SEED, label='y', month='month', demean=None):
+    """Negative control 2: permute predictions within each decision date (= shuffling feature rows within date),
+    then the same IC function as the primary test (including any v1.3 week demeaning)."""
     rng = np.random.default_rng(seed)
     d = df[np.isfinite(df[pred]) & np.isfinite(df[label])].reset_index(drop=True)
     groups = [g.to_numpy() for _, g in d.groupby(day).groups.items()]
@@ -100,9 +120,21 @@ def shuffle_within_date(df, pred='prediction', day='tau_date', reps=200, seed=SE
         for g in groups:
             if len(g) > 1:
                 p[g] = p[rng.permutation(g)]
-        means.append(monthly_pooled_ic(d.assign(_p=p), pred='_p', label=label, month=month).ic.mean())
+        means.append(monthly_pooled_ic(d.assign(_p=p), pred='_p', label=label, month=month, demean=demean, day=day).ic.mean())
     means = np.asarray(means)
     return dict(reps=reps, mean=float(np.nanmean(means)), low=float(np.nanquantile(means, .025)), high=float(np.nanquantile(means, .975)))
+
+
+def shuffle_contains_zero(r):
+    """v1.3 V4 validity check on a shuffle_within_date result."""
+    return bool(np.isfinite(r['low']) and np.isfinite(r['high']) and r['low'] <= 0 <= r['high'])
+
+
+def monthly_difference(a, b):
+    """Monthly IC difference a - b over months present (finite) in both series, in time order."""
+    a, b = pd.Series(a, dtype=float), pd.Series(b, dtype=float)
+    d = (a - b.reindex(a.index)).dropna()
+    return d.sort_index()
 
 
 def pseudo_event_dates(events, macro_idx, sessions, panel_last_idx, seed=SEED, exclusion=5):

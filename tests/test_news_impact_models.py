@@ -1,4 +1,4 @@
-"""Offline tests for News Impact v1.2 Stage C (synthetic data, no credentials)."""
+"""Offline tests for News Impact Stage C (v1.2) and Stage C' (v1.3) (synthetic data, no credentials)."""
 import unittest
 import numpy as np
 import pandas as pd
@@ -103,6 +103,52 @@ class StatisticsTests(unittest.TestCase):
         d['month'] = d.tau_date.dt.to_period('M').astype(str)
         r = evl.shuffle_within_date(d, reps=20)
         self.assertLess(abs(r['mean']), 0.1)   # perfect raw IC collapses once ranks are permuted within date
+
+
+class V13EvaluationTests(unittest.TestCase):
+    def test_iso_week_demeaning(self):
+        d = pd.DataFrame({'tau_date': pd.to_datetime(['2021-01-04', '2021-01-08', '2021-01-11', '2021-01-15', '2021-01-01']),
+                          'p': [1.0, 3.0, 10.0, 20.0, 7.0]})
+        z = evl.iso_week_demean(d, ['p'])
+        # 2021-01-01 is ISO week 2020-W53; 01-04/01-08 week 1; 01-11/01-15 week 2
+        self.assertEqual(z.p.round(10).tolist(), [-1.0, 1.0, -5.0, 5.0, 0.0])
+
+    def test_week_demeaning_removes_common_time_component(self):
+        rng = np.random.default_rng(4)
+        days = pd.bdate_range('2020-01-01', '2020-12-31')
+        d = pd.DataFrame({'tau_date': np.repeat(days, 8)})
+        wk = d.tau_date.dt.isocalendar().week.to_numpy().astype(float)
+        common = np.sin(wk)                                    # shared weekly level in both prediction and label
+        d['prediction'] = common + rng.normal(size=len(d))
+        d['y'] = common + rng.normal(size=len(d))
+        d['month'] = d.tau_date.dt.to_period('M').astype(str)
+        raw = evl.monthly_pooled_ic(d).ic.mean()
+        dm = evl.monthly_pooled_ic(d, demean='iso_week').ic.mean()
+        self.assertGreater(raw, 0.1)
+        self.assertLess(abs(dm), 0.05)
+        sh = evl.shuffle_within_date(d, reps=30, demean='iso_week')
+        self.assertTrue(evl.shuffle_contains_zero(sh))
+        # the demeaned IC equals the plain Spearman of week-demeaned values within each month
+        z = evl.iso_week_demean(d, ['prediction', 'y'])
+        g = z[z.month.eq('2020-03')]
+        self.assertAlmostEqual(evl.monthly_pooled_ic(d, demean='iso_week').set_index('month').ic['2020-03'],
+                               spearmanr(g.prediction, g.y).statistic)
+
+    def test_monthly_difference_aligns_months(self):
+        a = pd.Series({'2020-01': 0.1, '2020-02': 0.2, '2020-03': np.nan})
+        b = pd.Series({'2020-02': 0.05, '2020-03': 0.1, '2020-04': 0.3})
+        self.assertEqual(evl.monthly_difference(a, b).round(10).to_dict(), {'2020-02': 0.15})
+
+    def test_c_s0_uses_state_only(self):
+        spec = nm.MODELS['C-S0']
+        self.assertEqual(set(spec['numeric']), set(nm.STATE))
+        self.assertEqual(spec['categorical'], ['sic2'])
+        self.assertFalse(set(spec['numeric']) & set(nm.SHOCK + nm.SUE + nm.X + nm.PROFILE + nm.MACRO_STATE + nm.EVENT))
+        self.assertNotIn('C-S0', nm.V12_FAMILY)
+        f = synthetic()
+        p, arts, imp, audit = nm.walk_forward(f, S, 'C-S0', 21, years=(2021,))
+        self.assertEqual(len(p), (f.day0.dt.year == 2021).sum())
+        self.assertTrue(set(imp.feature) <= set(nm.STATE) | {'sic2'})
 
 
 class PseudoEventTests(unittest.TestCase):

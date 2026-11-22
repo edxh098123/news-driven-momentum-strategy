@@ -598,6 +598,15 @@ def training_mask(exec_idx, train_end_idx, horizon=TRAIN_HORIZON, embargo=EMBARG
 
 
 # ======================================================================= assembly
+def size_tercile_column(p, idx, c, size_q):
+    """Lagged-cap tercile among PIT members on the day0 panel row (profile / exposure shrinkage group)."""
+    ok = (c >= 0) & (idx < p.T)
+    ii, cc = np.clip(idx, 0, p.T - 1), np.clip(c, 0, None)
+    q = size_q[ii]
+    sz = np.where(ok, p.size_lag[ii, cc], np.nan)
+    return np.where(np.isfinite(sz) & np.isfinite(q[:, 0]), (sz > q[:, 0]).astype(int) + (sz > q[:, 1]).astype(int), np.nan)
+
+
 def event_features(ev, p, news, size_q, macro_tbl, subtract_alpha=True):
     """Features for any event rows with columns permno, idx, profile_group, class (plus optional fields)."""
     idx = ev.prow.to_numpy().astype(int)      # panel row of day0
@@ -617,9 +626,7 @@ def event_features(ev, p, news, size_q, macro_tbl, subtract_alpha=True):
     ii, cc = np.clip(idx, 0, p.T - 1), np.clip(c, 0, None)
     f['log_size_lag'] = np.where(ok, np.log(np.where(p.size_lag[ii, cc] > 0, p.size_lag[ii, cc], np.nan)), np.nan)
     f['sic2'] = np.where(ok, p.sic2[ii, cc], np.nan)
-    q = size_q[ii]
-    sz = np.where(ok, p.size_lag[ii, cc], np.nan)
-    f['size_tercile'] = np.where(np.isfinite(sz) & np.isfinite(q[:, 0]), (sz > q[:, 0]).astype(int) + (sz > q[:, 1]).astype(int), np.nan)
+    f['size_tercile'] = size_tercile_column(p, idx, c, size_q)
     liq = liquidity_features(p, idx, c)
     liq.index = ev.index
     f = f.join(liq)
@@ -842,6 +849,8 @@ def recompute_residual_block(fp, lab, p, off, c1_idx_by_permno, subtract_alpha):
     if not (lab.event_id.to_numpy() == f.event_id.to_numpy()).all():
         raise ValueError('feature and label panels are not row-aligned')
     idx, c = f.prow.to_numpy().astype(int), p.cols(f.permno)
+    size_q = size_terciles(p)
+    f['size_tercile'] = size_tercile_column(p, idx, c, size_q)   # shrinkage group; not stored in the Stage B panel
     a = alpha_for_residual(f.mm_alpha.to_numpy(), subtract_alpha)
     rf = residual_features(p, idx, c, a, f.beta.to_numpy(), f.sigma_idio.to_numpy())
     for col in ('ar01', 'sar01', 'ar_day0', 'runup'):
@@ -849,7 +858,7 @@ def recompute_residual_block(fp, lab, p, off, c1_idx_by_permno, subtract_alpha):
     f['macro_resp'] = np.where(f['class'].eq('macro'), f.ar_day0, np.nan)
     f = macro_exposure_columns(f)
     f['agree_state'] = agree_state_column(f)
-    pr = profiles(f.assign(cont21=rf._cont21.to_numpy()), size_terciles(p))
+    pr = profiles(f.assign(cont21=rf._cont21.to_numpy()), size_q)
     for col in pr.columns:
         f[col] = pr[col].to_numpy()
     new = labels(p, idx, c, a, f.beta.to_numpy(), f.sigma_idio.to_numpy(), c1_idx_by_permno, f.permno.to_numpy())

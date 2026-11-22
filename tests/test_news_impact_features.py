@@ -283,8 +283,9 @@ class AlphaFreeResidualTests(unittest.TestCase):
         (f3, l3, _), (f2, l2, _) = self.v13, self.v12
         c1 = f2[f2.event_kind.eq('earnings')]
         c1_map = {k: np.sort(v.to_numpy() - self.i0) for k, v in c1.groupby('permno').idx}
+        stored = f2.drop(columns=['size_tercile'])           # the Stage B feature panel does not store size_tercile
         for alpha_flag, (ft, lt) in ((True, (f2, l2)), (False, (f3, l3))):
-            fr, lr = nf.recompute_residual_block(f2, l2, self.p, self.i0, c1_map, subtract_alpha=alpha_flag)
+            fr, lr = nf.recompute_residual_block(stored, l2, self.p, self.i0, c1_map, subtract_alpha=alpha_flag)
             for col in nf.RESIDUAL_FEATURES + nf.RESIDUAL_FEATURES_INVARIANT:
                 a, b = fr[col], ft[col].reset_index(drop=True)
                 if col == 'agree_state':

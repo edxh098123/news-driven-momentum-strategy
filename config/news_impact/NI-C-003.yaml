@@ -16,7 +16,8 @@ scope: >-
 trials_in_run: 24          # 8 models x 3 horizons; cumulative 21 (v1.2) + 24 = 45; controls are not trials
 
 inputs:
-  stage_b_exp_id: NI-B-002                     # verified against the registry artifact manifest
+  stage_b_exp_id: NI-B-003                     # verified against the registry artifact manifest (NI-B-002 failed before
+                                               # computing anything; NI-B-003 is its code-only rerun; this card had not run)
   stage_b_card: config/news_impact/NI-B-001.yaml   # data settings for the pseudo-event panel (unchanged)
 
 prespecified_tests: config/news_impact/NI-C-003_prespecified_tests.json
