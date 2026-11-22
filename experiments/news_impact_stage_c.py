@@ -158,6 +158,10 @@ def stage_c(card, out, notes, smoke_label_noise_seed=None, skip_pseudo=False):
     else:
         pf, pinfo = pseudo_panel(card, f, sessions, closes, run_b)
         pf = attach(nm.prepare(pf), sessions)
+        if smoke_label_noise_seed is not None:
+            rng = np.random.default_rng(smoke_label_noise_seed + 1)
+            for h in nm.HORIZONS:
+                pf[f'y{h}'] = np.where(np.isfinite(pf[f'y{h}']), rng.normal(size=len(pf)), np.nan)
     notes['pseudo'] = pinfo
     ppreds = [pd.DataFrame(columns=['event_id', 'model', 'horizon', 'oos_year', 'prediction'])]
     for model in ([] if skip_pseudo else card['negative_controls']['pseudo_models']):
@@ -230,7 +234,8 @@ def stage_c(card, out, notes, smoke_label_noise_seed=None, skip_pseudo=False):
                      primary_family_significant_bh=tt[(tt.family == 'primary') & (tt.p_bh < .05)].id.tolist(),
                      primary_family_significant_by=tt[(tt.family == 'primary') & (tt.p_by < .05)].id.tolist(),
                      power_note='72 monthly observations; with a monthly IC standard deviation near 0.10 the standard error of the mean is about 0.012. Non-significance is not evidence of no effect; significance also requires subperiod consistency.',
-                     trials_in_run=card['trials_in_run'])
+                     trials_in_run=card['trials_in_run'],
+                     cumulative_trials=gov.cumulative_trials(REGISTRY) + int(card['trials_in_run']))
     (out / 'objective_conclusions.json').write_text(json.dumps(objective, indent=1, default=str))
     notes['seconds'] = round(time.monotonic() - t0, 1)
     return dict(objective=objective, tests=tt), notes
@@ -242,7 +247,7 @@ def write_report_c(out, card, result, notes, integrity, git):
     obj = json.loads((out / 'objective_conclusions.json').read_text())
     f = lambda v: '' if v is None or (isinstance(v, float) and not np.isfinite(v)) else f'{v:.4f}'
     L = [f"# News Impact v1.2 — 阶段 C 报告（{card['exp_id']}）", '',
-         f"规格 v1.2（SHA-256 `{card['spec']['sha256'][:16]}…`），Git commit `{git['commit'][:12]}`，工作区{'不干净（diff 已保存）' if git['dirty'] else '干净'}。试验数 {card['trials_in_run']}。未构建任何组合。", '',
+         f"规格 v1.2（SHA-256 `{card['spec']['sha256'][:16]}…`），Git commit `{git['commit'][:12]}`，工作区{'不干净（diff 已保存）' if git['dirty'] else '干净'}。本次新增试验 {card['trials_in_run']}，累计试验 {obj['cumulative_trials']}。未构建任何组合。", '',
          '## 1. 主检验（月度合并 Spearman IC，OOS 2020–2025）', '',
          '| 检验 | 均值 | 95% 区间 | p | BH | BY | 月数 |', '|---|---|---|---|---|---|---|']
     for r in tt.itertuples():

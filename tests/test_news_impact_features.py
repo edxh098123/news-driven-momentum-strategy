@@ -215,6 +215,10 @@ class PITPerturbationTests(unittest.TestCase):
         self.assertEqual(len(corp), 2)
         self.assertTrue(corp.sue_eps_pit.isna().all() and corp.sar01.notna().all())
         self.assertEqual(set(lab.loc[corp.index, 'y21_status']), {'complete'})
+        from method.news_impact_models import prepare, BASE, X, PROFILE
+        prep = prepare(corp.assign(**{'class': 'pseudo'}))
+        self.assertTrue(set(BASE + X + PROFILE) <= set(prep.columns))
+        self.assertEqual(prep.n_adjacent_202.tolist(), [0.0, 0.0])
 
     def test_label_window_and_censoring(self):
         p, news, i0 = make_panel(T=650)

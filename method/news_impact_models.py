@@ -53,7 +53,8 @@ def prepare(fp):
     f = fp.copy()
     for k in ('earnings', 'earnings_202_only', '8k_other'):
         f['kind_' + k] = f.event_kind.eq(k).astype(float).where(f['class'].eq('corporate'))
-    f['n_adjacent_202'] = pd.to_numeric(f.get('n_adjacent_202'), errors='coerce').fillna(0.0)
+    f['n_adjacent_202'] = (pd.to_numeric(f['n_adjacent_202'], errors='coerce').fillna(0.0) if 'n_adjacent_202' in f
+                           else 0.0)
     m1, m2 = f.event_code.eq('M1'), f.event_code.eq('M2')
     f['is_M1'] = m1.astype(float)
     f['shock_M1'] = np.where(m1, f.policy_shock_2y, 0.0)
