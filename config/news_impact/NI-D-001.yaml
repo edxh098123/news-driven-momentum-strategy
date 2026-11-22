@@ -1,0 +1,99 @@
+# News Impact Learning v1.3.1 — Stage D experiment card (exploratory, descriptive; written and committed before the run).
+exp_id: NI-D-001
+parent: NI-C-003
+stage: D
+nature: exploratory_descriptive
+results_seen_before_design: true    # NI-C-003 model-level results were seen; no portfolio result has been computed
+approval:
+  registry_record: approval        # experiments/registry.jsonl line with record_type=approval and exp_id=NI-D-001
+  approved_at_utc: '2026-11-22T06:25:44Z'
+spec:
+  path: research/NEWS_IMPACT_ML_SPEC.md
+  version: v1.3.1
+  sha256: 0851129a7e4db1d1924315676e9b20140055fed1433067bf46cd1faef3631a25
+scope: >-
+  Descriptive portfolios from the saved NI-C-003 OOS predictions only (no model is retrained). Results do not change
+  the V5 verdict or the V6 archive decision and may not be used to change any model, feature, threshold, holding
+  period or portfolio rule. No extra variants and no post-hoc analysis. Stop after the report and the final-note draft.
+trials_in_run: 0                     # model-level trials (unchanged, cumulative 45)
+portfolio_trials_in_run: 18          # 3 models x 3 holding periods x {long-only, long-short}; cost tiers are sensitivity, not trials
+
+inputs:
+  stage_c_exp_id: NI-C-003           # oos_predictions.parquet and models/ verified against the registry artifact manifest
+  stage_b_exp_id: NI-B-004           # feature panel (decision-time attributes) verified against its manifest
+  data_card: config/news_impact/NI-B-001.yaml   # identical CRSP / S&P 500 TR / liquidity reads (read only)
+
+books:
+  models: [C-S0, C-GX, C-GXP]
+  horizons: [5, 21, 63]
+  primary: long_only
+  sensitivity: long_short
+  period: {start_nav_session: '2019-12-31', first: '2020-01-01', last: '2025-12-31'}   # NAV = 1 at the 2019-12-31 close
+
+timing:
+  decision: tau = day0 + 1 session close (prediction known at tau)
+  entry: execution close = day0 + 2 sessions (the label's exec session); no fill if the stock is not tradable at that close (order recorded as unfilled, never moved)
+  exit: close of entry + h sessions (the last session of the y_h window); if not tradable then, the exit waits for the next tradable close (recorded); positions open on 2025-12-31 are marked at that close without an exit cost
+  same_day_order: new orders of a decision date are processed by prediction, highest first for longs and lowest first for shorts; ties by event_id
+
+selection:
+  predictions: NI-C-003 oos_predictions for the model and horizon (corporate, model_eligible events with an OOS prediction)
+  thresholds: >-
+    per model x horizon x OOS year, the 80th (long) and 20th (short) percentiles of that year's model's in-sample
+    predictions on its own training window (rows exactly as in walk_forward: corporate, model_eligible, day0 >=
+    2016-01-01, finite y_h, exec + 63 + 5 <= first session of the OOS year), computed by loading the saved LightGBM
+    model text; the loaded models must reproduce the saved OOS predictions (max abs difference <= 1e-9) or the run stops
+  long: prediction >= P80; short (long-short sensitivity only): prediction <= P20
+  liquidity_filter: >-
+    price >= 5 USD: |CRSP dlyprc| at the tau close; dollar volume: the event's dollar_volume_median60 (sessions -60..-1
+    before day0, >= 40 observations, NI-B-001 definition) >= the 10th percentile, across PIT S&P 500 members, of the same
+    60-session median dollar volume measured at the last session of the previous calendar month (known before any
+    decision of the month). Missing values fail the filter.
+
+sizing:
+  new_position: 2% of NAV at the entry close (NAV after that close's marks and exits)
+  single_stock_cap: 5% of NAV per stock and side (sum of open lots at current marked value); a new lot is cut to the remaining room
+  gross_long_cap: 100% of NAV including locked terminal claims; a new long is cut to the remaining room and to the cash available after its cost
+  gross_short_cap: 100% of NAV (long-short only), same single-stock rule
+  partial_fill: a lot cut below 2% is filled at the reduced size; below 1e-6 of NAV it is recorded as not filled
+  cash: unused cash and short proceeds earn 0 (spec section 7); no recapitalization, no NAV floor
+
+costs:
+  primary: 10 bps per side on traded notional (entries and exits)
+  sensitivity: by liquidity tercile of the event's dollar_volume_median60 among PIT members at the previous month end -> top tercile 5 bps, middle 10 bps, bottom 20 bps (same tercile used at entry and exit)
+  short_borrow: 0 (spec section 7 states no borrow cost); shorts assume borrow availability and settlement — labeled as assumptions
+
+accounting:
+  engine: >-
+    independent event-book ledger (method/news_impact_portfolio.py). method/engine.py rebalances a ranked portfolio
+    back to target weights on each formation date, which contradicts section 7 (fixed 2% notional at entry, drift, h-day
+    holds, overlapping lots); per section 7 a separate ledger with its own cash reconciliation is used. Protected files are
+    hashed before and after the run.
+  returns: >-
+    Method A single-session returns from the existing EventReturnContext (read only). Stale (MP) sessions keep the last
+    confirmed mark as pending_valuation (0 recognized) and the verified multi-period return is booked once on the
+    resolution session; a verified terminal value after delisting becomes a locked, unsettled claim held at that value
+    (zero interest, not reinvestable, never sold at an assumed price); any unresolved return interval on a held lot makes
+    the book strict_incomplete from that session (cutoff reported, no full-period metrics).
+  reconciliation: every session, NAV = cash + sum of long lot values + sum of short lot values (signed), and cash changes equal trade cash flows minus costs; any break stops the book
+
+benchmarks:
+  sp500_tr: S&P 500 total return series used by the labels (DataAccess.benchmark), daily
+  same_pool_equal_weight: >-
+    daily-rebalanced equal weight over PIT S&P 500 members with an observed single-session return that day (stale,
+    resolution, unresolved and post-terminal stock-days excluded; excluded share reported); no costs; descriptive only
+
+metrics:
+  window: NAV path 2019-12-31 close to 2025-12-31 close; subperiods 2020-2021 and 2022-2025 are slices of the same path
+  cagr: calendar-time (NAV_end / NAV_start)^(365.25 / days) - 1
+  sharpe: mean / std of daily returns x sqrt(252), risk-free 0 (cash earns 0)
+  volatility: std of daily returns x sqrt(252)
+  max_drawdown: on the daily NAV path
+  beta: OLS slope of daily book return on daily S&P 500 TR
+  average_positions: mean number of open lots per session (and distinct stocks)
+  capital_usage: mean gross long value / NAV (long-short also gross short / NAV)
+  annual_turnover: sum over sessions of (buy + sell notional) / NAV / 2, per year
+  cost_drag: sum over sessions of cost / NAV, per year
+  excess: >-
+    vs benchmarks and vs C-S0 (same horizon and side): annualized mean daily return difference x 252, tracking error
+    (std x sqrt(252)), their ratio, and the CAGR difference; descriptive only, no inference
