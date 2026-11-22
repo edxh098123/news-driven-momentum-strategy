@@ -299,5 +299,56 @@ class AlphaFreeResidualTests(unittest.TestCase):
                     np.testing.assert_allclose(lr[col].astype(float), lt[col].astype(float), rtol=0, atol=1e-12, err_msg=col)
 
 
+class StageBRecomputeIntegrationTests(unittest.TestCase):
+    """Stage B' end to end on a parent panel written by the same Stage B finalize (WRDS reads replaced by the synthetic panel)."""
+
+    def test_stage_b_recompute_on_finalized_parent(self):
+        import json, tempfile
+        from pathlib import Path
+        from unittest import mock
+        import experiments.news_impact_stage_b as sb
+        p, news, i0 = make_panel(alpha=0.004)
+        t = PITPerturbationTests()
+        fp, lab, _ = t.build(p, news, i0, subtract_alpha=True)
+        fp3, lab3, _ = t.build(p, news, i0, subtract_alpha=False)
+        with tempfile.TemporaryDirectory() as tmp:
+            parent, out = Path(tmp) / 'parent', Path(tmp) / 'out'
+            parent.mkdir(); out.mkdir()
+            card_b = dict(calendar=dict(clock_start=str(S[0].date()), clock_end=str(S[-1].date())))
+            sb.finalize(card_b, parent, {}, fp.copy(), lab.copy(), 0.0)
+            pd.DataFrame(dict(event_id=['m1'])).to_csv(parent / 'macro_shocks.csv', index=False)
+            card = dict(reproduction_tolerance=1e-9, inputs=dict(stage_b_exp_id='X', data_card='unused'),
+                        recompute=dict(features=nf.RESIDUAL_FEATURES, labels=nf.RESIDUAL_LABELS,
+                                       labels_check_equal_to_parent=['y5_mkt_adj', 'y21_industry', 'y21_status']))
+            (Path(tmp) / 'config').mkdir()
+            (Path(tmp) / 'config/settings.json').write_text('{"wrds_user": "x"}')
+            (Path(tmp) / 'data_card.yaml').write_text('unused')
+            card['inputs']['data_card'] = 'data_card.yaml'
+            with mock.patch.object(sb, 'ROOT', Path(tmp)), mock.patch.object(sb, 'verify_stage_a', return_value=(parent, {})), \
+                 mock.patch.object(sb.yaml, 'safe_load', return_value=card_b), \
+                 mock.patch.object(sb, 'DataAccess', return_value=mock.Mock(query_stats=[])), mock.patch.object(sb.src, 'CatalogReader'), \
+                 mock.patch.object(sb, 'read_market_inputs', return_value={}), \
+                 mock.patch.object(sb, 'build_daily_panel', return_value=(p, 0)):
+                notes = {}
+                res, _ = sb.stage_b_recompute(card, out, notes)
+            self.assertFalse(res.get('stopped'), notes.get('stopped'))
+            self.assertTrue(all(v['ok'] for v in notes['reproduction_check'].values()))
+            self.assertTrue(notes['copied_identical'])
+            self.assertIn('ar_day0', notes['not_stored_in_parent'])
+            new_f = pd.read_parquet(out / 'feature_panel.parquet')
+            new_l = pd.read_parquet(out / 'label_panel.parquet')
+            old_f = pd.read_parquet(parent / 'feature_panel.parquet')
+            self.assertEqual(list(new_f.columns), list(old_f.columns))          # parent layout kept
+            k = fp3.set_index('event_id')
+            for col in ('sar01', 'runup', 'prof_cont21', 'macro_resp', 'beta_policy'):
+                np.testing.assert_allclose(new_f.set_index('event_id')[col].astype(float), k.loc[new_f.event_id, col].astype(float),
+                                           atol=1e-12, err_msg=col)
+            np.testing.assert_allclose(new_l.y21.astype(float), lab3.set_index('event_id').loc[new_l.event_id, 'y21'].astype(float), atol=1e-12)
+            json.loads((out / 'recompute_audit.json').read_text())
+            card.update(exp_id='T', spec=dict(path='spec.md', sha256='0' * 64))
+            sb.write_report_b2(out, card, res, notes, dict(files_checked=1, unchanged=True), dict(commit='0' * 40, dirty=False))
+            self.assertIn('复现检查', (out / 'stage_b_report.md').read_text(encoding='utf-8'))
+
+
 if __name__ == '__main__':
     unittest.main()

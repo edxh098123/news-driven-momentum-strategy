@@ -379,8 +379,11 @@ def stage_b_recompute(card, out, notes):
     mm = nf.market_model(panel, fp.prow.to_numpy().astype(int), c)
     rep = {col: _compare(mm[col], fp[col], tol) for col in ('mm_alpha', 'beta', 'sigma_idio')}
     f_old, l_old = nf.recompute_residual_block(fp, lab, panel, off, c1_map, subtract_alpha=True)
+    stored = [col for col in nf.RESIDUAL_FEATURES if col in fp]
+    notes['not_stored_in_parent'] = [col for col in nf.RESIDUAL_FEATURES + nf.RESIDUAL_FEATURES_INVARIANT if col not in fp]
     for col in nf.RESIDUAL_FEATURES + nf.RESIDUAL_FEATURES_INVARIANT:
-        rep[col] = _compare(f_old[col], fp[col], tol)
+        if col in fp:
+            rep[col] = _compare(f_old[col], fp[col], tol)
     for col in l_old.columns.drop('event_id'):
         rep['label:' + col] = _compare(l_old[col], lab[col], tol)
     notes['reproduction_check'] = rep
@@ -392,7 +395,7 @@ def stage_b_recompute(card, out, notes):
 
     # 2. V1/V2 recomputation without alpha.
     f_new, l_new = nf.recompute_residual_block(fp, lab, panel, off, c1_map, subtract_alpha=False)
-    inv = {col: _compare(f_new[col], fp[col], tol) for col in nf.RESIDUAL_FEATURES_INVARIANT}
+    inv = {col: _compare(f_new[col], fp[col], tol) for col in nf.RESIDUAL_FEATURES_INVARIANT if col in fp}
     inv.update({'label:' + col: _compare(l_new[col], lab[col], tol) for col in card['recompute']['labels_check_equal_to_parent']})
     notes['invariant_check'] = inv
     bad = [k for k, v in inv.items() if not v['ok']]
@@ -405,7 +408,7 @@ def stage_b_recompute(card, out, notes):
         raise SystemExit('Card recompute scope differs from method/news_impact_features.py')
     fp2, lab2 = fp.copy(), lab.copy()
     changed = {}
-    for col in nf.RESIDUAL_FEATURES:
+    for col in stored:      # parent layout kept: columns the parent never stored (ar_day0) are not added
         fp2[col] = f_new[col].to_numpy() if col != 'agree_state' else f_new[col].astype(object).to_numpy()
         d = _compare(f_new[col], fp[col], 0.0)
         changed[col] = dict(rows_with_value_new=int(pd.Series(f_new[col]).notna().sum()),
@@ -416,7 +419,7 @@ def stage_b_recompute(card, out, notes):
         changed['label:' + col] = dict(rows_with_value_new=int(np.isfinite(l_new[col]).sum()),
                                        rows_different=int((l_new[col].fillna(np.inf) != lab[col].fillna(np.inf)).sum()))
     notes['changed_values'] = changed
-    copied = [c_ for c_ in fp.columns if c_ not in nf.RESIDUAL_FEATURES]
+    copied = [c_ for c_ in fp.columns if c_ not in stored]
     notes['copied_feature_columns'] = len(copied)
     notes['copied_identical'] = bool(all(fp2[c_].equals(fp[c_]) for c_ in copied) and
                                      all(lab2[c_].equals(lab[c_]) for c_ in lab.columns if c_ not in nf.RESIDUAL_LABELS))
@@ -432,13 +435,13 @@ def stage_b_recompute(card, out, notes):
     notes['availability_violations'] = int(av.violations.sum())
     fp2['year'] = fp2.day0.dt.year
     miss = []
-    for col in nf.RESIDUAL_FEATURES:
+    for col in stored:
         g = fp2.groupby(['class', 'year'])[col].apply(lambda s_: s_.isna().mean()).rename('missing_rate').reset_index()
         g['feature'] = col
         miss.append(g)
     pd.concat(miss).pivot_table(index=['class', 'feature'], columns='year', values='missing_rate').to_csv(out / 'feature_missing_by_year.csv')
     dist = []
-    for col in nf.RESIDUAL_FEATURES:
+    for col in stored:
         for cl, g in fp2.groupby('class'):
             if col == 'agree_state':
                 vc = g[col].value_counts(dropna=False)
@@ -462,7 +465,7 @@ def stage_b_recompute(card, out, notes):
             x = (frame[col] if not col.endswith('_v12_parent') else lab[f'y{h}']).dropna()
             ld.append(dict(label=col, count=len(x), mean=x.mean(), std=x.std(), **{f'p{q}': x.quantile(q / 100) for q in (1, 5, 50, 95, 99)}))
     pd.DataFrame(ld).to_csv(out / 'label_distribution_unconditional.csv', index=False)
-    audit = dict(scope=dict(features=nf.RESIDUAL_FEATURES, invariant_features=nf.RESIDUAL_FEATURES_INVARIANT, labels=nf.RESIDUAL_LABELS,
+    audit = dict(scope=dict(features=stored, not_stored_in_parent=notes['not_stored_in_parent'], invariant_features=nf.RESIDUAL_FEATURES_INVARIANT, labels=nf.RESIDUAL_LABELS,
                             copied_feature_columns=len(copied)), reproduction_check=rep, invariant_check=inv, changed_values=changed,
                  copied_identical=notes['copied_identical'], panel=dict(sessions=int(panel.T), permnos=int(len(panel.permnos))))
     (out / 'recompute_audit.json').write_text(json.dumps(audit, indent=1, default=str))
@@ -492,7 +495,8 @@ def write_report_b2(out, card, result, notes, integrity, git):
         L += ['', '## 3. 重算范围与变化行数', '', '| 列 | 新值有值行 | 与父运行不同的行 |', '|---|---|---|']
         for k, v in notes['changed_values'].items():
             L.append(f"| {k} | {v['rows_with_value_new']} | {v['rows_different']} |")
-        L += ['', f"其余 {notes['copied_feature_columns']} 个特征面板列与全部其他标签列逐值复制，核对{'一致' if notes['copied_identical'] else '不一致'}。"
+        L += ['', f"父面板未存储、因而不写出的列：{', '.join(notes.get('not_stored_in_parent', [])) or '无'}（`ar_day0` 只是宏观行 `macro_resp` 的来源，已通过 `macro_resp` 复现与重算）。", '',
+              f"其余 {notes['copied_feature_columns']} 个特征面板列与全部其他标签列逐值复制，核对{'一致' if notes['copied_identical'] else '不一致'}。"
               f"`macro_shocks.csv` 原样复制（SHA-256 相同）。", '',
               f"特征 available_at 审计违规行数：{notes.get('availability_violations')}（`feature_availability_audit.csv`）。", '',
               '## 4. 新列的缺失率（全期均值，按类别）', '']
