@@ -43,7 +43,7 @@ selection:
     predictions on its own training window (rows exactly as in walk_forward: corporate, model_eligible, day0 >=
     2016-01-01, finite y_h, exec + 63 + 5 <= first session of the OOS year), computed by loading the saved LightGBM
     model text; the loaded models must reproduce the saved OOS predictions (max abs difference <= 1e-9) or the run stops
-  long: prediction >= P80; short (long-short sensitivity only): prediction <= P20
+  long: 'prediction >= P80; short (long-short sensitivity only): prediction <= P20'
   liquidity_filter: >-
     price >= 5 USD: |CRSP dlyprc| at the tau close; dollar volume: the event's dollar_volume_median60 (sessions -60..-1
     before day0, >= 40 observations, NI-B-001 definition) >= the 10th percentile, across PIT S&P 500 members, of the same
