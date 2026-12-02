@@ -1,0 +1,36 @@
+# PX-001 step 2 (2010-2025 descriptive) — rerun card, committed before the run.
+exp_id: PX-001-S2R
+parent: PX-001-S2
+change_from_parent: >-
+  No change to code, data, rules or variants. PX-001-S2 failed while opening the WRDS connection, before any data
+  were read or any variant was computed (the wrds library's first connection attempt failed silently and it then
+  asked for interactive credentials). A direct connection test then succeeded after 26.5 s. The 4 trials are
+  already counted on the PX-001-S2 registry line, so this rerun counts 0.
+registration_exp_id: PX-001
+project: price
+stage: step2_descriptive
+results_seen_before_design: true      # 2010-2025 S&P 500 prices and Price experiments were seen before
+spec:
+  path: research/PX_001_SPEC.md
+  version: v1.0
+  sha256: c3584d461d2ea6810e7d9b3aa75d65ca1b071b477bf5e5287cf84a7acdba4281
+trials_in_run: 0                      # counted on PX-001-S2 (failed before any computation); T-121-0.5, T-121-1.0, T-127-0.5, T-127-1.0; frozen benchmark is a reference, not a trial
+scope: descriptive only; not a decision input (spec section 7); each variant runs once; no parameter changes after results
+
+period: {start: '2010-01-01', end: '2025-12-31', first_formation: '2009-12-31', data_warm: '2008-01-01'}
+variants:
+  T-121-0.5: {signal: mom_12_1, k: 0.5}
+  T-121-1.0: {signal: mom_12_1, k: 1.0}
+  T-127-0.5: {signal: intermediate_12_7, k: 0.5}
+  T-127-1.0: {signal: intermediate_12_7, k: 1.0}
+weights: {benchmark: previous-session CRSP dlycap of tradable PIT S&P 500 members, winsor_sd: 3.0, single_stock_cap: 0.10, long_only: true, fully_funded_post_fee: true}
+schedule: last trading session of March, June, September, December; execution next session close; drift between rebalances
+costs: {one_way: 0.001, borrow: 0.0, cash_interest: 0.0}
+accounting: StrictObserved (record_positions) with max_stale_sessions from config/settings.json; allow_partial_orders true; missing delisting return -> strict incomplete plus -30/-55/-100 scenarios
+benchmark: comp.idx_daily gvkeyx 000003 prccddiv (S&P 500 TR)
+factors: ff.factors_daily mktrf smb hml umd rf (Carhart alpha; fields verified at run time)
+frozen_reference: result/experiments/intermediate_beta_neutral (portfolio_metrics.csv frozen row; derived_daily_nav.csv annual_long_0_strict); read only, not rerun
+external_reference: MTUM total return from CRSP from inception (2013), PERMNO verified from crsp.stksecurityinfohist; reference only
+inference: {ir_bootstrap_block_sessions: 126, reps: 1000, seed: 417}
+subperiods: [['2010_2020', '2010-01-01', '2020-12-31'], ['2021_2025', '2021-01-01', '2025-12-31']]
+output: result/price/PX-001-S2_<UTC stamp>/
