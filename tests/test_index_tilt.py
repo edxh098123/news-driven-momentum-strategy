@@ -88,6 +88,40 @@ class StatTests(unittest.TestCase):
         self.assertAlmostEqual(a['loading_umd'], 0.3, places=3)
 
 
+class LoadDataTests(unittest.TestCase):
+    def test_query_parameters_are_python_types(self):
+        """Every list parameter sent to WRDS must hold plain Python ints (numpy ints are rejected by psycopg2)."""
+        import experiments.px001 as px
+        sent = []
+
+        class FakeDB:
+            query_stats = []
+            def membership(self, s, e): return pd.DataFrame(dict(permno=[10001], mbrstartdt=[pd.Timestamp('2000-01-01')], mbrenddt=[pd.Timestamp('2030-01-01')]))
+            def prices(self, *a, **k): return pd.DataFrame(dict(permno=np.array([10001], dtype='int64'), dlycaldt=[pd.Timestamp('2010-01-04')]))
+            def delistings(self, s, e, p): sent.append(p); return pd.DataFrame()
+            def benchmark(self, s, e): return pd.DataFrame()
+            def close(self): pass
+
+        class FakeReader:
+            audit = []
+            def __init__(self, db): pass
+            def table(self, schema, table, cols): return f'{schema}.{table}', ','.join(cols)
+            def query(self, sql, params):
+                sent.append(params)
+                if 'stksecurityinfohist' in sql:
+                    return pd.DataFrame(dict(permno=np.array([13851], dtype='int64'), ticker=['MTUM']))
+                return pd.DataFrame()
+
+        card = dict(period=dict(data_warm='2008-01-01', end='2025-12-31'))
+        with mock.patch.object(px, 'DataAccess', return_value=FakeDB()), mock.patch.object(px.src, 'CatalogReader', FakeReader), \
+             mock.patch.object(px.src, 'crsp_liquidity', side_effect=lambda r, p, s, e: sent.append(p) or pd.DataFrame()):
+            px.load_data(card, dict(wrds_user='x'))
+        lists = [v for x in sent for v in (x.values() if isinstance(x, dict) else [x]) if isinstance(v, list)]
+        self.assertTrue(lists)
+        for v in lists:
+            self.assertTrue(all(type(i) is int for i in v), v)
+
+
 class StepIntegrationTests(unittest.TestCase):
     """PX-001 step driver end to end on synthetic CRSP-like data (WRDS reads replaced), through the report."""
 

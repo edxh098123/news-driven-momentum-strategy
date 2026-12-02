@@ -36,13 +36,13 @@ def load_data(card, cfg):
         permnos = members.permno.dropna().astype(int).unique().tolist()
         dl = db.delistings(warm, end, permnos)
         bench = db.benchmark(warm, end)
-        caps = src.crsp_liquidity(reader, sorted(prices.permno.unique()), warm, end)
+        caps = src.crsp_liquidity(reader, [int(x) for x in sorted(prices.permno.unique())], warm, end)
         table, sel = reader.table('ff', 'factors_daily', ['date', 'mktrf', 'smb', 'hml', 'umd', 'rf'])
         factors = reader.query(f'select {sel} from {table} where date between %(s)s and %(e)s order by date', dict(s=warm, e=end))
         mt = reader.query("select permno, ticker, issuernm, secinfostartdt, secinfoenddt from crsp.stksecurityinfohist where ticker='MTUM' order by secinfostartdt", {})
         mtum = None
         if len(mt):
-            mp = sorted(mt.permno.astype(int).unique())
+            mp = [int(x) for x in sorted(mt.permno.astype(int).unique())]     # python ints for the DB driver
             mtum = reader.query('select permno, dlycaldt, dlyret from crsp.dsf_v2 where permno=any(%(p)s) and dlycaldt between %(s)s and %(e)s order by dlycaldt',
                                 dict(p=mp, s='2013-01-01', e=end))
         stats = list(db.query_stats)
