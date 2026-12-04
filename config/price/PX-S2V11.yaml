@@ -1,0 +1,26 @@
+# PX-001 v1.1 / PX-002 v1.0: 2010-2025 rerun with strict and judgment paths (descriptive only), committed before the run.
+exp_id: PX-S2V11
+registration_exp_id: PX-001
+project: price
+driver: px_v11
+stage: v11_rerun_2010_2025_descriptive
+results_seen_before_design: true
+spec: {path: research/PX_001_SPEC.md, version: v1.1, sha256: e5e39ff8a876155291d7060e33e1de567f6990005844cbf6f89b0e52ab313a60}
+spec_px002: {path: research/PX_002_SPEC.md, version: v1.0, sha256: 8eb86299b039e6b1b371ee2977cf9c5fa0854a1087e7ffcb87a82c85a1e6fef2}
+trials_in_run: 4            # first run of the 4 PX-002 configurations; PX-001 configurations were counted on PX-001-S2
+scope: 只作描述，不作判断依据；每个变体只运行一次；严格路径与主判断路径（PX-001 第 9 节）。
+decision: false
+period: {start: '2010-01-01', end: '2025-12-31', first_formation: '2009-12-31', data_warm: '2006-06-01'}
+coverage_window: ['2010-01-01', '2025-12-31']
+subperiods: [['2010_2020', '2010-01-01', '2020-12-31'], ['2021_2025', '2021-01-01', '2025-12-31']]
+frozen_reference: result/experiments/intermediate_beta_neutral (saved frozen results, read only, not rerun)
+variants:
+  T-121-0.5: {signal: mom_12_1, k: 0.5}
+  T-121-1.0: {signal: mom_12_1, k: 1.0}
+  T-127-0.5: {signal: intermediate_12_7, k: 0.5}
+  T-127-1.0: {signal: intermediate_12_7, k: 1.0}
+  R-A-0.5: {signal: ram, k: 0.5}
+  R-A-1.0: {signal: ram, k: 1.0}
+  R-B-0.5: {signal: ram_ind, k: 0.5}
+  R-B-1.0: {signal: ram_ind, k: 1.0}
+output: result/price/PX-S2V11_<UTC stamp>/

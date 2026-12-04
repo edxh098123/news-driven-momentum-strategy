@@ -46,7 +46,10 @@ def main():
                  output=str(out.relative_to(ROOT)))
     notes, status, results = {}, 'failed', None
     try:
-        from experiments.px001 import run_step as run
+        if card.get('driver') == 'px_v11':
+            from experiments.px_v11 import run_step as run
+        else:
+            from experiments.px001 import run_step as run
         results, notes = run(card, out, notes)
         status = 'completed'
     except KeyboardInterrupt:
@@ -62,7 +65,10 @@ def main():
         (out / 'protected_integrity.json').write_text(json.dumps(integrity, indent=1))
         if results is not None:
             try:
-                from experiments.px001 import write_report
+                if card.get('driver') == 'px_v11':
+                    from experiments.px_v11 import write_report
+                else:
+                    from experiments.px001 import write_report
                 (out / 'run_notes.json').write_text(json.dumps(notes, indent=1, default=str, ensure_ascii=False))
                 write_report(out, card, notes, integrity, git)
             except Exception:
@@ -75,7 +81,8 @@ def main():
             metrics = dict(runs=results['records'], full_period={r.series: dict(cagr=r.cagr, sharpe=r.sharpe, active_return=getattr(r, 'active_return', None),
                                                                                 information_ratio=getattr(r, 'information_ratio', None)) for r in full.itertuples()})
         gov.append_registry(REGISTRY, {**entry, 'status': status, 'metrics': metrics,
-                                       'decision': ('step2_descriptive_complete_not_a_decision_input' if results is not None else f'run_{status}'),
+                                       'decision': (json.dumps(results.get('decisions'), ensure_ascii=False, default=str) if results is not None and results.get('decisions')
+                                                    else 'descriptive_complete_not_a_decision_input' if results is not None else f'run_{status}'),
                                        'protected_unchanged': integrity['unchanged']})
     print(json.dumps(dict(output=str(out), runs=results['records']), indent=1, ensure_ascii=False, default=str))
 

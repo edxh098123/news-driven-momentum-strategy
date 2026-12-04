@@ -1,0 +1,27 @@
+# PX-001 v1.1 step 4 / PX-002 v1.0: 1995-2009 one-time confirmation, committed before the run.
+exp_id: PX-S4
+registration_exp_id: PX-001
+project: price
+driver: px_v11
+stage: step4_1995_2009
+results_seen_before_design: false   # 1995-2009 data not viewed before registration (only used as warm-up history inside earlier runs from 2005)
+approval: {registry_record: approval, exp_id: PX-S4, scope: frozen benchmark rule rerun on 1995-2009 in a separate directory}
+spec: {path: research/PX_001_SPEC.md, version: v1.1, sha256: e5e39ff8a876155291d7060e33e1de567f6990005844cbf6f89b0e52ab313a60}
+spec_px002: {path: research/PX_002_SPEC.md, version: v1.0, sha256: 8eb86299b039e6b1b371ee2977cf9c5fa0854a1087e7ffcb87a82c85a1e6fef2}
+trials_in_run: 0            # configurations already counted (PX-001-S2: 4, PX-S2V11: 4)
+scope: 第四步，一次性确认；按 PX-001 第 7/9 节与 PX-002 第 4 节判断（主判断路径）；严格路径照常报告；冻结基准规则为授权重跑，独立目录。
+decision: true
+period: {start: '1995-01-01', end: '2009-12-31', first_formation: '1994-12-30', data_warm: '1991-06-01'}
+coverage_window: ['1993-01-01', '2009-12-31']
+subperiods: [['1995_2002', '1995-01-01', '2002-12-31'], ['2003_2009', '2003-01-01', '2009-12-31']]
+variants:
+  T-121-0.5: {signal: mom_12_1, k: 0.5}
+  T-121-1.0: {signal: mom_12_1, k: 1.0}
+  T-127-0.5: {signal: intermediate_12_7, k: 0.5}
+  T-127-1.0: {signal: intermediate_12_7, k: 1.0}
+  R-A-0.5: {signal: ram, k: 0.5}
+  R-A-1.0: {signal: ram, k: 1.0}
+  R-B-0.5: {signal: ram_ind, k: 0.5}
+  R-B-1.0: {signal: ram_ind, k: 1.0}
+  FROZEN-RULE: {rule: frozen, first_formation: '1993-12-31'}
+output: result/price/PX-S4_<UTC stamp>/

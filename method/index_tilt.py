@@ -139,3 +139,77 @@ def path_metrics(r, market, rf, start, end):
     return dict(cumulative_return=float(wealth.iloc[-1] - 1), cagr=float(wealth.iloc[-1] ** (1 / days) - 1), volatility=float(x.r.std(ddof=1) * np.sqrt(252)),
                 sharpe=float(ex.mean() / ex.std(ddof=1) * np.sqrt(252)), max_drawdown=float((wealth / wealth.cummax().clip(lower=1.0) - 1).min()),
                 beta=float(ex.cov(mx) / mx.var(ddof=1)))
+
+
+# ======================================================================= PX-002 risk-adjusted momentum (research/PX_002_SPEC.md)
+MIN_WEEKS, LOOKBACK_WEEKS, MIN_GROUP = 104, 156, 5
+
+
+def weekly_returns(ret, calendar):
+    """Weekly (week ending Friday) compounded total returns; a week with any missing daily return is missing."""
+    r = ret.reindex(calendar)
+    week = calendar.to_period('W-FRI')
+    wk = (1 + r).groupby(week).prod(min_count=1) - 1
+    complete = r.notna().groupby(week).all()
+    return wk.where(complete)
+
+
+def weekly_vol(weekly, date, lookback=LOOKBACK_WEEKS, min_weeks=MIN_WEEKS):
+    """Annualized std (x sqrt 52) over the last `lookback` complete weeks ending on or before `date`."""
+    end = pd.Timestamp(date).to_period('W-FRI')
+    if pd.Timestamp(date) < end.end_time.normalize():          # week containing `date` is not complete
+        end = end - 1
+    w = weekly.loc[:end].tail(lookback)
+    n = w.notna().sum()
+    return (w.std(ddof=1) * np.sqrt(52)).where(n >= min_weeks)
+
+
+def excess_momentum(ret, calendar, date, rf, months):
+    """Compounded total return between completed month-end marks -(months+2) (excl.) and -2 (incl.), minus compounded rf."""
+    marks = pd.Series(calendar, index=calendar).groupby(calendar.to_period('M')).max()
+    marks = marks[marks <= date]
+    if len(marks) < months + 2:
+        return pd.Series(dtype=float)
+    left, right = marks.iloc[-(months + 2)], marks.iloc[-2]
+    x = ret.loc[(ret.index > left) & (ret.index <= right)]
+    f = pd.Series(rf).reindex(x.index)
+    if f.isna().any():
+        return pd.Series(dtype=float)
+    return (1 + x.loc[:, x.notna().all()]).prod() - 1 - ((1 + f).prod() - 1)
+
+
+def plain_z(s):
+    s = pd.Series(s, dtype=float).dropna()
+    sd = s.std(ddof=1)
+    return (s - s.mean()) / sd if len(s) > 1 and sd > 0 else pd.Series(0.0, index=s.index)
+
+
+def risk_adjusted_score(r12, r6, sigma):
+    """0.5 z(r12/sigma) + 0.5 z(r6/sigma), each a plain cross-sectional z; both required."""
+    a = plain_z(r12 / sigma)
+    b = plain_z(r6 / sigma)
+    idx = a.index.intersection(b.index)
+    return 0.5 * a.reindex(idx) + 0.5 * b.reindex(idx)
+
+
+def industry_groups(codes, scored, min_size=MIN_GROUP):
+    """codes: DataFrame (index permno) of hierarchical labels, finest first. Each scored stock gets the finest
+    level whose group has >= min_size scored members; otherwise 'ALL'."""
+    out = pd.Series('ALL', index=scored, dtype=object)
+    remaining = pd.Index(scored)
+    for col in codes.columns:
+        lab = codes[col].reindex(remaining)
+        size = lab.map(lab.value_counts())
+        ok = lab.notna() & (size >= min_size)
+        out.loc[remaining[ok.to_numpy()]] = (col + ':' + lab[ok].astype(str)).to_numpy()
+        remaining = remaining[~ok.to_numpy()]
+    return out
+
+
+def group_standardize(score, groups):
+    """Standardize within groups (zero sd -> 0)."""
+    s = pd.Series(score, dtype=float).dropna()
+    g = pd.Series(groups).reindex(s.index)
+    mu = s.groupby(g).transform('mean')
+    sd = s.groupby(g).transform(lambda v: v.std(ddof=1) if len(v) > 1 else np.nan)
+    return ((s - mu) / sd).where(sd > 0, 0.0).fillna(0.0)
