@@ -1,0 +1,19 @@
+variant,scenario,status,error,sample_end,used_500_599
+T-121-0.5,strict,strict_incomplete,2007-02-01 unresolved missing return: 10942 (NT),2007-01-31,False
+T-121-0.5,judgment,judgment_undecidable,2007-02-01 unresolved missing return: 10942 (NT),2007-01-31,False
+T-121-1.0,strict,strict_complete,,2009-12-31,False
+T-121-1.0,judgment,judgment_complete,,2009-12-31,False
+T-127-0.5,strict,strict_incomplete,2003-03-19 unresolved missing return: 10693 (NT),2003-03-18,False
+T-127-0.5,judgment,judgment_undecidable,2003-03-19 unresolved missing return: 10693 (NT),2003-03-18,False
+T-127-1.0,strict,strict_incomplete,2003-03-19 unresolved missing return: 10693 (NT),2003-03-18,False
+T-127-1.0,judgment,judgment_undecidable,2003-03-19 unresolved missing return: 10693 (NT),2003-03-18,False
+R-A-0.5,strict,strict_incomplete,2002-08-09 multi-period return without tracked stale position: 86976 (P2),2002-08-08,False
+R-A-0.5,judgment,judgment_undecidable,2003-03-19 unresolved missing return: 10693 (NT),2003-03-18,False
+R-A-1.0,strict,strict_complete,,2009-12-31,False
+R-A-1.0,judgment,judgment_complete,,2009-12-31,False
+R-B-0.5,strict,strict_incomplete,2003-03-19 unresolved missing return: 10693 (NT),2003-03-18,False
+R-B-0.5,judgment,judgment_undecidable,2003-03-19 unresolved missing return: 10693 (NT),2003-03-18,False
+R-B-1.0,strict,strict_incomplete,2007-02-01 unresolved missing return: 10942 (NT),2007-01-31,False
+R-B-1.0,judgment,judgment_undecidable,2007-02-01 unresolved missing return: 10942 (NT),2007-01-31,False
+FROZEN-RULE,strict,strict_complete,,2009-12-31,False
+FROZEN-RULE,judgment,judgment_complete,,2009-12-31,False

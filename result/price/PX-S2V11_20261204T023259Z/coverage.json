@@ -1,0 +1,53 @@
+{
+ "window": [
+  "2010-01-01",
+  "2025-12-31"
+ ],
+ "sessions": 4024,
+ "gaps": [],
+ "sp500_tr": {
+  "first": "2006-06-01",
+  "missing_sessions": 0
+ },
+ "membership": {
+  "rows": 968,
+  "first_start": "1925-12-31",
+  "members_on_window_start": 500
+ },
+ "crsp_daily": {
+  "rows": 2796103,
+  "permnos": 874,
+  "first": "2006-06-01",
+  "last": "2025-12-31",
+  "missing_dlyret_share": 0.0016648170686129945,
+  "p_duration_rows": 16,
+  "mp_rows": 8
+ },
+ "ciz_delistings": {
+  "rows": 309,
+  "with_delret": 307
+ },
+ "legacy_dsedelist": {
+  "rows": 942,
+  "with_code": 942,
+  "with_dlret": 288
+ },
+ "ff_factors_daily": {
+  "first": "2006-06-01",
+  "missing_sessions": {
+   "mktrf": 0,
+   "smb": 0,
+   "hml": 0,
+   "umd": 0,
+   "rf": 0
+  }
+ },
+ "siccd": {
+  "rows": 9111,
+  "with_sic": 9111
+ },
+ "gics": {
+  "rows": 1648,
+  "first_indfrom": "1999-06-30"
+ }
+}

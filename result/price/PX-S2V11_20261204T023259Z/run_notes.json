@@ -1,0 +1,218 @@
+{
+ "coverage": {
+  "window": [
+   "2010-01-01",
+   "2025-12-31"
+  ],
+  "sessions": 4024,
+  "gaps": [],
+  "sp500_tr": {
+   "first": "2006-06-01",
+   "missing_sessions": 0
+  },
+  "membership": {
+   "rows": 968,
+   "first_start": "1925-12-31",
+   "members_on_window_start": 500
+  },
+  "crsp_daily": {
+   "rows": 2796103,
+   "permnos": 874,
+   "first": "2006-06-01",
+   "last": "2025-12-31",
+   "missing_dlyret_share": 0.0016648170686129945,
+   "p_duration_rows": 16,
+   "mp_rows": 8
+  },
+  "ciz_delistings": {
+   "rows": 309,
+   "with_delret": 307
+  },
+  "legacy_dsedelist": {
+   "rows": 942,
+   "with_code": 942,
+   "with_dlret": 288
+  },
+  "ff_factors_daily": {
+   "first": "2006-06-01",
+   "missing_sessions": {
+    "mktrf": 0,
+    "smb": 0,
+    "hml": 0,
+    "umd": 0,
+    "rf": 0
+   }
+  },
+  "siccd": {
+   "rows": 9111,
+   "with_sic": 9111
+  },
+  "gics": {
+   "rows": 1648,
+   "first_indfrom": "1999-06-30"
+  }
+ },
+ "runs": [
+  {
+   "variant": "T-121-0.5",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-03-13 missing delisting return: 90090 (DG)",
+   "sample_end": "2023-03-10",
+   "used_500_599": false
+  },
+  {
+   "variant": "T-121-0.5",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "T-121-0.5",
+   "scenario": "judgment_m100",
+   "status": "judgment_m100_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "T-121-1.0",
+   "scenario": "strict",
+   "status": "strict_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": false
+  },
+  {
+   "variant": "T-121-1.0",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": false
+  },
+  {
+   "variant": "T-127-0.5",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-03-13 missing delisting return: 11786 (DG)",
+   "sample_end": "2023-03-10",
+   "used_500_599": false
+  },
+  {
+   "variant": "T-127-0.5",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "T-127-0.5",
+   "scenario": "judgment_m100",
+   "status": "judgment_m100_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "T-127-1.0",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28",
+   "used_500_599": false
+  },
+  {
+   "variant": "T-127-1.0",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": false
+  },
+  {
+   "variant": "R-A-0.5",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-03-13 missing delisting return: 90090 (DG)",
+   "sample_end": "2023-03-10",
+   "used_500_599": false
+  },
+  {
+   "variant": "R-A-0.5",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "R-A-0.5",
+   "scenario": "judgment_m100",
+   "status": "judgment_m100_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "R-A-1.0",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28",
+   "used_500_599": false
+  },
+  {
+   "variant": "R-A-1.0",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": false
+  },
+  {
+   "variant": "R-B-0.5",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-03-13 missing delisting return: 90090 (DG)",
+   "sample_end": "2023-03-10",
+   "used_500_599": false
+  },
+  {
+   "variant": "R-B-0.5",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "R-B-0.5",
+   "scenario": "judgment_m100",
+   "status": "judgment_m100_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": true
+  },
+  {
+   "variant": "R-B-1.0",
+   "scenario": "strict",
+   "status": "strict_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": false
+  },
+  {
+   "variant": "R-B-1.0",
+   "scenario": "judgment",
+   "status": "judgment_complete",
+   "error": "",
+   "sample_end": "2025-12-31",
+   "used_500_599": false
+  }
+ ],
+ "seconds": 3480.0
+}

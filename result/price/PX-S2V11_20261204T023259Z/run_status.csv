@@ -1,0 +1,21 @@
+variant,scenario,status,error,sample_end,used_500_599
+T-121-0.5,strict,strict_incomplete,2023-03-13 missing delisting return: 90090 (DG),2023-03-10,False
+T-121-0.5,judgment,judgment_complete,,2025-12-31,True
+T-121-0.5,judgment_m100,judgment_m100_complete,,2025-12-31,True
+T-121-1.0,strict,strict_complete,,2025-12-31,False
+T-121-1.0,judgment,judgment_complete,,2025-12-31,False
+T-127-0.5,strict,strict_incomplete,2023-03-13 missing delisting return: 11786 (DG),2023-03-10,False
+T-127-0.5,judgment,judgment_complete,,2025-12-31,True
+T-127-0.5,judgment_m100,judgment_m100_complete,,2025-12-31,True
+T-127-1.0,strict,strict_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28,False
+T-127-1.0,judgment,judgment_complete,,2025-12-31,False
+R-A-0.5,strict,strict_incomplete,2023-03-13 missing delisting return: 90090 (DG),2023-03-10,False
+R-A-0.5,judgment,judgment_complete,,2025-12-31,True
+R-A-0.5,judgment_m100,judgment_m100_complete,,2025-12-31,True
+R-A-1.0,strict,strict_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28,False
+R-A-1.0,judgment,judgment_complete,,2025-12-31,False
+R-B-0.5,strict,strict_incomplete,2023-03-13 missing delisting return: 90090 (DG),2023-03-10,False
+R-B-0.5,judgment,judgment_complete,,2025-12-31,True
+R-B-0.5,judgment_m100,judgment_m100_complete,,2025-12-31,True
+R-B-1.0,strict,strict_complete,,2025-12-31,False
+R-B-1.0,judgment,judgment_complete,,2025-12-31,False

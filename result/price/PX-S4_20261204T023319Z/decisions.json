@@ -1,0 +1,50 @@
+{
+ "px001": {
+  "overall": "不可判定",
+  "variants": {
+   "T-121-0.5": {
+    "result": "不可判定",
+    "reason": "judgment path judgment_undecidable"
+   },
+   "T-121-1.0": {
+    "result": "未通过",
+    "ir": 0.05230415055518714,
+    "active_sub": [
+     0.008017761176299688,
+     -0.0024634716095692775
+    ],
+    "ir_positive": true,
+    "subperiods_same_sign": false
+   }
+  },
+  "rule": "T-121-0.5 or T-121-1.0: IR > 0 and active return same sign in both subperiods (judgment path)"
+ },
+ "px002": {
+  "variants": {
+   "R-A-0.5": {
+    "result": "不可判定",
+    "reason": "R-A-0.5: judgment_undecidable; T-121-0.5: judgment_undecidable"
+   },
+   "R-B-0.5": {
+    "result": "不可判定",
+    "reason": "R-B-0.5: judgment_undecidable; T-121-0.5: judgment_undecidable"
+   },
+   "R-A-1.0": {
+    "result": "未通过",
+    "baseline": "T-121-1.0",
+    "ir_difference": 0.024903797384436474,
+    "ir_difference_sub": [
+     -0.0506163635431159,
+     0.15802199346892898
+    ],
+    "positive": true,
+    "subperiods_same_sign": false
+   },
+   "R-B-1.0": {
+    "result": "不可判定",
+    "reason": "R-B-1.0: judgment_undecidable; T-121-1.0: judgment_complete"
+   }
+  },
+  "rule": "IR(PX-002) - IR(same-k T-121) > 0 and same sign in both subperiods (judgment path)"
+ }
+}
