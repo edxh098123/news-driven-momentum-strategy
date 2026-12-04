@@ -1,0 +1,11 @@
+variant,scenario,status,error,sample_end
+T-121-0.5,strict,strict_incomplete,2023-03-13 missing delisting return: 90090 (DG),2023-03-10
+T-121-0.5,delist_30pct,scenario_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28
+T-121-0.5,delist_55pct,scenario_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28
+T-121-0.5,delist_100pct,scenario_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28
+T-121-1.0,strict,strict_complete,,2025-12-31
+T-127-0.5,strict,strict_incomplete,2023-03-13 missing delisting return: 11786 (DG),2023-03-10
+T-127-0.5,delist_30pct,scenario_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28
+T-127-0.5,delist_55pct,scenario_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28
+T-127-0.5,delist_100pct,scenario_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28
+T-127-1.0,strict,strict_incomplete,2023-05-01 multi-period return without tracked stale position: 12448 (P2),2023-04-28
