@@ -88,6 +88,31 @@ class StatTests(unittest.TestCase):
         self.assertAlmostEqual(a['loading_umd'], 0.3, places=3)
 
 
+class PartialPathMetricsTests(unittest.TestCase):
+    def test_partial_path_is_cut_at_last_valued_session(self):
+        import experiments.px001 as px
+        cal = pd.DatetimeIndex(xc.get_calendar('XNYS', start='2009-12-01', end='2012-12-31').sessions)
+        req = cal[(cal >= '2010-01-01') & (cal <= '2012-12-31')]
+        rng = np.random.default_rng(3)
+        mkt = pd.Series(rng.normal(0.0004, 0.01, len(cal)), index=cal)
+        full = mkt.reindex(req) + 0.0001
+        cut = full[full.index <= '2011-06-30']                       # stops mid-2011
+        fac = pd.DataFrame(dict(mktrf=mkt - 0.0001, smb=0.0, hml=0.0, umd=rng.normal(0, .005, len(cal)), rf=0.0001), index=cal)
+        card = dict(period=dict(start='2010-01-01', end='2012-12-31', first_formation='2009-12-31'),
+                    subperiods=[['2010_2010', '2010-01-01', '2010-12-31'], ['2011_2012', '2011-01-01', '2012-12-31']])
+        book = pd.DataFrame(dict(turnover=0.01, trade_cost=0.00001), index=cut.index)
+        met, annual = px.compute_metrics({'A|strict': cut, 'sp500_tr': mkt.reindex(req)}, {'A|strict': 'strict_incomplete'}, mkt, fac.rf, fac, card, req,
+                                         {'A|strict': book}, None, None)
+        r = met[(met.series == 'A|strict') & (met.period == '2010_2025')].iloc[0]
+        self.assertEqual(r.status, f'partial_to_{cut.index.max().date()}')
+        yrs = (cut.index.max() - pd.Timestamp('2009-12-31')).days / 365.2425
+        self.assertAlmostEqual(r.cagr, (1 + cut).prod() ** (1 / yrs) - 1)
+        self.assertAlmostEqual(r.annual_turnover, 0.01 * len(cut) / yrs)
+        self.assertEqual(met[(met.series == 'A|strict') & (met.period == '2010_2010')].iloc[0].status, 'complete_slice_of_incomplete_path')
+        self.assertTrue(met[(met.series == 'A|strict') & (met.period == '2011_2012')].iloc[0].status.startswith('partial_to_'))
+        self.assertEqual(sorted(annual[annual.series == 'A|strict'].year), [2010])   # partial 2011 excluded from hit rate
+
+
 class LoadDataTests(unittest.TestCase):
     def test_query_parameters_are_python_types(self):
         """Every list parameter sent to WRDS must hold plain Python ints (numpy ints are rejected by psycopg2)."""
@@ -160,7 +185,8 @@ class StepIntegrationTests(unittest.TestCase):
             fz = root / 'result/experiments/intermediate_beta_neutral'
             fz.mkdir(parents=True)
             req = cal[(cal >= '2010-01-01') & (cal <= '2012-12-31')]
-            pd.DataFrame(dict(date=req, strategy='annual_long_0_strict', nav=100 * np.cumprod(1 + m[-len(req):]))).to_csv(fz / 'derived_daily_nav.csv', index=False)
+            fz_r = m[-len(req):] + np.random.default_rng(9).normal(0.0002, 0.004, len(req))          # synthetic frozen path with real active returns
+            pd.DataFrame(dict(date=req, strategy='annual_long_0_strict', nav=100 * np.cumprod(1 + fz_r))).to_csv(fz / 'derived_daily_nav.csv', index=False)
             pd.DataFrame([dict(strategy='annual_long', carry=0.0, scenario='strict', period='2010_2025', annualized_turnover=1.8, trade_cost=0.03, cagr=0.1, sharpe=0.6)]).to_csv(
                 fz / 'portfolio_metrics.csv', index=False)
             (root / 'config').mkdir()
@@ -180,6 +206,14 @@ class StepIntegrationTests(unittest.TestCase):
             self.assertGreater(hold.holdings.min(), 30)
             self.assertLess(hold.cash_weight.max(), 0.01)
             self.assertIn('主表', (out / 'px001_step2_report.md').read_text(encoding='utf-8'))
+            first = pd.read_csv(out / 'metrics.csv')
+            with mock.patch.object(px, 'ROOT', root):
+                px.regenerate(out, card, data['factors'], data['mtum'], old_turnover_years='nav')
+            again = pd.read_csv(out / 'metrics.csv')
+            self.assertTrue((out / 'metrics_original.csv').exists())
+            for col in ('cagr', 'sharpe', 'max_drawdown', 'beta', 'active_return', 'tracking_error', 'information_ratio', 'carhart_alpha'):
+                np.testing.assert_allclose(again[col].astype(float), first[col].astype(float), rtol=1e-7, atol=1e-10, err_msg=col)   # CSV round trip
+            np.testing.assert_allclose(again.annual_turnover.astype(float), first.annual_turnover.astype(float), rtol=1e-9)
 
 
 if __name__ == '__main__':

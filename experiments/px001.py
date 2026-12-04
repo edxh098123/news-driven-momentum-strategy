@@ -162,112 +162,254 @@ def run_step(card, out, notes):
     hold.to_csv(out / 'holdings_daily.csv', index=False)
 
     # Frozen benchmark: saved daily NAV only (not rerun).
-    fz = pd.read_csv(ROOT / card['frozen_reference'].split(' ')[0] / 'derived_daily_nav.csv')
-    fz = fz[fz.strategy.eq('annual_long_0_strict')].assign(date=lambda x: pd.to_datetime(x.date)).set_index('date').nav
-    frozen_ret = fz / fz.shift(1).fillna(100.0) - 1
-    fzrow = pd.read_csv(ROOT / 'result/experiments/intermediate_beta_neutral/portfolio_metrics.csv')
-    fzrow = fzrow[(fzrow.strategy == 'annual_long') & (fzrow.carry == 0) & (fzrow.scenario == 'strict') & (fzrow.period == '2010_2025')].iloc[0]
+    frozen_ret, fzrow = frozen_reference(card)
     bench = market.reindex(required)
     series = {k_: v.net for k_, v in paths.items() if len(v)}
     series['frozen_benchmark'] = frozen_ret.reindex(required)
     series['sp500_tr'] = bench
     nav = pd.DataFrame({k_: (1 + v).cumprod() for k_, v in series.items()})
     nav.to_csv(out / 'daily_nav.csv')
-
-    rows, annual = [], []
-    periods = [('2010_2025', START, END)] + [tuple(x) for x in card['subperiods']]
-    for name, r in series.items():
-        status = 'reference' if name in ('frozen_benchmark', 'sp500_tr') else [x for x in records if f"{x['variant']}|{x['scenario']}" == name][0]['status']
-        for per, a, b in periods:
-            x = r[(r.index >= a) & (r.index <= b)].dropna()
-            complete = len(x) == len(required[(required >= a) & (required <= b)])
-            row = dict(series=name, period=per, status=status if complete or status == 'reference' else 'incomplete', sessions=len(x))
-            if len(x) > 1:
-                row.update(it.path_metrics(x, market, rf, (pd.Timestamp(a) - pd.Timedelta(days=1)) if per != '2010_2025' else pd.Timestamp('2009-12-31'), b))
-                if name != 'sp500_tr':
-                    row.update(it.active_stats(x, bench))
-                    if per == '2010_2025':
-                        row.update(it.block_bootstrap_ir(x, bench))
-                        aa = it.annual_active(x, bench)
-                        row.update(years=int(len(aa)), years_outperformed=int((aa.active > 0).sum()), outperform_share=float((aa.active > 0).mean()))
-                        annual.append(aa.assign(series=name).reset_index())
-                capm = it.factor_alpha(x, fac.assign(mkt=market - rf), ['mkt'])
-                car = it.factor_alpha(x, fac, ['mktrf', 'smb', 'hml', 'umd'])
-                row.update(capm_alpha=capm['alpha'], capm_alpha_t=capm['alpha_t'], carhart_alpha=car['alpha'], carhart_alpha_t=car['alpha_t'],
-                           carhart_umd_loading=car.get('loading_umd'))
-            if name in paths and len(x) > 1:
-                f = paths[name].loc[a:b]
-                yrs = (pd.Timestamp(b) - pd.Timestamp(a)).days / 365.2425
-                row.update(annual_turnover=float(f.turnover.sum() / yrs), annual_turnover_half=float(f.turnover.sum() / yrs / 2),
-                           cost_drag=float(f.trade_cost.sum() / yrs))
-                h = hold[hold.variant.eq(name) & (pd.to_datetime(hold.date) >= a) & (pd.to_datetime(hold.date) <= b)]
-                if len(h):
-                    row.update(avg_holdings=float(h.holdings.mean()), avg_top10_weight=float(h.top10_weight.mean()),
-                               avg_active_weight_sum=float(h.active_weight_sum.mean()), avg_active_share=float(h.active_share.mean()))
-            if name == 'frozen_benchmark' and per == '2010_2025':
-                row.update(annual_turnover=float(fzrow.annualized_turnover), annual_turnover_half=float(fzrow.annualized_turnover / 2),
-                           cost_drag=float(fzrow.trade_cost / 16.0), saved_cagr=float(fzrow.cagr), saved_sharpe=float(fzrow.sharpe))
-            rows.append(row)
-    met = pd.DataFrame(rows)
+    book = pd.concat([v[['net', 'turnover', 'trade_cost']].assign(series=k_) for k_, v in paths.items() if len(v)])
+    book.to_csv(out / 'book_daily.csv')
+    turnover = {k_: v[['turnover', 'trade_cost']] for k_, v in paths.items() if len(v)}
+    statuses = {f"{x['variant']}|{x['scenario']}": x['status'] for x in records}
+    met, annual = compute_metrics(series, statuses, market, rf, fac, card, required, turnover, hold, fzrow)
     met.to_csv(out / 'metrics.csv', index=False)
-    pd.concat(annual, ignore_index=True).to_csv(out / 'annual_active.csv', index=False)
-
-    # MTUM reference (inception onward; reference only).
-    mref = []
+    annual.to_csv(out / 'annual_active.csv', index=False)
+    mref = mtum_reference(d['mtum'], series, market, rf, required)
     if d['mtum'] is not None and len(d['mtum']):
         d['mtum_ids'].to_csv(out / 'mtum_identifier.csv', index=False)
-        m = d['mtum'].assign(dlycaldt=pd.to_datetime(d['mtum'].dlycaldt)).set_index('dlycaldt').dlyret.astype(float)
-        m = m.reindex(required).dropna()
-        a, b = m.index.min(), m.index.max()
-        for name, r in list(series.items()) + [('MTUM', m)]:
-            x = r.reindex(m.index).dropna()
-            row_ = dict(series=name, start=str(a.date()), end=str(b.date()))
-            row_.update({k_: v for k_, v in it.path_metrics(x, market, rf, a - pd.Timedelta(days=1), b).items() if k_ in ('cagr', 'sharpe', 'max_drawdown', 'beta')})
-            if name != 'sp500_tr':
-                row_.update(it.active_stats(x, bench))
-            row_['sessions'] = len(x)
-            mref.append(row_)
-    pd.DataFrame(mref).to_csv(out / 'mtum_reference.csv', index=False)
+    mref.to_csv(out / 'mtum_reference.csv', index=False)
     notes['seconds'] = round(time.monotonic() - t0, 1)
     return dict(metrics=met, records=records), notes
 
 
-def write_report(out, card, notes, integrity, git):
+def frozen_reference(card):
+    fz = pd.read_csv(ROOT / card['frozen_reference'].split(' ')[0] / 'derived_daily_nav.csv')
+    fz = fz[fz.strategy.eq('annual_long_0_strict')].assign(date=lambda x: pd.to_datetime(x.date)).set_index('date').nav
+    row = pd.read_csv(ROOT / 'result/experiments/intermediate_beta_neutral/portfolio_metrics.csv')
+    row = row[(row.strategy == 'annual_long') & (row.carry == 0) & (row.scenario == 'strict') & (row.period == '2010_2025')].iloc[0]
+    return fz / fz.shift(1).fillna(100.0) - 1, row
+
+
+def _years(a, b):
+    return (pd.Timestamp(b) - pd.Timestamp(a)).days / 365.2425
+
+
+def compute_metrics(series, statuses, market, rf, fac, card, required, turnover, hold, fzrow):
+    """Metrics per series x period. A slice that stops before its period end is reported only up to its own last
+    valued session (status partial_to_<date>), never annualized over the full period; a fully observed slice of a
+    path that stops later is labelled complete_slice_of_incomplete_path. turnover: {series: DataFrame(turnover,
+    trade_cost)} or {series: {period: (total_turnover, total_cost)}} for totals carried from an earlier report."""
+    p = card['period']
+    bench = market.reindex(required)
+    rows, annual = [], []
+    periods = [('2010_2025' if p['start'].startswith('2010') else 'full', p['start'], p['end'])] + [tuple(x) for x in card['subperiods']]
+    first_full = periods[0][0]
+    for name, r in series.items():
+        path_status = 'reference' if name in ('frozen_benchmark', 'sp500_tr') else statuses[name]
+        for per, a, b in periods:
+            x = r[(r.index >= a) & (r.index <= b)].dropna()
+            if len(x) < 2:
+                rows.append(dict(series=name, period=per, status='no_data', sessions=len(x)))
+                continue
+            expected = len(required[(required >= a) & (required <= b)])
+            complete = len(x) == expected
+            start_nav = pd.Timestamp(p['first_formation']) if per == first_full else pd.Timestamp(a) - pd.Timedelta(days=1)
+            end = pd.Timestamp(b) if complete else x.index.max()
+            if path_status == 'reference':
+                status = 'reference'
+            elif complete:
+                status = path_status if path_status.endswith('_complete') else 'complete_slice_of_incomplete_path'
+            else:
+                status = f'partial_to_{end.date()}'
+            row = dict(series=name, period=per, status=status, path_status=path_status, sessions=len(x), last_valued=str(x.index.max().date()))
+            row.update(it.path_metrics(x, market, rf, start_nav, end))
+            if name != 'sp500_tr':
+                row.update(it.active_stats(x, bench))
+                if per == first_full:
+                    row.update(it.block_bootstrap_ir(x, bench))
+                    aa = it.annual_active(x, bench)
+                    if not complete:
+                        aa = aa[aa.sessions >= 245]          # calendar years fully valued only
+                    row.update(years=int(len(aa)), years_outperformed=int((aa.active > 0).sum()), outperform_share=float((aa.active > 0).mean()))
+                    annual.append(aa.assign(series=name).reset_index())
+            capm = it.factor_alpha(x, fac.assign(mkt=market - rf), ['mkt'])
+            car = it.factor_alpha(x, fac, ['mktrf', 'smb', 'hml', 'umd'])
+            row.update(capm_alpha=capm['alpha'], capm_alpha_t=capm['alpha_t'], carhart_alpha=car['alpha'], carhart_alpha_t=car['alpha_t'],
+                       carhart_umd_loading=car.get('loading_umd'))
+            yrs = _years(start_nav, end)
+            t = turnover.get(name)
+            if isinstance(t, pd.DataFrame):
+                f = t[(t.index >= a) & (t.index <= b)]
+                tot_t, tot_c = float(f.turnover.sum()), float(f.trade_cost.sum())
+            elif isinstance(t, dict) and per in t:
+                tot_t, tot_c = t[per]
+            else:
+                tot_t = tot_c = None
+            if tot_t is not None:
+                row.update(annual_turnover=tot_t / yrs, annual_turnover_half=tot_t / yrs / 2, cost_drag=tot_c / yrs)
+            if hold is not None and len(hold):
+                h = hold[hold.variant.eq(name) & (pd.to_datetime(hold.date) >= a) & (pd.to_datetime(hold.date) <= b)]
+                if len(h):
+                    row.update(avg_holdings=float(h.holdings.mean()), avg_top10_weight=float(h.top10_weight.mean()),
+                               avg_active_weight_sum=float(h.active_weight_sum.mean()), avg_active_share=float(h.active_share.mean()))
+            if name == 'frozen_benchmark' and per == first_full and fzrow is not None:
+                row.update(annual_turnover=float(fzrow.annualized_turnover), annual_turnover_half=float(fzrow.annualized_turnover / 2),
+                           cost_drag=float(fzrow.trade_cost / _years(p['start'], p['end'])), saved_cagr=float(fzrow.cagr), saved_sharpe=float(fzrow.sharpe))
+            rows.append(row)
+    return pd.DataFrame(rows), (pd.concat(annual, ignore_index=True) if annual else pd.DataFrame())
+
+
+def mtum_reference(mtum, series, market, rf, required):
+    """MTUM total return (reference only) and every series over MTUM's window; a series stopping earlier is cut at its last valued session."""
+    if mtum is None or not len(mtum):
+        return pd.DataFrame()
+    m = mtum.assign(dlycaldt=pd.to_datetime(mtum.dlycaldt)).set_index('dlycaldt').dlyret.astype(float).reindex(required).dropna()
+    a = m.index.min()
+    bench = market.reindex(required)
+    rows = []
+    for name, r in list(series.items()) + [('MTUM', m)]:
+        x = r.reindex(m.index).dropna()
+        if len(x) < 2:
+            continue
+        end = x.index.max()
+        row = dict(series=name, start=str(a.date()), end=str(end.date()), partial=bool(end < m.index.max()))
+        row.update({k_: v for k_, v in it.path_metrics(x, market, rf, a - pd.Timedelta(days=1), end).items() if k_ in ('cagr', 'sharpe', 'max_drawdown', 'beta')})
+        if name != 'sp500_tr':
+            row.update(it.active_stats(x, bench))
+        row['sessions'] = len(x)
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def load_factors_and_mtum(card, cfg):
+    """Only the two inputs an earlier step run did not save: ff.factors_daily and MTUM daily returns (read only)."""
+    p = card['period']
+    db = DataAccess(cfg['wrds_user'])
+    reader = src.CatalogReader(db)
+    try:
+        table, sel = reader.table('ff', 'factors_daily', ['date', 'mktrf', 'smb', 'hml', 'umd', 'rf'])
+        fac = reader.query(f'select {sel} from {table} where date between %(s)s and %(e)s order by date', dict(s=p['data_warm'], e=p['end']))
+        mt = reader.query("select permno from crsp.stksecurityinfohist where ticker='MTUM'", {})
+        mp = [int(x) for x in sorted(mt.permno.astype(int).unique())]
+        mtum = reader.query('select permno, dlycaldt, dlyret from crsp.dsf_v2 where permno=any(%(p)s) and dlycaldt between %(s)s and %(e)s order by dlycaldt',
+                            dict(p=mp, s='2013-01-01', e=p['end'])) if mp else None
+    finally:
+        db.close()
+    return fac, mtum
+
+
+def regenerate(out, card, fac_raw, mtum, old_turnover_years='period'):
+    """Rebuild metrics.csv, annual_active.csv and mtum_reference.csv of an earlier step run from its saved daily NAV,
+    holdings and run status (no portfolio rerun). Factor data and MTUM returns are re-read because that run did not
+    save them; turnover/cost totals are recovered exactly from the earlier report, whose figures were sum / full-period
+    years. Originals are kept as *_original."""
+    out = Path(out)
+    nav = pd.read_csv(out / 'daily_nav.csv', index_col=0, parse_dates=True)
+    series = {c: (nav[c] / nav[c].shift(1)).fillna(nav[c]) - 1 for c in nav.columns}
+    series = {c: v.where(nav[c].notna()) for c, v in series.items()}
+    p = card['period']
+    sch = xc.get_calendar('XNYS', start=p['data_warm'], end=p['end']).schedule
+    calendar = pd.DatetimeIndex(sch.index).tz_localize(None)
+    required = calendar[(calendar >= pd.Timestamp(p['start'])) & (calendar <= pd.Timestamp(p['end']))]
+    market = series['sp500_tr'].reindex(calendar)
+    fac = fac_raw.assign(date=pd.to_datetime(fac_raw.date)).set_index('date').astype(float).reindex(calendar)
+    rf = fac.rf
+    status = pd.read_csv(out / 'run_status.csv')
+    statuses = {f'{r.variant}|{r.scenario}': r.status for r in status.itertuples()}
+    hold = pd.read_csv(out / 'holdings_daily.csv')
+    old = pd.read_csv(out / ('metrics_original.csv' if (out / 'metrics_original.csv').exists() else 'metrics.csv'))
+    periods = {'2010_2025' if p['start'].startswith('2010') else 'full': (p['start'], p['end'])}
+    periods.update({x[0]: (x[1], x[2]) for x in card['subperiods']})
+    turnover = {}
+    for r in old.itertuples():
+        if r.series in statuses and pd.notna(getattr(r, 'annual_turnover', np.nan)):
+            a, b = periods[r.period]
+            if old_turnover_years == 'period':     # the earlier (pre-fix) report divided totals by period years a..b
+                y = _years(a, b)
+            else:                                  # 'nav': divided by years from the start NAV to the last valued session
+                first = r.period == list(periods)[0]
+                y = _years(card['period']['first_formation'] if first else pd.Timestamp(a) - pd.Timedelta(days=1),
+                           b if str(r.status).find('partial') < 0 else r.last_valued)
+            turnover.setdefault(r.series, {})[r.period] = (float(r.annual_turnover) * y, float(r.cost_drag) * y)
+    _, fzrow = frozen_reference(card)
+    for name in ('metrics.csv', 'annual_active.csv', 'mtum_reference.csv', 'px001_step2_report.md'):
+        if (out / name).exists() and not (out / name.replace('.', '_original.', 1)).exists():
+            (out / name).rename(out / name.replace('.', '_original.', 1))
+    met, annual = compute_metrics(series, statuses, market, rf, fac, card, required, turnover, hold, fzrow)
+    met.to_csv(out / 'metrics.csv', index=False)
+    annual.to_csv(out / 'annual_active.csv', index=False)
+    mtum_reference(mtum, series, market, rf, required).to_csv(out / 'mtum_reference.csv', index=False)
+    return met
+
+
+def write_report(out, card, notes, integrity, git, regenerated_by=None):
     met = pd.read_csv(out / 'metrics.csv')
-    mref = pd.read_csv(out / 'mtum_reference.csv') if (out / 'mtum_reference.csv').stat().st_size > 1 else pd.DataFrame()
-    pc = lambda v: '' if pd.isna(v) else f'{100 * v:.2f}%'
-    f2 = lambda v: '' if pd.isna(v) else f'{v:.2f}'
-    full = met[met.period.eq('2010_2025')].set_index('series')
-    sub = met[met.period.ne('2010_2025')].set_index(['series', 'period'])
+    mref = pd.read_csv(out / 'mtum_reference.csv') if (out / 'mtum_reference.csv').exists() and (out / 'mtum_reference.csv').stat().st_size > 1 else pd.DataFrame()
+    status = pd.read_csv(out / 'run_status.csv')
+    pc = lambda v: '' if v is None or pd.isna(v) else f'{100 * v:.2f}%'
+    f2 = lambda v: '' if v is None or pd.isna(v) else f'{v:.2f}'
+    full_name = met.period.iloc[0]
+    subs = [x[0] for x in card['subperiods']]
+    def ir(r):
+        return f"{f2(r.get('information_ratio'))} [{f2(r.get('ir_ci_low'))}, {f2(r.get('ir_ci_high'))}]" if pd.notna(r.get('information_ratio')) else '—'
+    def hit(r):
+        return f"{int(r.years_outperformed)}/{int(r.years)}" if pd.notna(r.get('years')) else '—'
+    def sub_active(name, per):
+        q = met[(met.series == name) & (met.period == per)]
+        if not len(q):
+            return ''
+        q = q.iloc[0]
+        tag = '' if not str(q.status).startswith('partial') else f"（至 {q.last_valued}）"
+        return pc(q.get('active_return')) + tag
     L = [f"# PX-001 第二步：2010–2025 描述（{card['exp_id']}）", '',
          f"规格 v1.0（SHA-256 `{card['spec']['sha256'][:16]}…`），Git commit `{git['commit'][:12]}`，工作区{'不干净（diff 已保存）' if git['dirty'] else '干净'}。"
-         '描述性结果，**不作为判断依据**（规格第 7 节）；每个变体只运行一次。冻结基准取已保存结果，不重跑。', '',
-         '## 1. 运行状态与数据覆盖', '', '```json', json.dumps(dict(runs=notes.get('runs'), coverage=notes.get('coverage')), indent=1, ensure_ascii=False, default=str), '```', '',
-         '## 2. 主表（2010–2025）', '',
-         '| 组合 | CAGR | Sharpe | 最大回撤 | Beta | 主动收益 | 跟踪误差 | IR [95%] | 跑赢年份 | 年换手 | 成本拖累 | 主动收益 2010–20 | 主动收益 2021–25 |',
-         '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
-    for s in full.index:
-        r = full.loc[s]
-        a1 = sub.loc[(s, '2010_2020')] if (s, '2010_2020') in sub.index else None
-        a2 = sub.loc[(s, '2021_2025')] if (s, '2021_2025') in sub.index else None
-        ir = f"{f2(r.get('information_ratio'))} [{f2(r.get('ir_ci_low'))}, {f2(r.get('ir_ci_high'))}]" if pd.notna(r.get('information_ratio')) else '—'
-        hit = f"{int(r.years_outperformed)}/{int(r.years)}" if pd.notna(r.get('years')) else '—'
-        L.append(f"| {s} | {pc(r.cagr)} | {f2(r.sharpe)} | {pc(r.max_drawdown)} | {f2(r.beta)} | {pc(r.get('active_return'))} | {pc(r.get('tracking_error'))} | {ir} | {hit} | "
-                 f"{f2(r.get('annual_turnover'))} | {pc(r.get('cost_drag'))} | {pc(a1.get('active_return')) if a1 is not None else ''} | {pc(a2.get('active_return')) if a2 is not None else ''} |")
-    L += ['', '## 3. Alpha 与持仓结构（2010–2025）', '', '| 组合 | CAPM alpha (t) | Carhart alpha (t) | UMD 载荷 | 平均持股数 | 前 10 大权重 | 主动权重总和 | 主动份额 |', '|---|---|---|---|---|---|---|---|']
-    for s in full.index:
-        r = full.loc[s]
-        L.append(f"| {s} | {pc(r.get('capm_alpha'))} ({f2(r.get('capm_alpha_t'))}) | {pc(r.get('carhart_alpha'))} ({f2(r.get('carhart_alpha_t'))}) | {f2(r.get('carhart_umd_loading'))} | "
+         '描述性结果，**不作为判断依据**（规格第 7 节）；每个变体只运行一次。冻结基准取已保存结果，不重跑。', '']
+    if regenerated_by:
+        L += [f"> 本报告由 commit `{regenerated_by[:12]}` 从本运行已保存的日 NAV、持仓与运行状态重新生成，未重跑任何组合；原版保留为 `*_original`。原版对中断路径按全期年数年化，现改为只计到各自最后估值日。", '']
+    L += ['## 1. 运行状态', '', '| 变体 | 路径 | 状态 | 最后估值日 | 原因 |', '|---|---|---|---|---|']
+    L += [f"| {r.variant} | {r.scenario} | {r.status} | {r.sample_end} | {'' if pd.isna(r.error) else r.error} |" for r in status.itertuples()]
+    L += ['', '严格路径中断时按项目规则分叉 −30%/−55%/−100% 退市情景；情景是假设，不是 CRSP 实际值，且与严格结果分开报告。', '',
+          '数据覆盖：', '', '```json', json.dumps(notes.get('coverage'), indent=1, ensure_ascii=False, default=str), '```', '']
+    fullrows = met[met.period.eq(full_name)].set_index('series')
+    complete = [s_ for s_ in fullrows.index if fullrows.loc[s_, 'status'] in ('reference',) or str(fullrows.loc[s_, 'status']).endswith('_complete')]
+    L += ['## 2. 主表：完整路径（2010–2025）', '',
+          '| 组合 | 状态 | CAGR | Sharpe | 最大回撤 | Beta | 主动收益 | 跟踪误差 | IR [95%] | 跑赢年份 | 年换手 | 成本拖累 | 主动收益 2010–20 | 主动收益 2021–25 |',
+          '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+    for s_ in complete:
+        r = fullrows.loc[s_]
+        L.append(f"| {s_} | {r.status} | {pc(r.cagr)} | {f2(r.sharpe)} | {pc(r.max_drawdown)} | {f2(r.beta)} | {pc(r.get('active_return'))} | {pc(r.get('tracking_error'))} | {ir(r)} | {hit(r)} | "
+                 f"{f2(r.get('annual_turnover'))} | {pc(r.get('cost_drag'))} | {sub_active(s_, subs[0])} | {sub_active(s_, subs[1])} |")
+    partial = [s_ for s_ in fullrows.index if s_ not in complete]
+    if partial:
+        L += ['', '## 3. 中断路径：只报告到最后估值日的部分指标（不与完整期间比较）', '',
+              '| 组合 | 状态 | 最后估值日 | CAGR（至截止） | Sharpe | 最大回撤 | Beta | 主动收益 | 跟踪误差 | IR [95%] | 完整年份跑赢 | 年换手 | 成本拖累 |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+        for s_ in partial:
+            r = fullrows.loc[s_]
+            L.append(f"| {s_} | {r.status} | {r.last_valued} | {pc(r.cagr)} | {f2(r.sharpe)} | {pc(r.max_drawdown)} | {f2(r.beta)} | {pc(r.get('active_return'))} | {pc(r.get('tracking_error'))} | {ir(r)} | {hit(r)} | "
+                     f"{f2(r.get('annual_turnover'))} | {pc(r.get('cost_drag'))} |")
+        L += ['', f'### 中断路径在 {subs[0]} 的完整切片', '', '| 组合 | 状态 | CAGR | Sharpe | 最大回撤 | Beta | 主动收益 | 跟踪误差 | IR | 年换手 |', '|---|---|---|---|---|---|---|---|---|---|']
+        for s_ in partial:
+            q = met[(met.series == s_) & (met.period == subs[0])]
+            if len(q):
+                r = q.iloc[0]
+                L.append(f"| {s_} | {r.status} | {pc(r.cagr)} | {f2(r.sharpe)} | {pc(r.max_drawdown)} | {f2(r.beta)} | {pc(r.get('active_return'))} | {pc(r.get('tracking_error'))} | {f2(r.get('information_ratio'))} | {f2(r.get('annual_turnover'))} |")
+    L += ['', '## 4. Alpha 与持仓结构（全期行；中断路径为至截止日）', '', '| 组合 | 状态 | CAPM alpha (t) | Carhart alpha (t) | UMD 载荷 | 平均持股数 | 前 10 大权重 | 主动权重总和 | 主动份额 |', '|---|---|---|---|---|---|---|---|---|']
+    for s_ in fullrows.index:
+        r = fullrows.loc[s_]
+        L.append(f"| {s_} | {r.status} | {pc(r.get('capm_alpha'))} ({f2(r.get('capm_alpha_t'))}) | {pc(r.get('carhart_alpha'))} ({f2(r.get('carhart_alpha_t'))}) | {f2(r.get('carhart_umd_loading'))} | "
                  f"{f2(r.get('avg_holdings'))} | {pc(r.get('avg_top10_weight'))} | {pc(r.get('avg_active_weight_sum'))} | {pc(r.get('avg_active_share'))} |")
-    L += ['', '冻结基准的持仓结构未保存，不报告；其换手与成本取自已保存行。', '', '## 4. 逐年主动收益', '']
+    L += ['', '冻结基准的持仓结构未保存，不报告；其换手与成本取自已保存行。', '', '## 5. 逐年主动收益（中断路径只列完整估值的年份）', '']
     aa = pd.read_csv(out / 'annual_active.csv')
-    piv = aa.pivot(index='year', columns='series', values='active')
-    L += ['| 年 | ' + ' | '.join(piv.columns) + ' |', '|---|' + '---|' * len(piv.columns)]
-    L += [f'| {y} | ' + ' | '.join(pc(v) for v in piv.loc[y]) + ' |' for y in piv.index]
+    if len(aa):
+        piv = aa.pivot(index='year', columns='series', values='active')
+        L += ['| 年 | ' + ' | '.join(piv.columns) + ' |', '|---|' + '---|' * len(piv.columns)]
+        L += [f'| {y} | ' + ' | '.join(pc(v) for v in piv.loc[y]) + ' |' for y in piv.index]
     if len(mref):
-        L += ['', f"## 5. MTUM 参照（{mref.start.iloc[0]} 至 {mref.end.iloc[0]}，只作参照）", '', '| 组合 | CAGR | Sharpe | 最大回撤 | Beta | 主动收益 | IR |', '|---|---|---|---|---|---|---|']
+        L += ['', f"## 6. MTUM 参照（{mref.start.iloc[0]} 起，只作参照；partial = 该组合在窗口内中断）", '', '| 组合 | 截止 | CAGR | Sharpe | 最大回撤 | Beta | 主动收益 | IR |', '|---|---|---|---|---|---|---|---|']
         for r in mref.itertuples():
-            L.append(f"| {r.series} | {pc(r.cagr)} | {f2(r.sharpe)} | {pc(r.max_drawdown)} | {f2(r.beta)} | {pc(getattr(r, 'active_return', np.nan))} | {f2(getattr(r, 'information_ratio', np.nan))} |")
-    L += ['', '## 6. 运行审计', '', f"受保护文件：核对 {integrity['files_checked']} 个，{'全部未变' if integrity['unchanged'] else '存在变化'}。用时 {notes.get('seconds')} 秒。", '',
-          '明细：`metrics.csv`、`annual_active.csv`、`daily_nav.csv`、`holdings_daily.csv`、`formation_diagnostics.csv`、`missing_events.csv`、`execution_diagnostics.csv`、`mtum_reference.csv`。']
+            L.append(f"| {r.series} | {r.end}{'（partial）' if getattr(r, 'partial', False) else ''} | {pc(r.cagr)} | {f2(r.sharpe)} | {pc(r.max_drawdown)} | {f2(r.beta)} | {pc(getattr(r, 'active_return', np.nan))} | {f2(getattr(r, 'information_ratio', np.nan))} |")
+    L += ['', '## 7. 运行审计', '', f"受保护文件：核对 {integrity['files_checked']} 个，{'全部未变' if integrity['unchanged'] else '存在变化'}。用时 {notes.get('seconds')} 秒。", '',
+          '明细：`metrics.csv`、`annual_active.csv`、`daily_nav.csv`、`holdings_daily.csv`、`formation_diagnostics.csv`、`missing_events.csv`、`execution_diagnostics.csv`、`mtum_reference.csv`、`run_status.csv`。']
     (out / 'px001_step2_report.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
