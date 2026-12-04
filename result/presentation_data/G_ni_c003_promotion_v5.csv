@@ -1,0 +1,3 @@
+model,c1_ic_ci_excludes_zero,c1_value,c2_subperiods_same_sign,c2_value,c3_vs_cs0_positive,c3_value,c4_real_minus_pseudo_positive,c4_value,all_passed,source
+C-GX,否,"0.0157 [-0.0083, 0.0432]",是,0.0002 / 0.0237,否,"-0.0072 [-0.0271, 0.0089]",否,"-0.0062 [-0.0366, 0.0227]",否,result/news_impact/NI-C-003_20261122T054340Z/stage_c_report.md section 6
+C-GXP,否,"0.0093 [-0.0184, 0.0384]",否,-0.0071 / 0.0176,否,"-0.0137 [-0.0331, 0.0033]",否,"-0.0085 [-0.0354, 0.0199]",否,result/news_impact/NI-C-003_20261122T054340Z/stage_c_report.md section 6

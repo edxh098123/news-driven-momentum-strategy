@@ -1,0 +1,11 @@
+test_family,rows,tested,bh_significant,by_significant,source
+curve_points,96,96,26,23,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+event_type_direction_horizon,1440,760,93,77,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+holding_period_sensitivity,304,304,5,0,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+incremental_OLS,112,112,5,0,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+initial_reaction,684,659,7,0,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+pooled_initial_reaction,15,15,0,0,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+pooled_novelty,4,4,0,0,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+quarter_cluster_sensitivity,608,590,44,34,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+source_stratified_event_matrix,792,784,54,41,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv
+vendor_novelty_proxy,396,392,45,36,result/news_event_diagnostics/run_20261116_event_study/statistical_tests.csv

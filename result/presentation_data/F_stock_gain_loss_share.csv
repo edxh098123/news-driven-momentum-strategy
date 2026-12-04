@@ -1,0 +1,5 @@
+item,native_candidates,share_of_ess_present,source
+stock-gain,802312,0.09519287332,"result/news_event_diagnostics/run_20261116_event_study/event_taxonomy_audit.csv (first_source=ravenpack, ess_missing=False)"
+stock-loss,1090975,0.1294422182,"result/news_event_diagnostics/run_20261116_event_study/event_taxonomy_audit.csv (first_source=ravenpack, ess_missing=False)"
+stock-gain + stock-loss,1893287,0.2246350915,"result/news_event_diagnostics/run_20261116_event_study/event_taxonomy_audit.csv (first_source=ravenpack, ess_missing=False)"
+all ESS-present RavenPack native candidates,8428278,1,"result/news_event_diagnostics/run_20261116_event_study/event_taxonomy_audit.csv (first_source=ravenpack, ess_missing=False)"

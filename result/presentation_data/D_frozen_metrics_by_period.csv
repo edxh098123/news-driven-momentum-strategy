@@ -1,0 +1,4 @@
+strategy,carry,scenario,period,status,cumulative_return,cagr,annualized_return,volatility,sharpe,max_drawdown,beta,alpha,alpha_hac_t,annualized_turnover,source
+annual_long,0,strict,2010_2020,strict_complete,2.307873648,0.114909376,0.1150206005,0.2418182294,0.5504661014,-0.4316489786,1.185576397,-0.03448798813,-1.032972624,1.808820149,result/experiments/intermediate_beta_neutral/subperiod_metrics.csv
+annual_long,0,strict,2021_2025,strict_complete,2.554231613,0.2889092081,0.2899948791,0.3148777736,0.862932367,-0.3505198306,1.272047316,0.1230006008,1.254943379,1.858246489,result/experiments/intermediate_beta_neutral/subperiod_metrics.csv
+annual_long,0,strict,2010_2025,strict_complete,10.75694909,0.1665503532,0.1668805576,0.2667636032,0.6610699753,-0.4316489786,1.211266756,0.01434640517,0.3726199382,1.823948379,result/experiments/intermediate_beta_neutral/subperiod_metrics.csv

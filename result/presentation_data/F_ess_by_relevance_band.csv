@@ -1,0 +1,3 @@
+relevance_band,native_candidates,ess_present,ess_present_share,source
+RELEVANCE_GE_90,9603815,5777238,0.6015565689,result/news_event_diagnostics/run_20261116_event_study/ess_size_relevance_coverage.csv (first_source=ravenpack)
+RELEVANCE_LT_90,28645989,2651040,0.09254489346,result/news_event_diagnostics/run_20261116_event_study/ess_size_relevance_coverage.csv (first_source=ravenpack)

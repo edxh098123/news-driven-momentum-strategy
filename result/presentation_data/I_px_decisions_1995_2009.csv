@@ -1,0 +1,8 @@
+project,item,result,reason,ir,active_sub,ir_positive,subperiods_same_sign,baseline,ir_difference,ir_difference_sub,positive,source
+PX-001,T-121-0.5,不可判定,judgment path judgment_undecidable,,,,,,,,,result/price/PX-S4_20261204T023319Z/decisions.json
+PX-001,T-121-1.0,未通过,,0.05230415056,"[0.008017761176299688, -0.0024634716095692775]",True,False,,,,,result/price/PX-S4_20261204T023319Z/decisions.json
+PX-001,overall,不可判定,T-121-0.5 or T-121-1.0: IR > 0 and active return same sign in both subperiods (judgment path),,,,,,,,,result/price/PX-S4_20261204T023319Z/decisions.json
+PX-002,R-A-0.5,不可判定,R-A-0.5: judgment_undecidable; T-121-0.5: judgment_undecidable,,,,,,,,,result/price/PX-S4_20261204T023319Z/decisions.json
+PX-002,R-B-0.5,不可判定,R-B-0.5: judgment_undecidable; T-121-0.5: judgment_undecidable,,,,,,,,,result/price/PX-S4_20261204T023319Z/decisions.json
+PX-002,R-A-1.0,未通过,,,,,False,T-121-1.0,0.02490379738,"[-0.0506163635431159, 0.15802199346892898]",True,result/price/PX-S4_20261204T023319Z/decisions.json
+PX-002,R-B-1.0,不可判定,R-B-1.0: judgment_undecidable; T-121-1.0: judgment_complete,,,,,,,,,result/price/PX-S4_20261204T023319Z/decisions.json

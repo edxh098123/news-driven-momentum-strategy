@@ -1,0 +1,9 @@
+test_group,tests,passed,rule,source
+"FDR-significant followup cells (event_type x direction x early/medium/late x benchmark, both versions, both splits)",456,9,BH q<=0.05 global,statistical_tests.csv test_family=event_type_direction_horizon; RESEARCH_REPORT.md:20
+Event_Type_Joint incremental OLS term (Version B),8,2,BH q<=0.05 global,incremental_explanatory_regressions.csv; RESEARCH_REPORT.md:57
+"Conditional reversal cells (strong initial reaction, opposite-sign FDR followup, Version B)",410,1,BH FDR + opposite sign,conditional_reversal_cells.csv; RESEARCH_REPORT.md:51
+ESS incremental OLS term (Version B),8,1,BH q<=0.05 global,objective_conclusions.json incremental_significant_terms.ESS; RESEARCH_REPORT.md:53
+InitialReactionZ main effect (Version B),8,1,BH q<=0.05 global,objective_conclusions.json; RESEARCH_REPORT.md:59
+ESS x InitialReactionZ interaction (Version B),8,0,BH q<=0.05 global,objective_conclusions.json; RESEARCH_REPORT.md:59
+Vendor novelty proxy LogVendorSimilarityDays (Version B),8,0,BH q<=0.05 global,objective_conclusions.json; RESEARCH_REPORT.md:61
+"Replicated direction-consistent drift (Version B, Positive/Negative, early/medium/late; both splits and both month/quarter cluster specs)",108,0,method/news_event_statistics.py:376-386,"mechanism_classification.csv; RESEARCH_REPORT.md:47,63"

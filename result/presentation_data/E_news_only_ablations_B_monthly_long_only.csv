@@ -1,0 +1,5 @@
+ablation,status,cagr,sharpe,max_drawdown,beta,alpha,annualized_turnover,source
+directional,strict_complete,0.08024629678,0.4281464674,-0.4674000911,0.9443764433,-0.04430257111,20.00673302,result/news_only/run_1794547316521639000/portfolio_metrics.csv
+novelty,strict_complete,0.07989382522,0.4282221366,-0.4547922489,0.939367321,-0.04422092206,20.77949543,result/news_only/run_1794547316521639000/portfolio_metrics.csv
+attention,strict_complete,0.08027316924,0.419177365,-0.4656611412,0.9855298987,-0.0482605813,21.28393135,result/news_only/run_1794547316521639000/portfolio_metrics.csv
+delay1,strict_complete,0.07758868787,0.4151903464,-0.4348233546,0.9458182413,-0.04699076011,19.91589466,result/news_only/run_1794547316521639000/portfolio_metrics.csv

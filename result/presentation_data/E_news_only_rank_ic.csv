@@ -1,0 +1,4 @@
+version,scope,horizon,months,mean_ic,ci_low,ci_high,block_months,replications,first_formation,source
+B,all_qualified,5,192,-0.001873872862,-0.01652512216,0.0103933399,6,1000,2009-12-31,result/news_only/run_1794547316521639000/validation/study_rank_ic_block_bootstrap.csv
+B,all_qualified,21,192,-0.003310356379,-0.01317209967,0.005939214154,6,1000,2009-12-31,result/news_only/run_1794547316521639000/validation/study_rank_ic_block_bootstrap.csv
+B,all_qualified,63,190,-0.008666090058,-0.0223647994,0.003382361143,6,1000,2009-12-31,result/news_only/run_1794547316521639000/validation/study_rank_ic_block_bootstrap.csv
