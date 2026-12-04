@@ -113,6 +113,49 @@ class PartialPathMetricsTests(unittest.TestCase):
         self.assertEqual(sorted(annual[annual.series == 'A|strict'].year), [2010])   # partial 2011 excluded from hit rate
 
 
+class OfflineCorrectionTests(unittest.TestCase):
+    def test_offline_correction_matches_full_computation(self):
+        import experiments.px001 as px
+        cal = pd.DatetimeIndex(xc.get_calendar('XNYS', start='2009-06-01', end='2012-12-31').sessions)
+        req = cal[(cal >= '2010-01-01') & (cal <= '2012-12-31')]
+        rng = np.random.default_rng(4)
+        mkt = pd.Series(rng.normal(0.0004, 0.01, len(cal)), index=cal)
+        a_full = mkt.reindex(req) + rng.normal(0.0001, 0.003, len(req))
+        b_cut = (mkt.reindex(req) + rng.normal(0.0, 0.003, len(req)))[lambda v: v.index <= '2011-09-30']
+        fac = pd.DataFrame(dict(mktrf=mkt - 0.0001, smb=0.0, hml=0.0, umd=rng.normal(0, .005, len(cal)), rf=0.0001), index=cal)
+        card = dict(period=dict(start='2010-01-01', end='2012-12-31', first_formation='2009-12-31', data_warm='2009-06-01'),
+                    subperiods=[['2010_2010', '2010-01-01', '2010-12-31'], ['2011_2012', '2011-01-01', '2012-12-31']])
+        series = {'A|strict': a_full, 'B|strict': b_cut, 'sp500_tr': mkt.reindex(req)}
+        statuses = {'A|strict': 'strict_complete', 'B|strict': 'strict_incomplete'}
+        books = {k: pd.DataFrame(dict(turnover=0.004, trade_cost=0.000004), index=v.index) for k, v in series.items() if k in statuses}
+        new, _ = px.compute_metrics(series, statuses, mkt, fac.rf, fac, card, req, books, None, None)
+        # the pre-fix report: CAGR over start..period end, totals divided by period years a..b, partial year in hit rate
+        oldm = new.copy()
+        per = {'2010_2025': ('2010-01-01', '2012-12-31'), '2010_2010': ('2010-01-01', '2010-12-31'), '2011_2012': ('2011-01-01', '2012-12-31')}
+        for i, r in oldm.iterrows():
+            a, b = per[r.period]
+            x = series[r.series][(series[r.series].index >= a) & (series[r.series].index <= b)]
+            start = pd.Timestamp('2009-12-31') if r.period == '2010_2025' else pd.Timestamp(a) - pd.Timedelta(days=1)
+            oldm.loc[i, 'cagr'] = float((1 + x).prod()) ** (1 / px._years(start, b)) - 1
+            if r.series in statuses:
+                tot = 0.004 * len(x)
+                oldm.loc[i, 'annual_turnover'] = tot / px._years(a, b)
+                oldm.loc[i, 'annual_turnover_half'] = tot / px._years(a, b) / 2
+                oldm.loc[i, 'cost_drag'] = 0.000004 * len(x) / px._years(a, b)
+            oldm.loc[i, 'status'] = 'strict_incomplete' if r.series == 'B|strict' else r.status
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            pd.DataFrame({k: (1 + v).cumprod() for k, v in series.items()}).to_csv(out / 'daily_nav.csv')
+            oldm.drop(columns=['path_status', 'last_valued']).to_csv(out / 'metrics.csv', index=False)
+            pd.DataFrame([dict(variant='A', scenario='strict', status='strict_complete'), dict(variant='B', scenario='strict', status='strict_incomplete')]).to_csv(
+                out / 'run_status.csv', index=False)
+            fixed = px.correct_offline(out, card)
+            self.assertTrue((out / 'metrics_original.csv').exists())
+        for col in ('cagr', 'annual_turnover', 'cost_drag', 'years', 'years_outperformed', 'sharpe', 'information_ratio'):
+            np.testing.assert_allclose(fixed[col].astype(float), new[col].astype(float), rtol=1e-9, atol=1e-12, err_msg=col)
+        self.assertEqual(fixed.status.tolist(), new.status.tolist())
+
+
 class LoadDataTests(unittest.TestCase):
     def test_query_parameters_are_python_types(self):
         """Every list parameter sent to WRDS must hold plain Python ints (numpy ints are rejected by psycopg2)."""

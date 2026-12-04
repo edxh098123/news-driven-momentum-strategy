@@ -283,6 +283,81 @@ def mtum_reference(mtum, series, market, rf, required):
     return pd.DataFrame(rows)
 
 
+def correct_offline(out, card):
+    """Correct an earlier (pre-fix) step report without any data query. In that report every per-day statistic
+    (Sharpe, volatility, drawdown, beta, active return, tracking error, IR and its interval, CAPM/Carhart alpha) was
+    already computed on the valued slice only; only CAGR, annualized turnover and cost drag of slices that stop early
+    were annualized over the full period, the outperformance count included a partial final year, and status labels
+    did not separate complete slices. Those items are recomputed exactly from daily_nav.csv and the earlier totals;
+    every other column is carried unchanged. Originals are kept as *_original."""
+    out = Path(out)
+    nav = pd.read_csv(out / 'daily_nav.csv', index_col=0, parse_dates=True)
+    for name in ('metrics.csv', 'annual_active.csv', 'mtum_reference.csv', 'px001_step2_report.md'):
+        if (out / name).exists() and not (out / name.replace('.', '_original.', 1)).exists():
+            (out / name).rename(out / name.replace('.', '_original.', 1))
+    old = pd.read_csv(out / 'metrics_original.csv')
+    status = pd.read_csv(out / 'run_status.csv')
+    statuses = {f'{r.variant}|{r.scenario}': r.status for r in status.itertuples()}
+    p = card['period']
+    sch = xc.get_calendar('XNYS', start=p['data_warm'], end=p['end']).schedule
+    cal = pd.DatetimeIndex(sch.index).tz_localize(None)
+    required = cal[(cal >= pd.Timestamp(p['start'])) & (cal <= pd.Timestamp(p['end']))]
+    periods = {'2010_2025' if p['start'].startswith('2010') else 'full': (p['start'], p['end'])}
+    periods.update({x[0]: (x[1], x[2]) for x in card['subperiods']})
+    first_full = list(periods)[0]
+    ret = {c: ((nav[c] / nav[c].shift(1)).fillna(nav[c]) - 1).where(nav[c].notna()) for c in nav.columns}
+    bench = ret['sp500_tr']
+    rows, annual = [], []
+    for r in old.to_dict('records'):
+        name, per = r['series'], r['period']
+        a, b = periods[per]
+        x = ret[name][(ret[name].index >= a) & (ret[name].index <= b)].dropna()
+        path_status = 'reference' if name in ('frozen_benchmark', 'sp500_tr') else statuses[name]
+        complete = len(x) == len(required[(required >= a) & (required <= b)])
+        end = pd.Timestamp(b) if complete else x.index.max()
+        start_nav = pd.Timestamp(p['first_formation']) if per == first_full else pd.Timestamp(a) - pd.Timedelta(days=1)
+        r['path_status'] = path_status
+        r['last_valued'] = str(x.index.max().date())
+        r['status'] = ('reference' if path_status == 'reference' else path_status if complete and path_status.endswith('_complete')
+                       else 'complete_slice_of_incomplete_path' if complete else f'partial_to_{end.date()}')
+        if not complete:
+            r['cagr'] = float((1 + x).prod()) ** (1 / _years(start_nav, end)) - 1
+        if pd.notna(r.get('annual_turnover')) and name in statuses:
+            scale = _years(a, b) / _years(start_nav, end)             # earlier totals were divided by period years a..b
+            r['annual_turnover'] *= scale
+            r['annual_turnover_half'] *= scale
+            r['cost_drag'] *= scale
+        if per == first_full and name != 'sp500_tr':
+            aa = it.annual_active(x, bench)
+            if not complete:
+                aa = aa[aa.sessions >= 245]
+            r.update(years=int(len(aa)), years_outperformed=int((aa.active > 0).sum()), outperform_share=float((aa.active > 0).mean()))
+            annual.append(aa.assign(series=name).reset_index())
+        rows.append(r)
+    met = pd.DataFrame(rows)
+    met.to_csv(out / 'metrics.csv', index=False)
+    pd.concat(annual, ignore_index=True).to_csv(out / 'annual_active.csv', index=False)
+    mo = out / 'mtum_reference_original.csv'
+    if mo.exists() and mo.stat().st_size > 1:
+        m = pd.read_csv(mo)
+        mt_end = pd.Timestamp(m.loc[m.series.eq('MTUM'), 'end'].iloc[0]) if m.series.eq('MTUM').any() else pd.Timestamp(m.end.max())
+        start = pd.Timestamp(m.start.iloc[0])
+        fixed = []
+        for r in m.to_dict('records'):
+            if r['series'] in ret:
+                x = ret[r['series']][(ret[r['series']].index >= start) & (ret[r['series']].index <= mt_end)].dropna()
+                end = x.index.max()
+                r['end'] = str(end.date())
+                r['partial'] = bool(end < mt_end)
+                if r['partial']:
+                    r['cagr'] = float((1 + x).prod()) ** (1 / _years(start - pd.Timedelta(days=1), end)) - 1
+            else:
+                r['partial'] = False
+            fixed.append(r)
+        pd.DataFrame(fixed).to_csv(out / 'mtum_reference.csv', index=False)
+    return met
+
+
 def load_factors_and_mtum(card, cfg):
     """Only the two inputs an earlier step run did not save: ff.factors_daily and MTUM daily returns (read only)."""
     p = card['period']
