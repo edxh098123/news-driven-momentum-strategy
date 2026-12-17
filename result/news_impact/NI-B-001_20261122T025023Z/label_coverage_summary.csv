@@ -1,0 +1,7 @@
+horizon,class,complete,entry_not_tradable,estimation_window_insufficient,return_interval_unobserved_or_unresolved,right_censored_beyond_crsp
+5,corporate,64890,72,208,52,50
+5,macro,109481,35,345,38,0
+21,corporate,64509,71,205,164,323
+21,macro,108340,34,339,180,1006
+63,corporate,63227,71,200,408,1366
+63,macro,106957,34,335,561,2012

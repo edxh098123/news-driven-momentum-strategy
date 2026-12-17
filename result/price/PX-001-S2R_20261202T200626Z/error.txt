@@ -1,0 +1,57 @@
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1963, in _exec_single_context
+    self.dialect.do_execute(
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 943, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.ProgrammingError: can't adapt type 'numpy.int64'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/edward/Desktop/news-driven/experiments/run_px001.py", line 50, in main
+    results, notes = run(card, out, notes)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/experiments/px001.py", line 60, in run_step
+    d = load_data(card, cfg)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/experiments/px001.py", line 46, in load_data
+    mtum = reader.query('select permno, dlycaldt, dlyret from crsp.dsf_v2 where permno=any(%(p)s) and dlycaldt between %(s)s and %(e)s order by dlycaldt',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/data/news/impact_sources.py", line 51, in query
+    return plain(self.access.query(sql, params))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/data/collect.py", line 15, in query
+    try: return self.db.raw_sql(sql, params=params)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/wrds/sql.py", line 594, in raw_sql
+    raise e
+  File "/opt/anaconda3/lib/python3.11/site-packages/wrds/sql.py", line 575, in raw_sql
+    df = pd.read_sql_query(
+         ^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/io/sql.py", line 526, in read_sql_query
+    return pandas_sql.read_query(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/io/sql.py", line 1836, in read_query
+    result = self.execute(sql, params)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/io/sql.py", line 1659, in execute
+    return self.con.exec_driver_sql(sql, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1775, in exec_driver_sql
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1842, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1982, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1963, in _exec_single_context
+    self.dialect.do_execute(
+  File "/opt/anaconda3/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 943, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.ProgrammingError) can't adapt type 'numpy.int64'
+[SQL: select permno, dlycaldt, dlyret from crsp.dsf_v2 where permno=any(%(p)s) and dlycaldt between %(s)s and %(e)s order by dlycaldt]
+[parameters: {'p': [13851], 's': '2013-01-01', 'e': '2025-12-31'}]
+(Background on this error at: https://sqlalche.me/e/20/f405)

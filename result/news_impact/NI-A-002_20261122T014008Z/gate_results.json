@@ -1,0 +1,163 @@
+{
+ "G1_ibes_rdq_within_1_session": {
+  "value": 0.998129,
+  "threshold": 0.9,
+  "passed": true,
+  "denominator": 21912,
+  "status_counts": {
+   "agree_within_1_session": 21871,
+   "no_gvkey_link": 179,
+   "disagree": 41,
+   "rdq_missing": 3
+  }
+ },
+ "G2_anntims_reported": {
+  "passed": true,
+  "timing_counts": {
+   "BMO": 12989,
+   "AMC": 8955,
+   "intraday": 100,
+   "non_trading_day": 50
+  },
+  "anntims_known_share": 1.0,
+  "ibes_vs_8k_202_cross_check": {
+   "pairs": 20380,
+   "label_agree_share": 0.948086,
+   "day0_agree_share": 0.987831,
+   "median_minutes_sec_minus_ibes": 6.233333,
+   "share_abs_minutes_le_60": 0.856526,
+   "label_crosstab": {
+    "AMC": {
+     "AMC": 8062,
+     "BMO": 226,
+     "intraday": 8
+    },
+    "BMO": {
+     "AMC": 11,
+     "BMO": 11239,
+     "intraday": 50
+    },
+    "intraday": {
+     "AMC": 2,
+     "BMO": 761,
+     "intraday": 21
+    }
+   },
+   "item202_minus_c1_day0_sessions_within_7_calendar_days": {
+    "-5": 44,
+    "-4": 18,
+    "-3": 25,
+    "-2": 17,
+    "-1": 68,
+    "0": 20901,
+    "1": 502,
+    "2": 68,
+    "3": 61,
+    "4": 36,
+    "5": 15
+   }
+  }
+ },
+ "G3_sue_eps_computable": {
+  "value": 0.983932,
+  "value_without_tau_availability": 0.987236,
+  "threshold": 0.7,
+  "passed": true,
+  "denominator": 22094,
+  "n_estimates": {
+   "count": 21822.0,
+   "mean": 10.988360370268536,
+   "std": 6.212979976142967,
+   "min": 1.0,
+   "25%": 6.0,
+   "50%": 10.0,
+   "75%": 15.0,
+   "max": 40.0
+  }
+ },
+ "G4_macro_calendar": {
+  "fomc_regular_verified": true,
+  "fomc_regular_meetings": 87,
+  "fomc_unscheduled_or_notation": 8,
+  "fomc_cancelled": 1,
+  "employment_complete": true,
+  "employment_missing_months": [],
+  "employment_not_published": [
+   "2025-10"
+  ],
+  "employment_releases": 131,
+  "passed": true
+ },
+ "G5_8k_reported": {
+  "passed": true,
+  "item_rows": 218027,
+  "parse_success_rate": 0.945676,
+  "filings": 75848,
+  "acceptance_coverage_mapped_filings": 0.998497,
+  "acceptance_coverage_all_item_rows": 0.998509,
+  "shifted_by_conservative_bound": 127,
+  "bound_le_tau_share": 1.0,
+  "build_audit": {
+   "item_rows": 218027,
+   "item_parse_ok_rows": 206183,
+   "filings": 97495,
+   "filings_by_form": {
+    "8-K": 95428,
+    "8-K/A": 2067
+   },
+   "mapping": {
+    "successful_unique_mapping": 75849,
+    "mapping_unresolved": 20059,
+    "ambiguous_mapping": 1587
+   },
+   "mapped_filings_in_window_or_undated": 75848
+  }
+ },
+ "G6_reuse_checklist": {
+  "passed": true,
+  "rows": 13
+ },
+ "C3_guidance": {
+  "included_in_v1": false,
+  "mapped_rows": 61634,
+  "firms": 669,
+  "anntims_null_share": 0.0,
+  "anntims_modal_value": "16:05:00",
+  "anntims_modal_share": 0.07813868968426518,
+  "activation_lag_le1_share": 0.7263523379952623,
+  "activation_lag_median_days": 0.0,
+  "modified_after_activation_gt1d_share": 0.08563455235746503,
+  "on_c1_announcement_day_share": 0.8258428789304605,
+  "rows_by_year": {
+   "2015": 6155,
+   "2016": 5920,
+   "2017": 5991,
+   "2018": 5941,
+   "2019": 5686,
+   "2020": 4246,
+   "2021": 5301,
+   "2022": 5564,
+   "2023": 5659,
+   "2024": 5602,
+   "2025": 5569
+  },
+  "measures": {
+   "EPS": 17861,
+   "SAL": 14484,
+   "CPX": 9877,
+   "GPS": 7551,
+   "GRM": 3202,
+   "EBT": 3108,
+   "NET": 1986,
+   "FFO": 1516,
+   "DPS": 1465,
+   "PRE": 369
+  },
+  "checks": {
+   "time_informative": true,
+   "prompt_activation": false,
+   "no_later_modification": true
+  }
+ },
+ "all_gates_passed": true
+}

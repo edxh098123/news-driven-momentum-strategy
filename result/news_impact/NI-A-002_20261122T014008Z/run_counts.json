@@ -1,0 +1,75 @@
+{
+ "c1_events": 22094,
+ "c1_audit": {
+  "raw_rows": 27899,
+  "after_exact_duplicate_drop": 27899,
+  "conflicting_duplicate_rows_excluded": 0,
+  "mapping": {
+   "successful_unique_mapping": 22094,
+   "mapping_unresolved": 5805
+  },
+  "mapped_in_window": 22094
+ },
+ "filings_mapped": 75848,
+ "corporate_events": 66061,
+ "corporate_by_kind": {
+  "8k_other": 42011,
+  "earnings": 24050
+ },
+ "corporate_by_split": {
+  "train_2016_2019": 25199,
+  "oos_2022_2025_previously_observed": 21420,
+  "oos_2020_2021": 12562,
+  "warmup_2015": 6880
+ },
+ "corporate_by_year": {
+  "2015": 6880,
+  "2016": 6589,
+  "2017": 6437,
+  "2018": 6295,
+  "2019": 5878,
+  "2020": 6543,
+  "2021": 6019,
+  "2022": 5316,
+  "2023": 5289,
+  "2024": 5323,
+  "2025": 5492
+ },
+ "earnings_with_c1": 22089,
+ "earnings_202_only": 1961,
+ "macro_rows": 228,
+ "macro_v1_included": {
+  "M1": 87,
+  "M2": 131
+ },
+ "macro_day0_not_release_date": [
+  {
+   "event_code": "M2",
+   "release_date": "2015-04-03",
+   "day0": "2015-04-06"
+  },
+  {
+   "event_code": "M2",
+   "release_date": "2021-04-02",
+   "day0": "2021-04-05"
+  },
+  {
+   "event_code": "M2",
+   "release_date": "2023-04-07",
+   "day0": "2023-04-10"
+  }
+ ],
+ "members": 756,
+ "ibes_tickers": 730,
+ "sec_ciks": 812,
+ "estimate_rows": 2108018,
+ "actual_rows": 27899,
+ "fundq_rows": 30834,
+ "item_rows": 218027,
+ "guidance_rows": 76896,
+ "crsp_factor_rows": 1808298,
+ "seconds": 116.0,
+ "link_diagnostics": [],
+ "query_count": 50,
+ "query_seconds": 65.3
+}

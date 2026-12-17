@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/edward/Desktop/news-driven/experiments/run_px001.py", line 50, in main
+    results, notes = run(card, out, notes)
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/experiments/px001.py", line 60, in run_step
+    d = load_data(card, cfg)
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/experiments/px001.py", line 31, in load_data
+    db = DataAccess(cfg['wrds_user'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/data/collect.py", line 9, in __init__
+    self.db = wrds.Connection(wrds_username=username)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/wrds/sql.py", line 74, in __init__
+    self.connect()
+  File "/opt/anaconda3/lib/python3.11/site-packages/wrds/sql.py", line 113, in connect
+    self._username, self._password = self.__get_user_credentials()
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/wrds/sql.py", line 211, in __get_user_credentials
+    username = input("Enter your WRDS username [{}]:".format(uname))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+EOFError: EOF when reading a line

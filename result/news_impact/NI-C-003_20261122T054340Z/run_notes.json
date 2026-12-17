@@ -1,0 +1,43 @@
+{
+ "stage_b_inputs": {
+  "run": "result/news_impact/NI-B-004_20261122T051958Z",
+  "sha256": {
+   "feature_availability_audit.csv": "9d08edc7c2182ebeb18c4ed82b2a51574201ac93d51448e869af628abded29d5",
+   "feature_distribution.csv": "5d7f5f54dad78cb26d0fb6237219d8779236b9db05bc2b66442c15939887582d",
+   "feature_missing_by_year.csv": "7df6c8ca046419eda9e69a398b347fd72dba8e15606da1e5c929536064ee122c",
+   "feature_panel.parquet": "367641bd1a3ec1b6290243c9dae0cb5cd284bcadd0fc8860465f9e71aea36111",
+   "label_coverage_summary.csv": "5fbdc4bc3502114c90b9f69c138681ab07ab7407e210f5974ed32b67d2491404",
+   "label_distribution_unconditional.csv": "f9404bc1b8e9ad0d2cba97360076ddcfe645f0f82b034c73ef49428fad37fc4b",
+   "label_panel.parquet": "1383389c63f32190b5a48d6af45014f94b8ea0f9223d45718bb8e66fd152e406",
+   "macro_shocks.csv": "9fedac3a4a8dfdcc7be98a6c77efeb10a02666e869e29b32b3fb1ee28a4c3912",
+   "protected_integrity.json": "c096d24ab38c2a99363e036d39dddf9167807452d6a80616c321110fa478425d",
+   "recompute_audit.json": "ab840efc4f3eef1cc0d3166eecf7d141b9bc694204e6a1106cfe10db2d2dc6b6",
+   "run_notes.json": "4a5720d33ed4c0ee9fdd09908b794054ad4788376ee6d8594ad50348d9215226",
+   "stage_b_report.md": "b1a2928b7ad73f0c28ef04c7f8b307782f27bb92428c905ac42f6ad5b7e4f459"
+  }
+ },
+ "model_family": [
+  "C-S0",
+  "C-R0",
+  "C-R1",
+  "C-L",
+  "C-G",
+  "C-GX",
+  "C-GXP",
+  "M-L"
+ ],
+ "ic": {
+  "demean": "iso_week"
+ },
+ "maturity_violations": 0,
+ "shuffle_validity": {
+  "passed": true,
+  "failed": []
+ },
+ "pseudo": {
+  "pseudo_events": 63972,
+  "source_events": 65272,
+  "skipped_no_candidate": 1300
+ },
+ "seconds": 850.3
+}

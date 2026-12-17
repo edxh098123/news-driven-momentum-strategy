@@ -1,0 +1,140 @@
+{
+ "stage_a_inputs": {
+  "run": "result/news_impact/NI-A-002_20261122T014008Z",
+  "sha256": {
+   "audit_report.md": "8d2213364cbb74f1f1b2216d2a2cf5d397ee0313e74a7378694b9d8c820e135c",
+   "c1_earnings_events.parquet": "ac9444940b6dfd84f59f46660ec4699c19cb693f04646eb919a18f44cc400798",
+   "c2_8k_filings.parquet": "06d9572b262e256e081de06dea6de5661e86450a6ecc7ac402ca38394ad3ccb1",
+   "event_master_corporate.parquet": "f78611e366c4d57ad864999d6d93553e9f6df51fe4b584e8ce0c2676e6332fed",
+   "event_master_macro.parquet": "d3ddc1720429fefd1e904a49396582267c13446c62c3d9864eb868f67371acae",
+   "post_run_review.md": "ef4f002d79f20114afb3e5975d178c8c926d9284b814e0bec73e480a56cbdd12"
+  }
+ },
+ "pre_b_audit": {
+  "ibes": {
+   "counts": {
+    "mapped": 22094,
+    "nonmember_at_event": 5770,
+    "member_link_failed": 35
+   },
+   "member_events": 22129,
+   "member_link_failures": 35,
+   "member_failure_share": 0.0015816349586515433,
+   "member_ambiguous": 0,
+   "member_ambiguous_share": 0.0,
+   "threshold": 0.02,
+   "stop": false,
+   "ambiguous_decision_flag": false
+  },
+  "eightk": {
+   "counts": {
+    "mapped": 67382,
+    "nonmember_at_event": 17790,
+    "member_ambiguous_link": 1536,
+    "member_link_failed": 397
+   },
+   "member_events": 69315,
+   "member_link_failures": 397,
+   "member_failure_share": 0.0057274760152925056,
+   "member_ambiguous": 1536,
+   "member_ambiguous_share": 0.022159705691408786,
+   "threshold": 0.02,
+   "stop": false,
+   "ambiguous_decision_flag": true
+  },
+  "stop": false
+ },
+ "crsp_max_date": "2025-12-31",
+ "query_count": 74,
+ "query_seconds": 95.2,
+ "panel": {
+  "sessions": 3059,
+  "permnos": 773,
+  "first": "2013-11-01",
+  "last": "2025-12-31",
+  "observed_share": 0.840217,
+  "context_audit_rows": 160
+ },
+ "ravenpack": {
+  "archive_rows": 38249804,
+  "archive_rows_relevance_ge90": 9603815,
+  "archive_min": "2010-01-01 00:07:05.231000-05:00",
+  "archive_max": "2025-12-31 18:49:32.422000-05:00",
+  "x_records_after_filters": 5729700,
+  "x_records_with_ess": 1903123,
+  "coverage_end_utc": "2026-01-01T00:00:00Z",
+  "coverage_end_session": "2025-12-31 00:00:00"
+ },
+ "yield_cross_check": {
+  "overlap_days": 2819,
+  "wrds_last": "2025-02-11",
+  "max_abs_diff_2y": 0.0,
+  "max_abs_diff_10y": 0.0
+ },
+ "r1_r2": {
+  "clusters_in": 66061,
+  "c1_events": 22089,
+  "item202_only_in": 1961,
+  "item202_only_absorbed": 789,
+  "item202_only_kept": 1172,
+  "other_8k": 42011,
+  "absorbed_offsets": {
+   "-5": 46,
+   "-4": 16,
+   "-3": 25,
+   "-2": 17,
+   "-1": 68,
+   "1": 456,
+   "2": 59,
+   "3": 57,
+   "4": 32,
+   "5": 13
+  },
+  "c1_with_adjacent_202": 771,
+  "c1_same_day_202": 20720,
+  "day0_moved_earlier": 52,
+  "ibes_earlier_by_1": 418,
+  "day0_conflict": 50,
+  "events_out": 65272
+ },
+ "r8": {
+  "filings_with_acceptance": 75734,
+  "accepted_at_or_after_close_on_session": 42304,
+  "of_which_early_close_days": 69,
+  "of_which_exactly_at_close": 2,
+  "of_which_8k_events": 36291,
+  "after_close_day0_is_next_session_share": 0.9993617624810892,
+  "after_close_day0_later_by_conservative_bound": 27,
+  "after_close_day0_earlier_than_next_session": 0,
+  "accepted_on_non_session_days": 644
+ },
+ "revenue_unit_check": {
+  "matched": 21033,
+  "median_ratio": 1.0,
+  "share_within_5pct": 0.864404,
+  "passed": true
+ },
+ "counts": {
+  "feature_rows": 175171,
+  "by_class": {
+   "macro": 109899,
+   "corporate": 65272
+  },
+  "by_kind": {
+   "M2": 66042,
+   "M1": 43857,
+   "8k_other": 42011,
+   "earnings": 22089,
+   "earnings_202_only": 1172
+  },
+  "model_eligible": 175121,
+  "day0_conflict": 50,
+  "sue_eps_pit_available": 21734,
+  "c1_events": 22089,
+  "sue_rev_available": 21635,
+  "macro_exposure_stock_level_share": 0.844876,
+  "macro_exposure_available_share": 0.963567,
+  "seconds": 162.9
+ },
+ "availability_violations": 0
+}

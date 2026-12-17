@@ -1,0 +1,7 @@
+horizon,class,complete,entry_not_tradable,estimation_window_insufficient,return_interval_unobserved_or_unresolved,right_censored_beyond_crsp
+5,corporate,64890.0,72.0,208.0,52.0,50.0
+5,macro,109481.0,35.0,345.0,38.0,0.0
+21,corporate,64509.0,71.0,205.0,164.0,323.0
+21,macro,108340.0,34.0,339.0,180.0,1006.0
+63,corporate,63227.0,71.0,200.0,408.0,1366.0
+63,macro,106957.0,34.0,335.0,561.0,2012.0

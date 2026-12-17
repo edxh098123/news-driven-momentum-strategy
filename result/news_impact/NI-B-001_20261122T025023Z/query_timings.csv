@@ -1,0 +1,91 @@
+seconds,query
+0.03794150000612717,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+0.011164249997818843,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.04116500000236556,"select ""gvkey"",""lpermno"",""linkdt"",""linkenddt"",""linktype"",""linkprim"" from ""crsp_a_ccm"".""ccmxpf_lnkhis"
+0.0374506670050323,"select permno,cusip,namedt,nameenddt from crsp.stocknames_v2 where namedt <= %(end)s and nameenddt >"
+0.5425478749966715,"select rp_entity_id,cusip,range_start,range_end from ravenpack_common.wrds_rpa_company_mappings_hist"
+0.009968375001335517,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.0280110410094494,"select ""companyid"",""gvkey"",""startdate"",""enddate"",""primaryflag"" from ""ciq_common"".""wrds_gvkey"" where "
+0.010815582994837314,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.06524704101320822,"select ""cik"",""gvkey"",""link_start_date"",""link_end_date"" from ""wrdssec_common"".""wciklink_gvkey"" where "
+0.010270957995089702,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.027616958002909087,"select ""ticker"",""permno"",""sdate"",""edate"",""score"" from ""wrdsapps_link_crsp_ibes"".""ibcrsphist"" where """
+0.012095334008336067,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.8370082920009736,"select ""ticker"",""cusip"",""pends"",""measure"",""pdicity"",""anndats"",""anntims"",""actdats"",""acttims"",""value"","
+0.009367249993374571,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.024075708002783358,"select ""ticker"",""permno"",""sdate"",""edate"",""score"" from ""wrdsapps_link_crsp_ibes"".""ibcrsphist"" where t"
+0.029387500006123446,"select permno,cusip,namedt,nameenddt from crsp.stocknames_v2 where namedt <= %(end)s and nameenddt >"
+0.016389042008086108,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+3.844489582988899,"select ""fdate"",""accession"",""form"",""rdate"",""secadate"",""secatime"",""cik"",""nitem"",""item"" from ""wrdssec_a"
+0.014991374991950579,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.007769167001242749,"select ""nitem"",""item"" from ""wrdssec_all"".""items8k_list"""
+0.01164549999521114,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.05154258300899528,"select ""cik"",""gvkey"",""link_start_date"",""link_end_date"" from ""wrdssec_common"".""wciklink_gvkey"" where "
+0.009637708993977867,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.032601958999293856,"select ""gvkey"",""lpermno"",""linkdt"",""linkenddt"",""linktype"",""linkprim"" from ""crsp_a_ccm"".""ccmxpf_lnkhis"
+7.1623140839947155,"select extract(year from fdate)::int as year, nitem, count(distinct accession) as filings
+        fr"
+0.04211699998995755,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+0.903436958004022,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.606385250008316,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.1728951669938397,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.0549287909962004,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.1545432499988237,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+3.0679519999976037,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.272038374998374,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.1975260420003906,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.4871248340059537,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.448725291993469,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.9750460000068415,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.0987059580074856,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+2.0076620420004474,"select permno,permco,dlycaldt,dlyprc,dlyret,dlyretx,dlydelflg,tradingstatusflg,dlyretmissflg,dlyretd"
+0.03564645900041796,"select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+0.03825712499383371,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+0.011048041997128166,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.36559674999443814,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.0294826659956016,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.031226457998855,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+0.984050125000067,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+0.9786029580136528,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.0272995830018772,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.0107494999974733,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+0.993582625000272,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+0.9954168340045726,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+0.9910686249932041,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.5485834999999497,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.003122958005406,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.1709733750030864,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+0.019986291998066008,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.028188916010549292,"select ""date"",""dgs2"",""dgs10"" from ""frb"".""rates_daily"" where date between %(s)s and %(e)s"
+0.010517500006244518,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.9674921669939067,"select ""ticker"",""pends"",""measure"",""pdicity"",""anndats"",""anntims"",""actdats"",""acttims"",""value"",""curr_ac"
+0.013773874990874901,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+3.2353937500010943,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+3.281306916003814,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+3.9560132089973195,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+3.1586118749983143,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+3.085424167002202,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+3.228121332998853,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+3.104541082997457,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+3.065113000004203,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+2.870798874995671,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+2.903045250001014,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+2.87802845799888,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+2.9540299999935087,"select ""ticker"",""analys"",""estimator"",""fpi"",""measure"",""fpedats"",""anndats"",""actdats"",""acttims"",""value"""
+0.042970958005753346,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.7778450420009904,"select ""gvkey"",""datadate"",""revtq"",""indfmt"",""datafmt"",""popsrc"",""consol"" from ""comp"".""fundq"" where gvk"

@@ -1,0 +1,9 @@
+schema,table,requested,missing,status
+crsp,dsf_v2,"permno,dlycaldt,dlyvol,dlyprc,dlycap",,verified
+ff,factors_daily,"date,mktrf,smb,hml,umd,rf",,verified
+crsp,dsedelist,"permno,dlstdt,dlstcd,dlret",,verified
+crsp,stksecurityinfohist,"permno,secinfostartdt,secinfoenddt,primaryexch,siccd",,verified
+crsp_a_ccm,ccmxpf_lnkhist,"gvkey,lpermno,linkdt,linkenddt,linktype,linkprim",,verified
+comp,co_hgic,"gvkey,indfrom,indthru,gsector,ggroup,gind",,verified
+crsp,stksecurityinfohist,"permno,ticker",,verified
+crsp,dsf_v2,"permno,dlycaldt,dlyret",,verified

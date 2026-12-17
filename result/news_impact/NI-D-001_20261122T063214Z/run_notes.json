@@ -1,0 +1,103 @@
+{
+ "approval": {
+  "approval_text": "我明确批准运行阶段 D，作为描述性、探索性的组合报告。",
+  "approved_at_note": "time the approval message was received and recorded (UTC)",
+  "approved_at_utc": "2026-11-22T06:25:44Z",
+  "approver": "project owner (the user of this Claude Code session), explicit written approval in the session",
+  "exp_id": "NI-D-001",
+  "portfolio_trials_planned": 18,
+  "record_type": "approval",
+  "scope": "Stage D exploratory descriptive portfolios from saved NI-C-003 OOS predictions only (C-S0, C-GX, C-GXP x h5/h21/h63; long-only books, long-short sensitivity; spec section 7 rules); no retraining; results do not change the V5 verdict or the V6 archive decision and may not be used to change any model, feature, threshold, holding period or portfolio rule (spec v1.3.1 V6 clarification).",
+  "timestamp": "20261122T062544Z",
+  "trials_in_run": 0
+ },
+ "inputs": {
+  "stage_c": {
+   "run": "result/news_impact/NI-C-003_20261122T054340Z",
+   "sha256": {
+    "evaluation_results.json": "5c66a63646cf2f74f834b3383d2a1145cb08331d7bf7026c1ac35269fa962a5a",
+    "feature_importance.csv": "8d3643273a52d1d11db514b170fcf2be8f773032b8de3196ad95303ecee493fd",
+    "m_l_coefficients.csv": "b9ec27293cd53ef0049488aefe236dcaf6332a7a182957ae5a357df4597747fc",
+    "monthly_ic.csv": "a371d1f82229ac9566a7f7506d7f8875788a9a1d17ea3fda7f542a25ad25952b",
+    "objective_conclusions.json": "c318a3b187361ef7e7e7b729e3a9c62ce4a5a9432bdc6da6da9f631e2c259105",
+    "oos_predictions.parquet": "9158f5d0997789e4d81d8ea983ed73ea7e972178bd8fd8aad874b27d8632cea0",
+    "prespecified_tests.json": "dcc6bd6e6b4d60d2231656e352c4204f96e6900f9ed1275a0b680f94ba4ea46b",
+    "protected_integrity.json": "c096d24ab38c2a99363e036d39dddf9167807452d6a80616c321110fa478425d",
+    "pseudo_oos_predictions.parquet": "6f987c2fee399a93dcc545b1eac73f3014a07a663183d36d9e640d895cfa3ca5",
+    "run_notes.json": "d16bfeb65eace2015e2fab31fe416f3811cf6abb754d008cd7e49a78b27f05bd",
+    "shuffle_validity.json": "dbb14965da27bb7dfde2fd9b076c7588ffe78c53e2fa10c43f728286a5deb5fa",
+    "stage_c_report.md": "ed93ba36541193a22e3506d36bb043b3110aa735c25653d81e335dc6a3f86ee9",
+    "statistical_tests.csv": "99746eb938dd860e294dbd3ef47332de967e9db3f81df71fa8adb7fba460c005",
+    "strata_ic.csv": "b62bdde5ba651cebafd3b4cd946db5f180b43d42494167099e3f65c93311bec6",
+    "training_window_audit.csv": "b5d52c5939e6c64cd10dc6e202483c836cff4a48e6c74ac893ad9dbe8b574fb5"
+   }
+  },
+  "stage_b": {
+   "run": "result/news_impact/NI-B-004_20261122T051958Z",
+   "sha256": {
+    "feature_availability_audit.csv": "9d08edc7c2182ebeb18c4ed82b2a51574201ac93d51448e869af628abded29d5",
+    "feature_distribution.csv": "5d7f5f54dad78cb26d0fb6237219d8779236b9db05bc2b66442c15939887582d",
+    "feature_missing_by_year.csv": "7df6c8ca046419eda9e69a398b347fd72dba8e15606da1e5c929536064ee122c",
+    "feature_panel.parquet": "367641bd1a3ec1b6290243c9dae0cb5cd284bcadd0fc8860465f9e71aea36111",
+    "label_coverage_summary.csv": "5fbdc4bc3502114c90b9f69c138681ab07ab7407e210f5974ed32b67d2491404",
+    "label_distribution_unconditional.csv": "f9404bc1b8e9ad0d2cba97360076ddcfe645f0f82b034c73ef49428fad37fc4b",
+    "label_panel.parquet": "1383389c63f32190b5a48d6af45014f94b8ea0f9223d45718bb8e66fd152e406",
+    "macro_shocks.csv": "9fedac3a4a8dfdcc7be98a6c77efeb10a02666e869e29b32b3fb1ee28a4c3912",
+    "protected_integrity.json": "c096d24ab38c2a99363e036d39dddf9167807452d6a80616c321110fa478425d",
+    "recompute_audit.json": "ab840efc4f3eef1cc0d3166eecf7d141b9bc694204e6a1106cfe10db2d2dc6b6",
+    "run_notes.json": "4a5720d33ed4c0ee9fdd09908b794054ad4788376ee6d8594ad50348d9215226",
+    "stage_b_report.md": "b1a2928b7ad73f0c28ef04c7f8b307782f27bb92428c905ac42f6ad5b7e4f459"
+   }
+  }
+ },
+ "model_reload_ok": true,
+ "period": {
+  "start": "2019-12-31",
+  "end": "2025-12-31",
+  "sessions": 1508
+ },
+ "equal_weight_excluded_member_day_share": 9.732570542689499e-05,
+ "book_status": {
+  "C-S0|h5|long_only|base": "strict_incomplete",
+  "C-S0|h5|long_only|tiered": "strict_incomplete",
+  "C-S0|h5|long_short|base": "strict_incomplete",
+  "C-S0|h5|long_short|tiered": "strict_incomplete",
+  "C-S0|h21|long_only|base": "strict_incomplete",
+  "C-S0|h21|long_only|tiered": "strict_incomplete",
+  "C-S0|h21|long_short|base": "strict_incomplete",
+  "C-S0|h21|long_short|tiered": "strict_incomplete",
+  "C-S0|h63|long_only|base": "strict_incomplete",
+  "C-S0|h63|long_only|tiered": "strict_incomplete",
+  "C-S0|h63|long_short|base": "strict_incomplete",
+  "C-S0|h63|long_short|tiered": "strict_incomplete",
+  "C-GX|h5|long_only|base": "strict_incomplete",
+  "C-GX|h5|long_only|tiered": "strict_incomplete",
+  "C-GX|h5|long_short|base": "strict_incomplete",
+  "C-GX|h5|long_short|tiered": "strict_incomplete",
+  "C-GX|h21|long_only|base": "strict_incomplete",
+  "C-GX|h21|long_only|tiered": "strict_incomplete",
+  "C-GX|h21|long_short|base": "strict_incomplete",
+  "C-GX|h21|long_short|tiered": "strict_incomplete",
+  "C-GX|h63|long_only|base": "strict_incomplete",
+  "C-GX|h63|long_only|tiered": "strict_incomplete",
+  "C-GX|h63|long_short|base": "strict_incomplete",
+  "C-GX|h63|long_short|tiered": "strict_incomplete",
+  "C-GXP|h5|long_only|base": "strict_incomplete",
+  "C-GXP|h5|long_only|tiered": "strict_incomplete",
+  "C-GXP|h5|long_short|base": "strict_incomplete",
+  "C-GXP|h5|long_short|tiered": "strict_incomplete",
+  "C-GXP|h21|long_only|base": "strict_incomplete",
+  "C-GXP|h21|long_only|tiered": "strict_incomplete",
+  "C-GXP|h21|long_short|base": "strict_incomplete",
+  "C-GXP|h21|long_short|tiered": "strict_incomplete",
+  "C-GXP|h63|long_only|base": "strict_incomplete",
+  "C-GXP|h63|long_only|tiered": "strict_incomplete",
+  "C-GXP|h63|long_short|base": "strict_incomplete",
+  "C-GXP|h63|long_short|tiered": "strict_incomplete"
+ },
+ "counts": {
+  "books": 36,
+  "lots": 30749,
+  "seconds": 108.7
+ }
+}

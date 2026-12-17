@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/Users/edward/Desktop/news-driven/experiments/run_news_impact.py", line 354, in main
+    results, counts = stage_a(card, out, notes)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/experiments/run_news_impact.py", line 124, in stage_a
+    sue, sue_rows = ev.consensus_sue(c1, estimates, factors, clock, rules['consensus_max_age_days'], rules['consensus_min_estimates'])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/method/news_impact_events.py", line 193, in consensus_sue
+    m = m.join(_asof(m, factors, 'anndats_est', 'est_'), on='_row').join(_asof(m, factors, 'anndats', 'ann_'), on='_row')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/method/news_impact_events.py", line 161, in _asof
+    joined = pd.merge_asof(left, right, left_on=date_column, right_on='dlycaldt', by='permno', direction='backward')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 691, in merge_asof
+    op = _AsOfMerge(
+         ^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 1999, in __init__
+    _OrderedMerge.__init__(
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 1911, in __init__
+    _MergeOperation.__init__(
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 802, in __init__
+    self._maybe_require_matching_dtypes(self.left_join_keys, self.right_join_keys)
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 2124, in _maybe_require_matching_dtypes
+    _check_dtype_match(lk, rk, i)
+  File "/opt/anaconda3/lib/python3.11/site-packages/pandas/core/reshape/merge.py", line 2120, in _check_dtype_match
+    raise MergeError(msg)
+pandas.errors.MergeError: incompatible merge keys [0] dtype('int64') and Int64Dtype(), must be the same type

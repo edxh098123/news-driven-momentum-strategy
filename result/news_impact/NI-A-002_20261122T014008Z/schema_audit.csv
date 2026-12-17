@@ -1,0 +1,9 @@
+schema,table,requested,missing,status
+ibes,actu_epsus,"ticker,pends,measure,pdicity,anndats,anntims,actdats,acttims,value,curr_act,usfirm",,verified
+ibes,detu_epsus,"ticker,analys,estimator,fpi,measure,fpedats,anndats,anntims,actdats,acttims,value,pdf,report_curr,curr,usfirm",,verified
+crsp,dsf_v2,"permno,dlycaldt,dlyprc,dlycumfacpr,dlycumfacshr",,verified
+crsp_a_ccm,ccmxpf_lnkhist,"gvkey,lpermno,linkdt,linkenddt,linktype,linkprim",,verified
+comp,fundq,"gvkey,datadate,fyearq,fqtr,rdq,indfmt,datafmt,popsrc,consol",,verified
+wrdssec_all,items8k,"fdate,accession,form,rdate,secadate,secatime,cik,nitem,item",,verified
+wrdssec_all,items8k_list,"nitem,item",,verified
+ibes,det_guidance,"ticker,pdicity,measure,curr,units,actdats,acttims,anndats,anntims,mod_date,prd_yr,prd_mon,val_1,val_2,mean_at_date,range_desc,action,guidance_code,usfirm",,verified

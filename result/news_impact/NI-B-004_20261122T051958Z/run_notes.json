@@ -1,0 +1,470 @@
+{
+ "parent_inputs": {
+  "run": "result/news_impact/NI-B-001_20261122T025023Z",
+  "sha256": {
+   "feature_panel.parquet": "d5468a4d196ba722d2388a94932f3c1201fdc85a8e6e2437394305a3acb4f5f2",
+   "label_panel.parquet": "7ffac9749bc75a2674ac03b6b3937d00d4fa74b94ff87574a7e37ec8a9e2d880",
+   "stage_b_report.md": "685f9366b497fb4113b116a5488df6fc1364b4d965e17aa2416b535276774935"
+  }
+ },
+ "not_stored_in_parent": [
+  "ar_day0"
+ ],
+ "reproduction_check": {
+  "mm_alpha": {
+   "kind": "numeric",
+   "rows_with_value": 174617,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "beta": {
+   "kind": "numeric",
+   "rows_with_value": 174617,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "sigma_idio": {
+   "kind": "numeric",
+   "rows_with_value": 174617,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "ar01": {
+   "kind": "numeric",
+   "rows_with_value": 174528,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "sar01": {
+   "kind": "numeric",
+   "rows_with_value": 174528,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "runup": {
+   "kind": "numeric",
+   "rows_with_value": 174600,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "agree_state": {
+   "kind": "categorical",
+   "rows_different": 0,
+   "ok": true
+  },
+  "macro_resp": {
+   "kind": "numeric",
+   "rows_with_value": 109543,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "macro_beta": {
+   "kind": "numeric",
+   "rows_with_value": 105820,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "beta_policy": {
+   "kind": "numeric",
+   "rows_with_value": 41888,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "beta_nfp": {
+   "kind": "numeric",
+   "rows_with_value": 63932,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "macro_resp_surprise": {
+   "kind": "numeric",
+   "rows_with_value": 105473,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_abs_sar": {
+   "kind": "numeric",
+   "rows_with_value": 172407,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_cont21": {
+   "kind": "numeric",
+   "rows_with_value": 172407,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_rev_freq": {
+   "kind": "numeric",
+   "rows_with_value": 172407,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_n": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_group_n": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_last_source_idx": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "macro_beta_n": {
+   "kind": "numeric",
+   "rows_with_value": 109899,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "macro_beta_group_n": {
+   "kind": "numeric",
+   "rows_with_value": 109899,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y5": {
+   "kind": "numeric",
+   "rows_with_value": 174371,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:cont5": {
+   "kind": "numeric",
+   "rows_with_value": 174369,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y5_mkt_adj": {
+   "kind": "numeric",
+   "rows_with_value": 174371,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y5_industry": {
+   "kind": "numeric",
+   "rows_with_value": 147236,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y5_status": {
+   "kind": "categorical",
+   "rows_different": 0,
+   "ok": true
+  },
+  "label:earnings_in_label_window_5": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y21": {
+   "kind": "numeric",
+   "rows_with_value": 172849,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:cont21": {
+   "kind": "numeric",
+   "rows_with_value": 172847,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y21_mkt_adj": {
+   "kind": "numeric",
+   "rows_with_value": 172849,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y21_industry": {
+   "kind": "numeric",
+   "rows_with_value": 145872,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y21_status": {
+   "kind": "categorical",
+   "rows_different": 0,
+   "ok": true
+  },
+  "label:earnings_in_label_window_21": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y63": {
+   "kind": "numeric",
+   "rows_with_value": 170184,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:cont63": {
+   "kind": "numeric",
+   "rows_with_value": 170182,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y63_mkt_adj": {
+   "kind": "numeric",
+   "rows_with_value": 170184,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y63_industry": {
+   "kind": "numeric",
+   "rows_with_value": 143379,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y63_status": {
+   "kind": "categorical",
+   "rows_different": 0,
+   "ok": true
+  },
+  "label:earnings_in_label_window_63": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  }
+ },
+ "invariant_check": {
+  "prof_n": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_group_n": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "prof_last_source_idx": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "macro_beta_n": {
+   "kind": "numeric",
+   "rows_with_value": 109899,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "macro_beta_group_n": {
+   "kind": "numeric",
+   "rows_with_value": 109899,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y5_mkt_adj": {
+   "kind": "numeric",
+   "rows_with_value": 174371,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y21_mkt_adj": {
+   "kind": "numeric",
+   "rows_with_value": 172849,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y63_mkt_adj": {
+   "kind": "numeric",
+   "rows_with_value": 170184,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y5_industry": {
+   "kind": "numeric",
+   "rows_with_value": 147236,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y21_industry": {
+   "kind": "numeric",
+   "rows_with_value": 145872,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y63_industry": {
+   "kind": "numeric",
+   "rows_with_value": 143379,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:y5_status": {
+   "kind": "categorical",
+   "rows_different": 0,
+   "ok": true
+  },
+  "label:y21_status": {
+   "kind": "categorical",
+   "rows_different": 0,
+   "ok": true
+  },
+  "label:y63_status": {
+   "kind": "categorical",
+   "rows_different": 0,
+   "ok": true
+  },
+  "label:earnings_in_label_window_5": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:earnings_in_label_window_21": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  },
+  "label:earnings_in_label_window_63": {
+   "kind": "numeric",
+   "rows_with_value": 175171,
+   "missing_mismatch": 0,
+   "max_abs_diff": 0.0,
+   "ok": true
+  }
+ },
+ "changed_values": {
+  "ar01": {
+   "rows_with_value_new": 174528,
+   "rows_different": 174528
+  },
+  "sar01": {
+   "rows_with_value_new": 174528,
+   "rows_different": 174528
+  },
+  "runup": {
+   "rows_with_value_new": 174600,
+   "rows_different": 174600
+  },
+  "agree_state": {
+   "rows_with_value_new": 20811,
+   "rows_different": 281
+  },
+  "macro_resp": {
+   "rows_with_value_new": 109543,
+   "rows_different": 109543
+  },
+  "macro_beta": {
+   "rows_with_value_new": 105897,
+   "rows_different": 105856
+  },
+  "beta_policy": {
+   "rows_with_value_new": 41888,
+   "rows_different": 41860
+  },
+  "beta_nfp": {
+   "rows_with_value_new": 64009,
+   "rows_different": 63996
+  },
+  "macro_resp_surprise": {
+   "rows_with_value_new": 105550,
+   "rows_different": 105539
+  },
+  "prof_abs_sar": {
+   "rows_with_value_new": 172407,
+   "rows_different": 172407
+  },
+  "prof_cont21": {
+   "rows_with_value_new": 172407,
+   "rows_different": 172407
+  },
+  "prof_rev_freq": {
+   "rows_with_value_new": 172407,
+   "rows_different": 166078
+  },
+  "label:y5": {
+   "rows_with_value_new": 174371,
+   "rows_different": 174371
+  },
+  "label:y21": {
+   "rows_with_value_new": 172849,
+   "rows_different": 172849
+  },
+  "label:y63": {
+   "rows_with_value_new": 170184,
+   "rows_different": 170184
+  },
+  "label:cont5": {
+   "rows_with_value_new": 174369,
+   "rows_different": 174369
+  },
+  "label:cont21": {
+   "rows_with_value_new": 172847,
+   "rows_different": 172847
+  },
+  "label:cont63": {
+   "rows_with_value_new": 170182,
+   "rows_different": 170182
+  }
+ },
+ "copied_feature_columns": 124,
+ "copied_identical": true,
+ "availability_violations": 0,
+ "counts": {
+  "feature_rows": 175171,
+  "label_rows": 175171,
+  "seconds": 96.1
+ }
+}

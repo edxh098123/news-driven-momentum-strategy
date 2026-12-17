@@ -1,0 +1,14 @@
+item,fields,exists_in_existing_data,coverage,decision,reason
+event_master (RavenPack),"relevance, event_subtype (category), ravenpack_ess, ess_missing",True,2015-2025 (11 years),reuse in Stage B for X,Native story/entity/event-index rows; relevance/category kept only when unique within the native group; ESS missing kept as missing.
+event_master (SEC 8-K),"native_identity=accession, announcement_timestamp (acceptance)",True,archive 2015-2025 accessions=76409,new extraction: wrdssec_all.items8k,Item numbers absent from archive. New mapped filings found in archive: 1.0000; archive found in new: 0.9927.
+event_master (I/B/E/S detail),native_identity string of detu_epsus fields,True,2014-2025,"new extraction: ibes.detu_epsus (EPS, fpi 6-9)","Archive identity lacks report_curr, the only populated estimate currency field (curr is null); currency check impossible from archive."
+I/B/E/S actuals,ibes.actu_epsus,False,not in archive,new extraction,Archive has no actual EPS values or anntims of actuals.
+Compustat rdq,comp.fundq.rdq,False,not in archive,new extraction,Required for the rdq agreement gate.
+I/B/E/S guidance,ibes.det_guidance,False,not in archive,new extraction (audit),C3 reliability audit.
+CIQ KeyDev guidance,event_subtype Corporate Guidance*,True,archive,not used for C3,Archive CIQ mapping covers about 50 S&P firms per year (official CIQ link NULL boundaries); too narrow for C3.
+CRSP price/split factors,"crsp.dsf_v2 dlyprc, dlycumfacpr, dlycumfacshr",False,not in archive (returns only),"new in-memory read, not persisted",Price(day-5) and share-basis checks for SUE.
+data/news/features.numerical_surprise,function,True,n/a,reused unchanged,Used for every sue_eps.
+data/news/timestamps.MarketClock,function,True,n/a,reused unchanged,day0 / tau / execution.
+"data/news/pit.sec_availability, next_open_after_day",function,True,n/a,reused unchanged,8-K conservative bound; I/B/E/S activation-date availability.
+"data/news/mapping.target_universe_links, map_aggregate_intervals",function,True,n/a,reused unchanged,IBES ticker and SEC CIK historical interval links intersected with PIT S&P membership.
+event_return_panel,"market/industry CAR, initial_reaction_z",True,2010-2025,Stage B,"Market-adjusted only; Stage B adds market-model residual labels, original kept as sensitivity."

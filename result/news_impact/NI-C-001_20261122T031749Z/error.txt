@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/edward/Desktop/news-driven/experiments/run_news_impact.py", line 362, in main
+    results, counts = stage_c(card, out, notes)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/experiments/news_impact_stage_c.py", line 160, in stage_c
+    pf = attach(nm.prepare(pf), sessions)
+                ^^^^^^^^^^^^^^
+  File "/Users/edward/Desktop/news-driven/method/news_impact_models.py", line 56, in prepare
+    f['n_adjacent_202'] = pd.to_numeric(f.get('n_adjacent_202'), errors='coerce').fillna(0.0)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy.float64' object has no attribute 'fillna'

@@ -1,0 +1,17 @@
+{
+ "stage_b_inputs": {
+  "run": "result/news_impact/NI-B-001_20261122T025023Z",
+  "sha256": {
+   "feature_panel.parquet": "d5468a4d196ba722d2388a94932f3c1201fdc85a8e6e2437394305a3acb4f5f2",
+   "label_panel.parquet": "7ffac9749bc75a2674ac03b6b3937d00d4fa74b94ff87574a7e37ec8a9e2d880",
+   "stage_b_report.md": "685f9366b497fb4113b116a5488df6fc1364b4d965e17aa2416b535276774935"
+  }
+ },
+ "maturity_violations": 0,
+ "pseudo": {
+  "pseudo_events": 63972,
+  "source_events": 65272,
+  "skipped_no_candidate": 1300
+ },
+ "seconds": 621.5
+}

@@ -1,0 +1,41 @@
+seconds,query
+0.11648770800093189,"select permno,mbrstartdt,mbrenddt from crsp_a_indexes.dsp500list_v2 where mbrstartdt <= %(end)s and "
+271.5063167500193,"select d.permno,d.dlycaldt,d.dlyprc,d.dlyret,d.dlyretx,d.dlydelflg,d.tradingstatusflg,d.dlyretmissfl"
+0.30181708303280175,"select permno,delistingdt,deldlydt,deldtprc,deldtprcflg,delactiontype,delstatustype,delreasontype,de"
+0.058235750009771436,"select datadate,prccddiv from comp.idx_daily where gvkeyx='000003' and datadate between %(start)s an"
+0.017984375008381903,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+1.1603954999591224,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.9999092079815455,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.8372060420224443,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.7329300830024295,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.7436333749792539,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.7603383329696953,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.811172167013865,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.7797164170187898,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.9911999580217525,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.68985020800028,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+2.142824666982051,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.9149076250032522,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.878965625015553,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.7006645000074059,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.8349150830181316,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.7274562919628806,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.6563029170501977,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.8435367080383003,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+1.4567725000088103,"select ""permno"",""dlycaldt"",""dlyvol"",""dlyprc"",""dlycap"" from ""crsp"".""dsf_v2"" where dlycaldt between %("
+0.02631824999116361,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.10047250002389774,"select ""date"",""mktrf"",""smb"",""hml"",""umd"",""rf"" from ""ff"".""factors_daily"" where date between %(s)s and "
+0.012211333028972149,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.11554170801537111,"select ""permno"",""dlstdt"",""dlstcd"",""dlret"" from ""crsp"".""dsedelist"" where permno=any(%(p)s)"
+0.03582937497412786,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.0748136659967713,"select ""permno"",""secinfostartdt"",""secinfoenddt"",""primaryexch"",""siccd"" from ""crsp"".""stksecurityinfohi"
+0.012400000006891787,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.0388920420082286,"select ""gvkey"",""lpermno"",""linkdt"",""linkenddt"",""linktype"",""linkprim"" from ""crsp_a_ccm"".""ccmxpf_lnkhis"
+0.011543333996087313,"select a.attname as column_name, format_type(a.atttypid,a.atttypmod) as data_type,
+          col_des"
+0.03060154098784551,"select ""gvkey"",""indfrom"",""indthru"",""gsector"",""ggroup"",""gind"" from ""comp"".""co_hgic"" where gvkey=any(%"

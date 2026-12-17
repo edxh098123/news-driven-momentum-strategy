@@ -1,0 +1,399 @@
+{
+ "exp_id": "NI-C-001",
+ "spec": "research/NEWS_IMPACT_ML_SPEC.md v1.2",
+ "registered_before_run": true,
+ "multiple_testing": {
+  "family": "all 30 primary tests together",
+  "corrections": [
+   "Benjamini-Hochberg",
+   "Benjamini-Yekutieli"
+  ],
+  "alpha": 0.05,
+  "promotion_family": "the 2 PROMO tests, BH and BY within that family"
+ },
+ "tests": [
+  {
+   "id": "IC_C-R0_h5",
+   "family": "primary",
+   "model": "C-R0",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-R0_h21",
+   "family": "primary",
+   "model": "C-R0",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-R0_h63",
+   "family": "primary",
+   "model": "C-R0",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-R1_h5",
+   "family": "primary",
+   "model": "C-R1",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "earnings rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-R1_h21",
+   "family": "primary",
+   "model": "C-R1",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "earnings rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-R1_h63",
+   "family": "primary",
+   "model": "C-R1",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "earnings rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-L_h5",
+   "family": "primary",
+   "model": "C-L",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-L_h21",
+   "family": "primary",
+   "model": "C-L",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-L_h63",
+   "family": "primary",
+   "model": "C-L",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-G_h5",
+   "family": "primary",
+   "model": "C-G",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-G_h21",
+   "family": "primary",
+   "model": "C-G",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-G_h63",
+   "family": "primary",
+   "model": "C-G",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-GX_h5",
+   "family": "primary",
+   "model": "C-GX",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-GX_h21",
+   "family": "primary",
+   "model": "C-GX",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-GX_h63",
+   "family": "primary",
+   "model": "C-GX",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-GXP_h5",
+   "family": "primary",
+   "model": "C-GXP",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-GXP_h21",
+   "family": "primary",
+   "model": "C-GXP",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_C-GXP_h63",
+   "family": "primary",
+   "model": "C-GXP",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "corporate rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_M-L_h5",
+   "family": "primary",
+   "model": "M-L",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "macro rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_M-L_h21",
+   "family": "primary",
+   "model": "M-L",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "macro rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "IC_M-L_h63",
+   "family": "primary",
+   "model": "M-L",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly pooled Spearman IC (R6), OOS 2020-01..2025-12 by decision (tau) month, months with >= 20 events",
+   "sample": "macro rows, model_eligible, complete label",
+   "null": "mean IC = 0",
+   "inference": "3-month moving block bootstrap, 1000 draws, seed 417; two-sided p = 2 x min(share <= 0, share >= 0)"
+  },
+  {
+   "id": "INC_C-G_vs_C-R0_h5",
+   "family": "primary",
+   "model": "C-G",
+   "baseline": "C-R0",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-G_vs_C-R0_h21",
+   "family": "primary",
+   "model": "C-G",
+   "baseline": "C-R0",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-G_vs_C-R0_h63",
+   "family": "primary",
+   "model": "C-G",
+   "baseline": "C-R0",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-GX_vs_C-G_h5",
+   "family": "primary",
+   "model": "C-GX",
+   "baseline": "C-G",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-GX_vs_C-G_h21",
+   "family": "primary",
+   "model": "C-GX",
+   "baseline": "C-G",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-GX_vs_C-G_h63",
+   "family": "primary",
+   "model": "C-GX",
+   "baseline": "C-G",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-GXP_vs_C-GX_h5",
+   "family": "primary",
+   "model": "C-GXP",
+   "baseline": "C-GX",
+   "horizon": 5,
+   "label": "y5",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-GXP_vs_C-GX_h21",
+   "family": "primary",
+   "model": "C-GXP",
+   "baseline": "C-GX",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "INC_C-GXP_vs_C-GX_h63",
+   "family": "primary",
+   "model": "C-GXP",
+   "baseline": "C-GX",
+   "horizon": 63,
+   "label": "y63",
+   "statistic": "mean of monthly difference IC(model) - IC(baseline) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap on the paired monthly difference series"
+  },
+  {
+   "id": "PROMO_C-GX_vs_C-R0_h21",
+   "family": "promotion",
+   "model": "C-GX",
+   "baseline": "C-R0",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly difference IC(model) - IC(C-R0) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap; used only for promotion criterion 3, reported with BH/BY over this 2-test family"
+  },
+  {
+   "id": "PROMO_C-GXP_vs_C-R0_h21",
+   "family": "promotion",
+   "model": "C-GXP",
+   "baseline": "C-R0",
+   "horizon": 21,
+   "label": "y21",
+   "statistic": "mean of monthly difference IC(model) - IC(C-R0) on the common event sample",
+   "null": "mean difference = 0",
+   "inference": "same block bootstrap; used only for promotion criterion 3, reported with BH/BY over this 2-test family"
+  }
+ ],
+ "secondary_descriptive": {
+  "daily_ic": "per decision date with >= 10 events, averaged within month, same bootstrap (R6 secondary)",
+  "subperiods": [
+   "2020-2021",
+   "2022-2025 (previously_observed)",
+   "excluding 2020-03..2020-06"
+  ],
+  "quintiles": "within-month prediction quintiles; mean label per quintile; Q5-Q1 monthly series with the same bootstrap",
+  "calibration": "within-month prediction deciles: mean prediction vs mean label",
+  "strata": [
+   "size tercile: within-month terciles of log_size_lag (lagged CRSP cap) among the evaluated events",
+   "analyst coverage: n_analysts terciles among earnings events with consensus, plus no-consensus",
+   "timing: BMO / intraday / AMC / non_trading_day",
+   "event type: earnings / earnings_202_only / 8k_other",
+   "8-K item: each fixed item among 8k_other events",
+   "earnings_in_label_window_h (analysis only, R5)"
+  ],
+  "m_l": "M-L coefficients per training year; OOS IC on macro x stock rows"
+ },
+ "negative_controls": {
+  "shuffle": "permute predictions within each decision date (equivalent to shuffling feature rows within date), 200 permutations, seed 417; report the mean and 2.5-97.5% range of the monthly pooled IC mean",
+  "pseudo_events": "one random session per real corporate event: same PERMNO and calendar quarter, no corporate event of that stock within +-5 sessions, not an FOMC/NFP day0, seed 417; features from the same Stage B code; C-R0, C-L, C-G, C-GX, C-GXP re-trained walk-forward on pseudo events (C-R1 not applicable: no SUE); OOS monthly pooled IC with the same bootstrap"
+ },
+ "promotion_criteria_operational": {
+  "1": "C-GX or C-GXP at h=21: bootstrap 95% CI of the primary IC lies entirely above 0",
+  "2": "for that model: point IC is positive in both 2020-2021 and 2022-2025",
+  "3": "for that model: INC vs C-R0 at h=21 (computed on the common sample) has a 95% CI entirely above 0",
+  "4": "for that model at h=21: shuffle range contains 0 AND pseudo-event IC 95% CI contains 0",
+  "5": "Long-only portfolio net excess over the same-pool equal-weight portfolio > 0: Stage D only, not assessable in Stage C"
+ },
+ "stage_d_rule": "Stage D runs only if criteria 1-4 hold for C-GX or C-GXP, or with explicit human approval; Stage C stops in either case."
+}

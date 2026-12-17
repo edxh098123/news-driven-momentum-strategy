@@ -1,0 +1,85 @@
+{
+ "coverage": {
+  "market_missing": 0,
+  "rf_missing": 0,
+  "umd_missing": 0,
+  "sessions": 4024,
+  "crsp_first": "2008-01-02",
+  "crsp_last": "2025-12-31",
+  "members_rows": 911,
+  "price_permnos": 891
+ },
+ "runs": [
+  {
+   "variant": "T-121-0.5",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-03-13 missing delisting return: 90090 (DG)",
+   "sample_end": "2023-03-10"
+  },
+  {
+   "variant": "T-121-0.5",
+   "scenario": "delist_30pct",
+   "status": "scenario_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28"
+  },
+  {
+   "variant": "T-121-0.5",
+   "scenario": "delist_55pct",
+   "status": "scenario_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28"
+  },
+  {
+   "variant": "T-121-0.5",
+   "scenario": "delist_100pct",
+   "status": "scenario_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28"
+  },
+  {
+   "variant": "T-121-1.0",
+   "scenario": "strict",
+   "status": "strict_complete",
+   "error": "",
+   "sample_end": "2025-12-31"
+  },
+  {
+   "variant": "T-127-0.5",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-03-13 missing delisting return: 11786 (DG)",
+   "sample_end": "2023-03-10"
+  },
+  {
+   "variant": "T-127-0.5",
+   "scenario": "delist_30pct",
+   "status": "scenario_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28"
+  },
+  {
+   "variant": "T-127-0.5",
+   "scenario": "delist_55pct",
+   "status": "scenario_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28"
+  },
+  {
+   "variant": "T-127-0.5",
+   "scenario": "delist_100pct",
+   "status": "scenario_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28"
+  },
+  {
+   "variant": "T-127-1.0",
+   "scenario": "strict",
+   "status": "strict_incomplete",
+   "error": "2023-05-01 multi-period return without tracked stale position: 12448 (P2)",
+   "sample_end": "2023-04-28"
+  }
+ ],
+ "seconds": 1448.1
+}
